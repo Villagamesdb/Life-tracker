@@ -571,12 +571,11 @@ const sides=n=>{ // left and right, with an odd one out at the bottom
  if(n===2)return{cols:1,rows:2,bar:2,at:[[1,1,1,180],[3,1,1,0]]};
  const rows=Math.ceil(n/2),bar=1+Math.floor(rows/2),out=[];
  for(let i=0;i<n;i++){let r=1+(i>>1);if(r>=bar)r++;const last=n%2&&i===n-1;out.push([r,last?1:1+i%2,last?2:1,last?0:i%2?-90:90])}
- return{cols:2,rows,bar,at:out,ends:n%2?[n-1]:[]};
+ return{cols:2,rows,bar,at:out};
 };
 const rows2=n=>{ // top and bottom
  if(n===2)return{cols:2,rows:1,bar:2,at:[[1,1,1,90],[1,2,1,-90]]};
  const t=Math.ceil(n/2),b=n-t,out=[];
- if(n%2){for(let i=0;i<n;i++)out.push(i<t?[1,1+2*i,2,180]:[3,2+2*(i-t),2,0]);return{cols:2*t,rows:2,bar:2,at:out}}
  for(let i=0;i<t;i++)out.push([1,1+i*b,b,180]);
  for(let i=0;i<b;i++)out.push([3,1+i*t,t,0]);
  return{cols:t*b,rows:2,bar:2,at:out};
@@ -584,9 +583,9 @@ const rows2=n=>{ // top and bottom
 const ends=(n,w)=>{ // along the long edges, with one player at each end (or one end when the number is odd)
  const two=n%2===0,k=(n-(two?2:1))/2,R=k+(two?2:1),bar=1+Math.floor(R/2),out=[],put=(r,c,s,a)=>out.push(w?c===0?[1,r,1,a?90:-90,3]:[c===1?1:3,r,1,c===1?180:0]:[r>=bar?r+1:r,c||1,s,a]);
  if(two)put(1,0,2,180);for(let i=0;i<k;i++){put(1+i+two,1,1,90);put(1+i+two,2,1,-90)}put(R,0,2,0);
- return w?{cols:R,rows:2,bar:2,at:out,seam:[two?2:1,R],ends:two?[0,n-1]:[n-1]}:{cols:2,rows:R,bar,at:out,ends:two?[0,n-1]:[n-1]};
+ return w?{cols:R,rows:2,bar:2,at:out,seam:[two?2:1,R]}:{cols:2,rows:R,bar,at:out};
 };
-const KIND={'':(n,w)=>w?rows2(n):sides(n),short:(n,w)=>w?sides(n):rows2(n),ends,one:(n,w)=>{const L=w?rows2(n):sides(n);L.at.forEach(a=>a[3]=0);L.up=true;return L}};
+const KIND={'':(n,w)=>w?rows2(n):sides(n),short:(n,w)=>w?sides(n):rows2(n),ends,one:(n,w)=>{const L=w?rows2(n):sides(n);L.at.forEach(a=>a[3]=0);return L}};
 const roomy=L=>{const W=innerWidth/L.cols,H=(innerHeight-34)/L.rows;return L.at.every(([,,s,,q])=>Math.min(W*s,q?innerHeight:H)>=110)};
 const kinds=n=>{const w=wide(),seen=new Set;return Object.keys(KIND).filter(k=>{if(n===2&&(k==='short'||k==='ends')||n<4&&k==='ends'&&!w)return false;const L=KIND[k](n,w),s=JSON.stringify(L.at);if(seen.has(s)||k&&!roomy(L))return false;seen.add(s);return true})};
 const kindName=(k,n)=>k==='one'?'All one way':k==='ends'?(n%2?'One at the end':'One at each end'):(k==='short')!==(wide()!==(n===2))?'Top and bottom':n%2&&!wide()?'One at the end':'Left and right';
@@ -604,17 +603,6 @@ function pairUp(n,l=S.lay){
  const pair=f=>Array.from({length:n/2},(_,k)=>[o[(2*k+f)%n],o[(2*k+1+f)%n]]),like=p=>p.filter(([a,b])=>L.at[a][3]===L.at[b][3]).length,[a,b]=[pair(0),pair(1)];
  return(like(b)>like(a)?b:a).map(p=>p.sort((x,y)=>x-y)).sort((x,y)=>x[0]-y[0]);
 }
-// Give the seats at the ends the same length and width as the others, centred. Either they are turned copies of the side seats, or,
-// when that would squeeze the rest, the very same rectangle. With three players on a tall phone the lengths cannot meet, so the areas do
-function even(){
- const L=seats.L,m=L.ends?.length;if(!m)return;
- const T=$('table'),x=!!L.seam,wd=deep[laid],W=x?T.clientHeight:T.clientWidth,all=x?L.cols:L.rows,half=x?(W-wd-8)/2:(W-4)/2,H=(x?T.clientWidth:T.clientHeight-wd-4)-4*(all-1),k=all-m,same=H/all,h=(H-m*half)/k;
- let e=same,s=same,len=half;
- if(!L.up&&h>W*1.25){s=H/(k+m/2);e=s/2;len=W}else if(!L.up&&h>=same){s=h;e=half;len=Math.min(W,h)}
- const tr=Array(all).fill(`minmax(0,${s}fr)`);tr[all-1]=`minmax(0,${e}fr)`;if(m>1)tr[0]=tr[all-1];
- if(x)T.style.gridTemplateColumns=tr.join(' ');else{tr.splice(L.bar-1,0,wd+'px');T.style.gridTemplateRows=tr.join(' ')}
- for(const i of L.ends){const p=panel(i).style;if(x){p.height=len+'px';p.alignSelf='center'}else{p.width=len+'px';p.justifySelf='center'}}
-}
 // Work out where the round button covers each panel, in that panel's own direction
 function notch(){
  const m=$('mid').getBoundingClientRect(),mx=m.x+m.width/2,my=m.y+m.height/2;
@@ -625,7 +613,7 @@ function notch(){
  });
 }
 function build(deal){
- const L=layout(),n=S.g.length,T=$('table');seats=L.at;seats.L=L;seats.seam=L.seam;seats.cols=L.cols;
+ const L=layout(),n=S.g.length,T=$('table');seats=L.at;seats.seam=L.seam;seats.cols=L.cols;
  const tr=Array(L.rows).fill('minmax(0,1fr)');const flat=L.rows<L.bar;laid=strip();const wd=deep[laid]+'px';if(!flat)tr.splice(L.bar-1,0,wd);
  T.style.gridTemplateRows=tr.join(' ');T.style.gridTemplateColumns=flat&&laid?`minmax(0,1fr) ${wd} minmax(0,1fr)`:`repeat(${L.cols},minmax(0,1fr))`;
  T.innerHTML=S.g.map((_,i)=>{const[r,c,s,a,q]=L.at[i],w=S.who[i],k=C[w.c],e=esc(w.name);
@@ -640,7 +628,7 @@ function build(deal){
    <div class="foot">${k==='me'?`<button data-a="pg:main" data-p="${i}" hidden>Back</button>`:''}<span>${l}</span><b></b><button data-done="${i}">Done</button></div></div>`).join('')}
   <button class="swp" data-swap="${i}"></button></div></section>`}).join('')+
   `<div id="seam" class="${flat?'up ':''}${laid}" style="--w:${wd};grid-area:${flat?1:L.bar}/${L.seam?L.seam[0]:1}/auto/${L.seam?L.seam[1]:-1}"><div id="lf"><button id="who"></button><button id="pln"></button></div><button id="mid"></button><div id="rt"><div class="rw"><button id="endt"></button></div><button id="pd"></button></div></div>`;
- even();notch();
+ notch();
  paint();dress();
  if(deal)document.querySelectorAll('.p').forEach((el,i)=>move(el,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i*70,fill:'backwards'}));
 }
@@ -1025,7 +1013,7 @@ function sit(who,i,f,n){
 }
 function guest(who,i){let k=1;while(who.some((w,j)=>j!==i&&w.name==='Player '+k))k++;who[i]={name:'Player '+k,c:who[i].c}}
 // Small pictures of the arrangements that fit this screen. The bar on each seat shows the side its player sits on
-const cells=(L,f)=>L.at.map(([r,c,s,a,q],i)=>f(i,`grid-area:${r>=L.bar&&L.rows>=L.bar&&!q?r-1:r}/${c}/${q?'span 2':'auto'}/span ${s}${L.ends?.includes(i)?L.seam?';height:50%;align-self:center':';width:50%;justify-self:center':''}`,'e'+a)).join('');
+const cells=(L,f)=>L.at.map(([r,c,s,a,q],i)=>f(i,`grid-area:${r>=L.bar&&L.rows>=L.bar&&!q?r-1:r}/${c}/${q?'span 2':'auto'}/span ${s}`,'e'+a)).join('');
 const choices=(n,l)=>{const on=layout(n,l).kind;return kinds(n).map(k=>{const L=layout(n,{[n]:{k}});return btn(`data-lay="${k}"`,on===k,`<span class="mini${wide()?' w':''}" style="grid-template:repeat(${L.rows},1fr)/repeat(${L.cols},1fr)">${cells(L,(i,a,e)=>`<i class="${e}" style="${a}"></i>`)}</span>${kindName(k,n)}`)}).join('')};
 function seatMap(el,n,who,l,at,sub){
  const L=layout(n,l);el.style.gridTemplate=`repeat(${L.rows},minmax(58px,1fr))/repeat(${L.cols},minmax(0,1fr))`;
@@ -1537,7 +1525,7 @@ $('dice').addEventListener('click',e=>{const f=e.target.closest('[data-ro]');if(
  const show=v=>$('res').textContent=n===2?(v===1?'Heads':'Tails'):v;clearTimeout(tumble);let k=still.matches?0:9;
  const go=()=>{show(die(n));if(k-->0)tumble=setTimeout(go,55);else{move($('res'),[{transform:'scale(1.4)'},{transform:'none'}],{duration:320});if(n===20&&$('res').textContent==='20'){const D=$('dice'),[x,y]=mid($('dbox'));confetti(D,x,y,['#ffd23f','#fff','#dc3f27','#1f7fd0'],40,.8)}}};go()}});
 $('first').onclick=first;
-let shape='';addEventListener('resize',()=>{const s=innerWidth>innerHeight;if(s!==shape){shape=s;build()}else{even();notch();paint()}fan(false)});
+let shape='';addEventListener('resize',()=>{const s=innerWidth>innerHeight;if(s!==shape){shape=s;build()}else{notch();paint()}fan(false)});
 // Keep the screen on where the browser allows it
 let lock;const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 addEventListener('pointerup',awake);

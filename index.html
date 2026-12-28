@@ -75,7 +75,11 @@ input{background:var(--soft);border:1px solid var(--line);border-radius:10px;min
 ol{list-style:none;margin:8px 0;padding:0}
 li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 li span{flex:1}li time{opacity:.7}
-.tap,.tb,.chips{touch-action:none}
+.tap,.tb,.chips,.me{touch-action:none}
+/* End turn, at the edge of whoever's turn it is. On the smallest panels it takes the place of the damage tab */
+.me{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u,0px) + var(--z,0px));width:min(100% - 24px,230px);height:44px;padding:0;background:none;display:flex;align-items:center}
+.me[hidden]{display:none}.me span{flex:1;height:36px;border-radius:99px;display:grid;place-items:center;background:var(--t);color:var(--c);font-weight:700;font-size:17px;line-height:1;white-space:nowrap;box-shadow:0 1px 6px #0005}.me.late span{background:#f2b03c;color:#2a1a02}.me:active span{scale:.96}
+.swap .me{width:min(104px,100% - 10px);align-items:flex-end}.swap .me span{height:22px;font-size:14px;margin-bottom:1px}.swap .tb.dn{visibility:hidden}
 /* Tabs on the edge each window belongs to. The arrow points the way to swipe */
 .tb{position:absolute;top:calc(44px + var(--n,0px));left:calc(0px + var(--u,0px));height:44px;padding:0;background:none;display:flex;align-items:flex-start;font-weight:700;font-size:13px;line-height:18px;white-space:nowrap}
 .tb span{display:flex;align-items:center;gap:3px;height:19px;padding:0 8px 0 4px;border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--t) 16%,transparent)}
@@ -83,11 +87,11 @@ li span{flex:1}li time{opacity:.7}
 .turn{--u:5px}.tb.rt{left:auto;right:calc(0px + var(--u,0px))}.tb.rt span{flex-direction:row-reverse;padding:0 4px 0 8px;border-radius:8px 0 0 8px}
 .tb.dn{top:auto;bottom:calc(var(--u,0px) + var(--v,0px));left:50%;transform:translateX(-50%);align-items:flex-end}.tb.dn span{height:18px;padding:0 9px 0 7px;border-radius:8px 8px 0 0}
 .tb:active span{background:color-mix(in srgb,var(--t) 34%,transparent)}.out .tb{opacity:.5}.rolling .tb{opacity:0}
-@container (max-height:210px){.in>.tap{display:flex;align-items:flex-end;padding-bottom:3px;font-size:30px}.in>.tap.up{justify-content:flex-end}}
+@container (max-height:210px){.in>.tap{display:flex;align-items:flex-end;padding-bottom:calc(3px + var(--eb,0px));font-size:30px}.in>.tap.up{justify-content:flex-end}}
 .art,.life{transition:opacity .4s}
 .fx{position:absolute;inset:0;opacity:0;pointer-events:none}
 .out .why{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-.hit{position:absolute;inset:0;background:var(--bg);color:var(--ink);visibility:hidden;display:grid;grid-template-rows:minmax(0,1fr) 46px;touch-action:none;padding:var(--n,0px) 0px var(--v,0px) 0px}
+.hit{position:absolute;inset:0;background:var(--bg);color:var(--ink);visibility:hidden;display:grid;grid-template-rows:minmax(0,1fr) 46px;touch-action:none;padding:var(--n,0px) 0px var(--z,0px) 0px}
 .hit.vis{visibility:visible}
 .tiles{display:grid;gap:3px;padding:3px 3px 0}
 .tile{position:relative;overflow:hidden;background:var(--c);color:var(--t);border-radius:6px}
@@ -95,12 +99,16 @@ li span{flex:1}li time{opacity:.7}
 .tile p{position:absolute;left:0;right:0;top:0;margin:0;padding:3px 8px 0;text-align:center;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .small .tap{font-size:18px;padding:0 4px}.small .tile p{font-size:12px;padding:2px 3px 0}
 .tile .n{position:absolute;inset:14px 0 0;display:grid;place-items:center;pointer-events:none;font:700 var(--fs)/1 Grenze,Georgia,serif}
+.tile.now p{background:var(--t);color:var(--c);padding-bottom:3px}.tile.now p::before{content:"▸ "}
 .tile.lethal{box-shadow:inset 0 0 0 4px var(--t)}
 .tile.add{display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1.1;padding:4px}
 .x{display:flex;align-items:center;gap:10px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:12px;font-weight:700;font-size:14px;line-height:1.1}
 .foot b{font:700 26px/1 Grenze,Georgia,serif;white-space:nowrap}
 .foot button{height:46px;padding:0 16px;background:none;font-weight:700;font-size:16px}
+.foot [data-done]{position:relative;overflow:hidden;flex:none;height:40px;min-width:92px;margin:3px 12px 3px 0;border-radius:99px;background:var(--ink);color:var(--bg);font-size:18px}.foot [data-done]:active{scale:.95}
+.foot [data-done]::before{content:"";position:absolute;inset:-6px}.foot i{position:absolute;left:0;right:0;bottom:0;height:5px;background:#c93c26;transform-origin:0 0;transform:scaleX(0)}
+.foot>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .lst{position:absolute;left:calc(6px + 0px + var(--u,0px)*.4);top:calc(67px + var(--n,0px));display:flex;flex-direction:column;gap:3px;pointer-events:none;font-weight:700;font-size:14px;line-height:20px;transition:opacity .3s}
 .lst.r{left:auto;right:calc(6px + 0px)}
 .lst div{display:flex;align-items:center;gap:5px;height:20px;white-space:nowrap}
@@ -110,7 +118,7 @@ li span{flex:1}li time{opacity:.7}
 .lst b{font:700 18px/20px Grenze,Georgia,serif;flex:none}
 .lst span{overflow:hidden;text-overflow:ellipsis}
 .out .lst{opacity:.25}.rolling .lst{opacity:0}
-.hasl>.in>.tap:not(.up),.hasr>.in>.tap.up{display:flex;align-items:flex-end;padding-bottom:8px}
+.hasl>.in>.tap:not(.up),.hasr>.in>.tap.up{display:flex;align-items:flex-end;padding-bottom:calc(8px + var(--eb,0px))}
 .hasr>.in>.tap.up{justify-content:flex-end}
 .hasl .chips,.hasr .chips{max-width:calc(100cqw - 84px)}
 .chips.many{gap:3px;flex-wrap:wrap;width:92cqw;max-width:none;align-content:center;padding:0}.chips.many span{flex:none;font-size:13px;line-height:1.2;padding:2px 6px 2px 4px;gap:3px}
@@ -132,7 +140,7 @@ li span{flex:1}li time{opacity:.7}
 .rm.next{box-shadow:inset 0 0 0 2px var(--ink)}.rm.been{opacity:.7}
 .rm.here:disabled{background:var(--ink);color:var(--bg);opacity:1}
 .p.turn::after{content:"";position:absolute;inset:0;border:5px solid var(--t);border-radius:inherit;pointer-events:none}
-.note{position:absolute;left:8px;right:8px;bottom:calc(8px + var(--v,0px));min-height:44px;border-radius:10px;padding:5px 12px;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.15}
+.note{position:absolute;left:8px;right:8px;bottom:calc(8px + var(--z,0px));min-height:44px;border-radius:10px;padding:5px 12px;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.15}
 .swp{position:absolute;inset:0;display:none;background:color-mix(in srgb,var(--c) 72%,transparent);color:var(--t);font:700 min(17cqh,30px)/1.1 Grenze,Georgia,serif}
 .swapping .swp{display:block}.swp.on{background:var(--t);color:var(--c)}
 #mid{position:relative;z-index:2;place-self:center;width:54px;height:54px;padding:0;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset;display:grid;place-content:center;justify-items:center;font:700 23px/1 Grenze,Georgia,serif;touch-action:none;transition:scale .12s}
@@ -270,7 +278,7 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 .slim .bad{top:calc(37px + var(--n,0px));height:20px;padding:0 4px;gap:2px;pointer-events:none;left:0}.slim .bad.rt{left:auto;right:0}.slim .bad span{width:18px;height:18px;font-size:12px}.slim .bad svg{width:12px;height:12px}.slim .bad u{min-width:12px;height:12px;line-height:12px;font-size:12px;right:-3px;bottom:-3px}
 .slim .lst,.slim .lst.r{flex-direction:row;justify-content:center;gap:4px;left:0;right:0;top:auto;bottom:calc(var(--low,18px) + 1px)}.slim.hasr .lst:not(.r){bottom:calc(var(--low,18px) + 24px)}.slim .lst.r div{flex-direction:row}.slim .lst div{gap:2px}.slim .lst b{font-size:16px}
 .slim .chips.many,.slim.hasl .chips.many,.slim.hasr .chips.many{width:98cqw;max-width:none;flex-wrap:nowrap}.chips em{font-style:normal}
-.p.zoom{grid-area:1/1/-1/-1!important;z-index:3;--n:0px!important;--v:0px!important}
+.p.zoom{grid-area:1/1/-1/-1!important;z-index:3;--n:0px!important;--v:0px!important;--z:0px!important}
 .crowd .bad{gap:1px;padding:0 2px}.crowd .bad span{width:18px;height:18px;font-size:12px}.crowd .bad svg{width:12px;height:12px}.crowd .bad u{display:none}.nar.crowd .bad:not(.rt) span:nth-child(n+3),.nar.crowd .bad.rt span:nth-child(n+2){display:none}.crowd .mb svg{display:none}.crowd .mb span{padding:4px 5px!important}
 .sas{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;max-width:420px}.sas .b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;font-size:14px;line-height:1.1}
 .mini{display:grid;gap:2px;width:34px;height:52px}.mini.w{width:58px;height:34px}.mini i{position:relative;border-radius:2px;background:currentColor;opacity:.32}.mini i::after,.map2 button::after{content:"";position:absolute;background:currentColor;border-radius:3px;left:25%;right:25%;height:3px;bottom:1px}.mini i{opacity:1;background:color-mix(in srgb,currentColor 30%,transparent)}
@@ -605,11 +613,12 @@ function pairUp(n,l=S.lay){
 }
 // Work out where the round button covers each panel, in that panel's own direction
 function notch(){
+ document.querySelectorAll('.zoom').forEach(e=>e.classList.remove('zoom'));round=ring();
  const m=$('mid').getBoundingClientRect(),mx=m.x+m.width/2,my=m.y+m.height/2;
  document.querySelectorAll('.p').forEach((el,i)=>{
   const b=el.getBoundingClientRect(),a=-seats[i][3]*Math.PI/180,dx=mx-b.x-b.width/2,dy=my-b.y-b.height/2,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),W=el.firstElementChild.offsetWidth,H=el.firstElementChild.offsetHeight;
   const top=Math.abs(y+H/2)<18,corner=top&&Math.abs(Math.abs(x)-W/2)<30,mid=top&&!corner&&Math.abs(x)<W/2,set=(k,v)=>el.style.setProperty(k,v+'px');
-  set('--v',Math.abs(y-H/2)<30&&Math.abs(x)<Math.min(W/2-30,60)?Math.round(30-y+H/2):0);set('--n',mid?20:0);set('--l',corner&&x<0?16:0);set('--e',corner&&x>0?16:0);
+  el.z=Math.abs(y-H/2)<30&&Math.abs(x)<Math.min(W/2-30,60)?Math.round(30-y+H/2):0;set('--z',el.z);set('--v',el.z);set('--n',mid?20:0);set('--l',corner&&x<0?16:0);set('--e',corner&&x>0?16:0);
  });
 }
 function build(deal){
@@ -622,10 +631,10 @@ function build(deal){
   <div class="fx"></div><div class="life"></div><div class="delta"></div><div class="why"></div>
   <button class="bad" data-open="${i}"></button><button class="bad rt" data-big="${i}"></button>
   <div class="lst"></div><div class="lst r"></div>
-  <button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button>
+  <button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button>
   <button class="note" data-note="${i}" hidden></button>
   ${[['cmd','Commander damage'],['tok','Tokens'],['ct','Counters'],['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
-   <div class="foot">${k==='me'?`<button data-a="pg:main" data-p="${i}" hidden>Back</button>`:''}<span>${l}</span><b></b><button data-done="${i}">Done</button></div></div>`).join('')}
+   <div class="foot">${k==='me'?`<button data-a="pg:main" data-p="${i}" hidden>Back</button>`:''}<span>${l}</span><b></b><button data-done="${i}">Done<i></i></button></div></div>`).join('')}
   <button class="swp" data-swap="${i}"></button></div></section>`}).join('')+
   `<div id="seam" class="${flat?'up ':''}${laid}" style="--w:${wd};grid-area:${flat?1:L.bar}/${L.seam?L.seam[0]:1}/auto/${L.seam?L.seam[1]:-1}"><div id="lf"><button id="who"></button><button id="pln"></button></div><button id="mid"></button><div id="rt"><div class="rw"><button id="endt"></button></div><button id="pd"></button></div></div>`;
  notch();
@@ -635,7 +644,7 @@ function build(deal){
 // The tiles in a window: [key, name, ground, text, value, big outline]
 function tiles(i,k){
  const p=S.g[i];
- if(k==='cmd')return S.g.flatMap((_,j)=>j===i||mates(i).includes(j)&&!p.cmd[j]&&!p.cmd[j+'b']?[]:S.who[j].partner||p.cmd[j+'b']?[''+j,j+'b']:[''+j]).map(k=>[k,S.who[seat(k)].partner||isB(k)?`${isB(k)?'B':'A'} ${S.who[seat(k)].cn?.[isB(k)?1:0]||S.who[seat(k)].name}`:cname(k),shade(k),C[S.who[seat(k)].c][1],p.cmd[k]||0,(p.cmd[k]||0)>=21]);
+ if(k==='cmd')return after(i).flatMap(j=>mates(i).includes(j)&&!p.cmd[j]&&!p.cmd[j+'b']?[]:S.who[j].partner||p.cmd[j+'b']?[''+j,j+'b']:[''+j]).map(k=>[k,S.who[seat(k)].partner||isB(k)?`${isB(k)?'B':'A'} ${S.who[seat(k)].cn?.[isB(k)?1:0]||S.who[seat(k)].name}`:cname(k),shade(k),C[S.who[seat(k)].c][1],p.cmd[k]||0,(p.cmd[k]||0)>=21]);
  if(k==='ct')return CT.filter(c=>CC[c[0]]&&(c[0]!=='tax2'||S.who[i].partner||p.ct.tax2)).map(c=>[c[0],{tax:S.who[i].partner?'Tax A':'Tax',tax2:'Tax B',xp:'XP'}[c[0]]||c[1],...CC[c[0]],p.ct[c[0]]||0,c[0]==='poison'&&p.ct.poison>=(p.team!=null?15:10)]);
  return tokens(p).map(t=>[t.n,t.n,...(TOK[t.n]||['#4a4155','#f7f2e8']),t.c,false]);
 }
@@ -697,12 +706,12 @@ function fillTiles(el,i){
   box.innerHTML=list.map(([key,name,g,t])=>{const l=esc(name),a=`data-i="${i}" data-kind="${k}" data-key="${esc(key)}"`;
    return`<div class="tile" style="--c:${g};--t:${t}"><button class="tap" ${a} data-hit="-1" aria-label="${l}, down">−</button><button class="tap up" ${a} data-hit="1" aria-label="${l}, up">+</button><p>${l}</p><div class="n"></div></div>`}).join('')+(k==='tok'?`<button class="tile add" style="--c:var(--soft);--t:var(--ink)" data-pick="${i}">Add token</button>`:'');
  }
- list.forEach((t,x)=>{const e=box.children[x],b=e.querySelector('.n'),o=b.textContent;b.textContent=t[4];e.classList.toggle('lethal',t[5]);if(o!==''&&+o!==t[4])bump(b,t[4]-o)});
+ list.forEach((t,x)=>{const e=box.children[x],b=e.querySelector('.n'),o=b.textContent;b.textContent=t[4];e.classList.toggle('lethal',t[5]);if(k==='cmd')e.classList.toggle('now',!!S.x.turn&&side(S.x.turn.p)===side(seat(t[0])));if(o!==''&&+o!==t[4])bump(b,t[4]-o)});
 }
 // What the player has, listed beside the life total: tokens on the left, counters on the right
 function beside(el,i,k){
- const slim=el.classList.contains('slim'),box=el.querySelector(k==='tok'?'.lst':'.lst.r'),W=p_wide(el),H=el.firstElementChild.offsetHeight-(parseFloat(el.style.getPropertyValue('--n'))||0),all=tiles(i,k).filter(t=>t[4]);
- const digits=String(S.g[i].life).length*.51*parseFloat(el.style.getPropertyValue('--ls')),room=Math.min(170,(W-digits)/2-14-(parseFloat(el.style.getPropertyValue(k==='tok'?'--sl':'--sr'))||0)),rows=slim?Math.max(2,Math.floor((W-6)/45)):Math.max(H<150?1:2,Math.min(6,Math.floor((H-(S.tabs===false?44:67)-38)/23)));
+ const slim=el.classList.contains('slim'),box=el.querySelector(k==='tok'?'.lst':'.lst.r'),W=p_wide(el),H=el.firstElementChild.offsetHeight-(parseFloat(el.style.getPropertyValue('--n'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0),all=tiles(i,k).filter(t=>t[4]);
+ const digits=String(S.g[i].life).length*.51*parseFloat(el.style.getPropertyValue('--ls')),room=Math.min(170,(W-digits)/2-14-(parseFloat(el.style.getPropertyValue(k==='tok'?'--sl':'--sr'))||0)),rows=slim?Math.max(2,Math.floor((W-6)/45)):Math.max(H<150||el.classList.contains('turn')?1:2,Math.min(6,Math.floor((H-(S.tabs===false?44:67)-(el.classList.contains('turn')&&!slim?Math.max(38,(parseFloat(el.style.getPropertyValue('--lb'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0)):38))/23)));
  const few=slim&&H<200&&k==='tok'&&tiles(i,'ct').some(t=>t[4]),show=few?[]:all.length>rows?all.slice(0,rows-1):all,named=!slim&&room>=84&&H>=150;
  el.classList.toggle(k==='tok'?'hasl':'hasr',all.length>0);
  const sig=JSON.stringify([slim,few,named,Math.round(room),show,all.length]);if(box.dataset.sig===sig)return;
@@ -719,7 +728,7 @@ function fitLife(el,i){
   const k=parseFloat(el.style.getPropertyValue('--k'))||0,low=b+23*Math.min(H<200?1:2,['tok','ct'].filter(k=>tiles(i,k).some(t=>t[4])).length),put=(p,v)=>el.style.setProperty(p,v+'px');
   put('--lt',38+n+k);put('--lb',low);put('--low',b);return put('--ls',Math.max(26,Math.round(Math.min(H*.5,(H-38-n-k-low)/.65,(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'),22)-4)/(len*.51)))));
  }
- const tall=t=>(H-t-n-b)/.65,between=Math.min(most,tall(38),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'))-6)/(len*.51)),below=Math.min(H*.58,W*.38,tall(65)),low=below>between,set=(k,v)=>el.style.setProperty(k,v+'px');
+ const tall=t=>(H-t-n-b-(parseFloat(el.style.getPropertyValue('--eb'))?5:0))/.65,between=Math.min(most,tall(38),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'))-6)/(len*.51)),below=Math.min(H*.58,W*.38,tall(65)),low=below>between,set=(k,v)=>el.style.setProperty(k,v+'px');
  set('--lt',(low?65:38)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
 }
 // With many players on a phone, an open window takes the whole screen so its buttons stay big enough
@@ -729,7 +738,10 @@ const p_life=i=>S.g[i].life+' life';
 function paint(){
  window.roomPainted?.();
  if(laid!==strip())return build();
- document.querySelectorAll('.p').forEach((el,i)=>{el.classList.toggle('zoom',tight()&&win.has(i));el.classList.toggle('slim',p_wide(el)<200&&el.firstElementChild.offsetHeight>=150);el.classList.toggle('nar',p_wide(el)<190)});
+ document.querySelectorAll('.p').forEach((el,i)=>{el.classList.toggle('zoom',tight()&&win.has(i));el.classList.toggle('slim',p_wide(el)<200&&el.firstElementChild.offsetHeight>=150);el.classList.toggle('nar',p_wide(el)<190);
+  const t=S.x.turn,on=!!t&&side(t.p)===side(i),H=el.firstElementChild.offsetHeight-(el.z||0),full=H>=(el.classList.contains('slim')?230:p_wide(el)<260?210:160),b=el.querySelector('.me'),eb=on&&full?44:0;
+  if(!on&&!b.hidden)el.off=Date.now();b.hidden=!on;el.classList.toggle('swap',on&&!full);el.style.setProperty('--eb',eb+'px');el.style.setProperty('--v',(el.z||0)+(eb||(on?5:0))+'px');
+  if(on)b.firstElementChild.textContent=asked?'Drew? End':'End turn'});
  $('table').classList.toggle('bare',S.tabs===false);$('tabs').innerHTML=(S.tabs===false?'Show':'Hide')+' the tabs<small>'+(S.tabs===false?'Names for the swipes':'Bigger life totals')+'</small>';$('calm').innerHTML=`Animations<small>${S.calm?'Off':'On'}</small>`;document.body.classList.toggle('calm',!!S.calm);
  document.querySelectorAll('.p').forEach((el,i)=>{
   const p=S.g[i],q=s=>el.querySelector(s),why=dead(p);
@@ -743,7 +755,7 @@ function paint(){
   q('.why').textContent=why;el.classList.toggle('out',!!why);if(why&&el.was==='')shatter(i);el.was=why;
   el.querySelectorAll('.hit').forEach(h=>fill(h,i));
   q('.delta').textContent=picked?(picked.i===i&&picked.done?'Picked':''):rolls?`Rolled ${rolls.r[i]}${rolls.w===i?(rolls.late?', high roll':', goes first'):''}`:flash[i]&&flash[i].d?sgn(flash[i].d):'';
-  const slim=el.classList.contains('slim');let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>a[0]<b[0]?-1:1),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&x[0]<=e[0]).length<=left);rest-=hurts.length}
+  const slim=el.classList.contains('slim'),ord=after(i);let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>ord.indexOf(seat(a[0]))-ord.indexOf(seat(b[0]))||(a[0]<b[0]?-1:1)),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&hurts.indexOf(x)<=hurts.indexOf(e)).length<=left);rest-=hurts.length}
   q('.chips').innerHTML=hurts.map(([k,v])=>`<span aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
   q('.chips').classList.toggle('many',slim||q('.chips').children.length>4||p_wide(el)<300&&q('.chips').children.length>3);
   q('.chips').classList.toggle('tiny',slim||p_wide(el)<300&&q('.chips').children.length>4);
@@ -779,7 +791,7 @@ function bar(){
   set(d,`<span>${I.dice}<b><em>Planar die: </em><s>Die: </s>${f?'pay '+f:'free'}</b></span>`);d.setAttribute('aria-label',`Roll the planar die, ${f?'pay '+f:'free'}`);d.classList.toggle('free',!f);
  }
  if(!t)return;
- {const long=(S.warn??5)>0&&Date.now()-t.at>=(S.warn??5)*6e4;e.classList.toggle('late',long);e.setAttribute('aria-label',`${asked?'Drew? End':'End turn '+t.n}${long?', this turn is running long':''}`)}
+ {const long=(S.warn??5)>0&&Date.now()-t.at>=(S.warn??5)*6e4;for(const x of document.querySelectorAll('.me,#endt'))x.classList.toggle('late',long);e.setAttribute('aria-label',`${asked?'Drew? End':'End turn '+t.n}${long?', this turn is running long':''}`)}
  set(w,`<div><u>${esc(side(t.p)==='rest'&&allies(t.p).length>1?'Everyone else':sname(t.p))}</u>${S.timer?`<time>${clock(Date.now()-t.at)}</time>`:''}</div>`);set(e,`<span>${asked?'Drew? End':'End turn '+t.n}</span>`);
 }
 setInterval(()=>{if(S.x.turn)bar()},1000);
@@ -787,6 +799,12 @@ setInterval(()=>{if(S.x.turn)bar()},1000);
 function ring(){
  const c=[...document.querySelectorAll('.p')].map(e=>{const b=e.getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2]}),mx=c.reduce((a,p)=>a+p[0],0)/c.length,my=c.reduce((a,p)=>a+p[1],0)/c.length;
  return c.map((p,i)=>[i,Math.atan2(p[1]-my,p[0]-mx)]).sort((a,b)=>a[1]-b[1]).map(p=>p[0]);
+}
+// Everyone else in the order they play after this player
+let round=[];
+function after(i){
+ const o=round.length===S.g.length?round:S.g.map((_,j)=>j),l=o.filter(j=>lead(j)===j),at=l.indexOf(lead(i)),team=j=>o.filter(k=>lead(k)===j);
+ return[...l.slice(at+1),...l.slice(0,at+1)].flatMap(team).filter(j=>j!==i);
 }
 function turnTo(p,n,first,text){
  p=lead(p);first=lead(first);
@@ -796,12 +814,15 @@ function turnTo(p,n,first,text){
  if(out.length)note={i:out[0][0],go:out[0][1],text:out.map(o=>o[2]).join('. ')};
  paint();all.forEach(sheen);all.forEach(i=>move(panel(i),[{transform:'scale(.93)'},{transform:'none'}],{duration:350}));
 }
+// Two people reaching for two different End turn buttons at once end one turn, not two
+let ended=[];
+function pressEnd(b){const id=b.dataset.w??'mid',now=Date.now();if(id==='mid'&&ended[0]&&ended[0]!=='mid'&&now-ended[1]<1200)return;ended=[id,now];endTurn()}
 function endTurn(){
  const t=S.x.turn;
  if(!t)return S.x.first!=null&&S.x.first<S.g.length?turnTo(S.x.first,1,S.x.first):show('trn');
  const m=S.x.mon;
  if(S.tips!==false&&m!=null&&S.g[m]&&side(m)===side(t.p)&&!asked&&!dead(S.g[m])){asked=true;note={i:m,go:'end',text:'Monarch: draw a card, then tap here to end your turn'};return paint()}
- const o=ring().filter(i=>lead(i)===i),at=o.indexOf(lead(t.p)),f=lead(t.first);let n=t.n,to=t.p;
+ const o=round.filter(i=>lead(i)===i),at=o.indexOf(lead(t.p)),f=lead(t.first);let n=t.n,to=t.p;
  for(let k=1;k<=o.length;k++){to=o[(at+k)%o.length];if(to===f)n++;if(allies(to).some(j=>!dead(S.g[j])))break}
  turnTo(to,n,f);
 }
@@ -1235,6 +1256,7 @@ function slide(i,k,to,ax,from,sg){
  else el.animate([{transform:place(el,ax,from)},{transform:place(el,ax,end)}],{duration:200,easing:'ease-out'}).onfinish=done;
  // Replay the total change on the life number once it is visible again
  const d=to||w===undefined?0:S.g[i].life-w;
+ if(to)stay(i);
  if(d){const f=flash[i]={d};f.t=setTimeout(()=>{delete flash[i];paint()},2000);panel(i).querySelector('.life').textContent=w}
  paint();
 }
@@ -1242,6 +1264,14 @@ function slide(i,k,to,ax,from,sg){
 function local(h,x,y){
  const a=-seats[h.i][3]*Math.PI/180,dx=x-h.x,dy=y-h.y;
  return{X:dx*Math.cos(a)-dy*Math.sin(a),Y:dx*Math.sin(a)+dy*Math.cos(a)};
+}
+// A damage, token or counter window that nobody touches for a while closes by itself. The line on Done shows how long is left
+const REST=10000,idle={};
+function stay(i){
+ clearTimeout(idle[i]);const w=win.get(i);if(!w||w.k==='me'){return}
+ const e=pane(i,w.k),bar=e.querySelector('.foot i');bar.getAnimations().forEach(a=>a.cancel());
+ if(!still.matches&&!S.calm)bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],REST);
+ idle[i]=setTimeout(()=>{if(win.get(i)!==w)return stay(i);if(document.querySelector('dialog[open]')||Object.values(holds).some(h=>h.i===i)||e.querySelector(':focus-visible'))return stay(i);slide(i,w.k,false,...OFF[w.k])},REST);
 }
 function follow(h,x,y){
  const m=local(h,x,y);
@@ -1257,6 +1287,7 @@ function drop(h,ok){
  slide(h.i,h.k,to,h.ax,h.at,h.was?h.sg:-h.sg);
 }
 function strike({i,kind,key},s,times=1){
+ stay(i);
  if(kind==='cmd'&&s>0)fly(seat(key),i,dotBg(S.who[seat(key)].c));
  if(kind==='cmd')cmdr(i,key,s*times);else if(kind==='tok')token(i,key,s*times);else counter(i,key,s*times*CT.find(c=>c[0]===key)[2]);
  paint();
@@ -1381,10 +1412,10 @@ function first(){
 // Tap for 1, hold for steps of 10
 const holds={};
 $('table').addEventListener('pointerdown',e=>{
- const b=e.target.closest('.tap,.tb,.chips')||e.target.closest('.hit');if(!b||e.button||e.target.closest('[data-done],[data-pick],[data-note],.foot [data-a]'))return;
+ const b=e.target.closest('.tap,.tb,.chips,.me')||e.target.closest('.hit');if(!b||e.button||e.target.closest('[data-done],[data-pick],[data-note],.foot [data-a]'))return;
  const id=e.pointerId,i=+(b.dataset.i??b.dataset.w);
  if(Object.values(holds).some(h=>h.drag&&!h.lost&&h.i===i))return;
- const h=holds[id]={i,kind:b.dataset.kind,key:b.dataset.key,bare:!b.dataset.i,was:win.get(i)?.k,k:b.dataset.tab,d:+b.dataset.d,held:false,x:e.clientX,y:e.clientY,hit:+b.dataset.hit||0};
+ const h=holds[id]={i,kind:b.dataset.kind,key:b.dataset.key,bare:!b.dataset.i,was:win.get(i)?.k,k:b.dataset.tab,d:+b.dataset.d,held:false,dud:b.matches('.in>.tap')&&Date.now()-panel(i).off<600,foot:!!e.target.closest('.foot'),x:e.clientX,y:e.clientY,hit:+b.dataset.hit||0};
  const tick=()=>{h.held=true;h.hit?strike(h,h.hit,5):life(h.i,h.d*10);h.t=setTimeout(tick,700)};if(!h.bare)h.t=setTimeout(tick,550);
  try{(e.target.closest('.mi')||b).setPointerCapture(id)}catch{}
 });
@@ -1399,8 +1430,11 @@ const end=(e,ok)=>{
  const h=holds[e.pointerId];if(!h)return;clearTimeout(h.t);delete holds[e.pointerId];
  if(h.drag)made=Date.now(); // a drag that ends on a button is not a tap
  if(h.drag&&!h.lost)return drop(h,ok);
+ if(h.was)stay(h.i);
+ if(ok&&h.foot&&!h.lost&&h.was)return slide(h.i,h.was,false,...OFF[h.was]);
  if(!ok||h.held||h.lost||h.bare)return;
  if(h.hit)return strike(h,h.hit);
+ if(h.dud)return; // a second tap on End turn, which has just gone
  if(rolls){clearTimeout(rollT);rolls=null}life(h.i,h.d);
 };
 addEventListener('pointerup',e=>end(e,true));addEventListener('pointercancel',e=>end(e,false));
@@ -1423,7 +1457,7 @@ $('table').addEventListener('click',e=>{
  else if(d.open){const i=+d.open;slide(i,'me',true,'Y',-pane(i,'me').offsetHeight,-1)}
  else if(d.big)big(+d.big);
  else if(b.id==='mid')document.body.classList.contains('swapping')?swapping(false):fan(true);
- else if(b.id==='endt')endTurn();
+ else if(b.id==='endt'||'end'in d)pressEnd(b);
  else if(b.id==='who')show('trn');
  else if(b.id==='pln')show('plane');
  else if(b.id==='pd')boardRoll();
@@ -1726,7 +1760,7 @@ window.roomSaved=()=>{
 const undoText=p=>{const l=p?.at(-1);return l?`${l.k==='life'?'Life':'Damage from '+cname(l.k.slice(3))} ${sgn(l.d)}`:''};
 function look(i,past){
  const t=S.x.turn;
- return{t:'v',e:H.e,you:i<S.g.length?i:-1,undo:undoText(past),as:!!asked,mon:S.x.mon??-1,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
+ return{t:'v',e:H.e,you:i<S.g.length?i:-1,r:i>=0&&i<S.g.length?after(i):[],undo:undoText(past),as:!!asked,mon:S.x.mon??-1,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
   P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),m:p.cmd}))};
 }
 let pushT=0;
@@ -1775,7 +1809,7 @@ function clean(m){
  const num=x=>Number.isFinite(x)?Math.trunc(x):0,str=(x,n=60)=>String(x??'').slice(0,n);
  const P=m.P.slice(0,10).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-9]b?$/.test(k)).map(([k,v])=>[k,num(v)]))}));
  if(P.length<2)throw 0;const you=Number.isInteger(m.you)&&m.you>=0&&m.you<P.length?m.you:-1;
- return{e:str(m.e),you,undo:str(m.undo,120),as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
+ return{e:str(m.e),you,r:Array.isArray(m.r)?m.r.filter((i,x,l)=>P[i]&&i!==you&&l.indexOf(i)===x):[],undo:str(m.undo,120),as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
 }
 function quit(){
  const j=J;if(!j)return;try{j.conn?.send({t:'bye'})}catch{}
@@ -1812,8 +1846,8 @@ let was=null,sumT,sum=0,mineNow=false;
 const keys=j=>[String(j),...(V.P[j].x||now().m[j+'b']?[j+'b']:[])];
 function draw(){
  if(!V||V.you<0||!$('solo').open)return;
- const D=$('solo'),me=now(),ops=V.P.map((_,j)=>j).filter(j=>j!==V.you),shape=JSON.stringify([innerWidth<700,V.e,V.you,V.P.map(p=>[p.n,p.c])]),q=s=>D.querySelector(s),set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
- // Go round the table from the next seat
+ const D=$('solo'),me=now(),all=V.P.map((_,j)=>j).filter(j=>j!==V.you),ops=Array.isArray(V.r)&&V.r.length===all.length&&all.every(j=>V.r.includes(j))?V.r:all,shape=JSON.stringify([innerWidth<700,V.e,V.you,ops,V.P.map(p=>[p.n,p.c])]),q=s=>D.querySelector(s),set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+ // The others in the order they play after this player
  if(D.shape!==shape){D.shape=shape;was=null;sum=0;const col=c=>`--c:${C[c][0]};--t:${C[c][1]}`;
   q('.so-o').style.setProperty('--w',ops.length>5&&innerWidth<700?Math.ceil(ops.length/2):ops.length);q('.so-o').classList.toggle('two2',ops.length>5&&innerWidth<700);
   q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small></button>`).join('');

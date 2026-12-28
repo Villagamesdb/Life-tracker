@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cards.scryfall.io; connect-src 'self' https://api.scryfall.com https://cards.scryfall.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cards.scryfall.io; connect-src 'self' https://api.scryfall.com https://cards.scryfall.io https://0.peerjs.com wss://0.peerjs.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A life counter for Magic: The Gathering, for 2 to 6 players around one phone. Unofficial fan content.">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#15121a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Life tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -258,6 +258,25 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:auto;height:auto}
 dialog::backdrop{background:var(--bg)}
+#solo{overflow:hidden}#solo .so{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.so-o{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.so-o button{position:relative;background:var(--c);color:var(--t);min-height:92px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;overflow:hidden;line-height:1.1}
+.so-o u{text-decoration:none;font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.so-o b{font:700 38px/1.05 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}.so-o small{font-size:14px;font-weight:700;min-height:16px;white-space:nowrap}
+.so-o .turn,.so-m.turn{box-shadow:inset 0 0 0 4px #ffd23f}.so-o .turn{box-shadow:inset 0 0 0 4px #ffd23f,inset 0 0 0 6px #0006}.so-o .out b{opacity:.35}
+.so-m{position:relative;overflow:hidden;background:var(--c);color:var(--t);container-type:size}
+.so-m .art{height:115cqmin;width:115cqmin;transform:translate(-50%,-50%)}.so-m.turn::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 5px #ffd23f,inset 0 0 0 7px #0006;pointer-events:none}
+.so-t{position:absolute;inset:0 50% 0 0;background:none;font:600 56px/1 Grenze,Georgia,serif;text-align:left;padding:0 18px}.so-t.up{inset:0 0 0 50%;text-align:right}.so-t:active{background:color-mix(in srgb,var(--t) 12%,transparent)}
+.so-l{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 min(46cqh,44cqw)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.so-w{position:absolute;left:0;right:0;top:calc(50% + min(24cqh,24cqw));text-align:center;pointer-events:none;font:700 26px/1.1 Grenze,Georgia,serif;padding:0 60px}.so-m.out .so-l,.so-m.out .art{opacity:.3}
+.so-n{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:none;min-height:48px;max-width:88%;padding:0 8px;font-weight:700;font-size:17px}.so-n span{display:flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--t) 16%,transparent)}.so-n u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.so-n svg{width:15px;height:15px;fill:currentColor;flex:none}
+.so-c{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;pointer-events:none;font-size:15px;font-weight:700;padding:0 10px}.so-c span{padding:4px 11px;border-radius:99px;background:var(--t);color:var(--c)}
+.so-b{display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:66px}.so-b p{margin:0;flex:1;font-weight:700;line-height:1.2}.so-b .b{min-height:50px;min-width:46%;font-size:18px}.so-b [hidden]{display:none}
+.so-x{position:absolute;left:12px;right:12px;bottom:78px;z-index:2;padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-align:center}.so-x[hidden]{display:none}
+#room.box,#hits.box{margin:auto;max-height:calc(100% - 24px);overflow-y:auto}#room p{margin:10px 0;line-height:1.35}#room .set{margin-top:8px}
+.rc{font:700 52px/1.1 Grenze,Georgia,serif;letter-spacing:.08em;text-align:center;font-variant-numeric:lining-nums}.rq{background:#fff;border-radius:12px;padding:6px;width:min(230px,68%);margin:8px auto}.rq svg{display:block;width:100%;height:auto}
+#rin{font:700 32px/1 Grenze,Georgia,serif;letter-spacing:.12em;text-align:center;text-transform:uppercase;min-height:60px}
+.rs{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}.rs span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rs em{font-style:normal;opacity:.85}.rs .b{padding:6px 12px}
+@media(orientation:landscape) and (max-height:560px){.so-o button{min-height:62px;padding:4px 4px 2px}.so-o b{font-size:28px}.so-o small{min-height:0}.so-b{min-height:56px;padding:4px 12px}.so-x{bottom:64px}.so-l{font-size:min(58cqh,44cqw)}}
 body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #home ol{list-style:decimal;padding-inline-start:24px;margin:12px 0;line-height:1.5}#home li{display:list-item;border:0;padding:0;margin:10px 0}#home svg{width:20px;height:20px;fill:currentColor;vertical-align:-4px}#appbox[hidden],#appbox [hidden]{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="half"><path d="M320-220V320H-220Z"/></clipPath></svg>
@@ -434,7 +453,7 @@ const wash=v=>{const[x,y]=mid($('mid'));spark($('sky'),`inset:0;background:${v==
 let S={start:40,who:names.map((c,i)=>({name:'Player '+(i+1),c:c})),g:fresh(4,40),x:{},log:[]};
 let laid,note=null,asked=false,swapSel=-1;
 const win=new Map();let tumble,rolls=null,rollT,flash={},open=-1,pick={},seats=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.roomSaved?.()};
 const copy=x=>JSON.parse(JSON.stringify(x));
 
 // Every change goes through here. Quick repeats of one change merge into one undo step.
@@ -650,6 +669,7 @@ function fitLife(el,i){
 const p_wide=el=>el.firstElementChild.offsetWidth;
 const p_life=i=>S.g[i].life+' life';
 function paint(){
+ window.roomPainted?.();
  if(laid!==strip())return build();
  $('table').classList.toggle('bare',S.tabs===false);$('tabs').innerHTML=(S.tabs===false?'Show':'Hide')+' the tabs<small>'+(S.tabs===false?'Names for the swipes':'Bigger life totals')+'</small>';$('calm').innerHTML=`Animations<small>${S.calm?'Off':'On'}</small>`;document.body.classList.toggle('calm',!!S.calm);
  document.querySelectorAll('.p').forEach((el,i)=>{
@@ -1522,6 +1542,283 @@ $('find').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 })();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
-hot?.ready?hot.ready(boot):boot(hot?.data??{});
+boot({});
+(()=>{
+// One game on several phones. The host's phone keeps the real game (S). The others only send what their player did and
+// draw what comes back, so nothing here ever writes to a guest's own saved game. scripts/site.mjs puts this file inside the page's script.
+const RK='mtg-room-v1',JK='mtg-join-v1',DK='mtg-device-v1',PROTO=1,KEEP=432e5,ID='mtg-life-tracker-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const rnd=n=>Array.from({length:n},()=>ABC[die(ABC.length)-1]).join(''),tidy=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),okCode=c=>c.length===6&&[...c].every(x=>ABC.includes(x));
+let device=get(DK);if(typeof device!=='string'||!/^[A-Z0-9]{24}$/.test(device))put(DK,device=rnd(24));
+const libs={},lib=f=>libs[f]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{delete libs[f];s.remove();no(new Error(f))};document.head.append(s)});
+let H=null,J=null,mode='',V=null,why='';
+
+$('more').querySelector('.secs section:nth-child(2)').insertAdjacentHTML('afterend','<section><h3>Several phones</h3><div class="hb"><button class="b" id="rhost"></button><button class="b" id="rjoin">Join a game</button></div></section>');
+document.body.insertAdjacentHTML('beforeend',`<dialog id="solo" aria-label="Your life"><div class="so"><div class="so-o"></div><section class="so-m"></section><div class="so-b"><p role="status"></p><button class="b go" id="soend"></button></div><div class="so-x" role="status" hidden></div></div></dialog>
+<dialog id="hits" class="box" aria-label="Commander damage"><div class="sh"></div></dialog><dialog id="room" class="box" aria-label="Several phones"><div class="sh"></div></dialog>`);
+
+// ---- Host
+const seatOf=dev=>H.seats.findIndex(s=>s?.id===dev),linked=dev=>[...H.conns].some(c=>c.dev===dev);
+const keepRoom=()=>put(RK,H&&{code:H.code,token:H.token,mine:H.mine,seats:H.seats.map(s=>s&&{id:s.id}),n:H.n,e:H.e,t:Date.now()});
+async function host(old){
+ H={code:old?.code||rnd(6),token:old?.token||rnd(20),mine:old?.mine??-1,seats:Array.from({length:6},(_,i)=>old?.seats?.[i]?.id?{id:old.seats[i].id,undo:[]}:null),n:old?.n||{},e:old?.e||rnd(6),own:[],conns:new Set,on:false,tries:0,made:!old,g:S.g,top:S.log.at(-1),done:new WeakSet(S.log)};
+ keepRoom();label();if(H.mine>=0)single();return listen();
+}
+async function listen(){
+ const h=H;if(!h)return;clearTimeout(h.t);
+ try{await lib('peerjs.min.js')}catch{return again(h)}
+ if(H!==h)return;
+ const was=h.peer;
+ if(was&&!was.destroyed){if(was.disconnected)was.reconnect();return}
+ const p=h.peer=new Peer(ID+h.code,{token:h.token,debug:0});
+ p.on('open',()=>{h.on=true;h.tries=0;h.made=false;lobby()});
+ p.on('connection',c=>{
+  if(H!==h||h.conns.size>=12)return c.close();
+  h.conns.add(c);c.seen=Date.now();const gone=()=>{if(h.conns.delete(c)&&H===h){lobby();push()}};
+  c.on('data',m=>{try{hear(c,m)}catch{}});c.on('close',gone);c.on('error',gone);c.gone=()=>{gone();try{c.close()}catch{}};
+ });
+ p.on('disconnected',()=>{h.on=false;again(h)});
+ p.on('close',()=>{h.on=false;if(h.peer===p)again(h)});
+ p.on('error',e=>{if(e.type==='unavailable-id'&&h.made){h.code=rnd(6);keepRoom();label()}if(p.destroyed||p.disconnected){h.on=false;again(h)}});
+}
+function again(h){if(H!==h)return;clearTimeout(h.t);h.t=setTimeout(listen,Math.min(8000,800*2**h.tries++));lobby()}
+function closeRoom(){
+ if(!H)return;const h=H;for(const c of h.conns)try{c.send({t:'closed'})}catch{}
+ H=null;clearTimeout(h.t);put(RK,null);setTimeout(()=>{h.peer?.destroy()},400);if($('solo').open)$('solo').close();if($('hits').open)$('hits').close();V=null;label();
+}
+function hear(c,m){
+ if(!H||!m||typeof m!=='object')return;
+ const now=Date.now();if(now-(c.w||0)>1000){c.w=now;c.k=0}if(++c.k>60)return;c.seen=now;
+ if(m.t==='hi'){
+  if(m.p!==PROTO)return c.send({t:'old',p:PROTO});
+  if(typeof m.id!=='string'||!/^[A-Z0-9]{24}$/.test(m.id))return;
+  for(const o of[...H.conns])if(o!==c&&o.dev===m.id){try{o.send({t:'moved'})}catch{}const q=o;setTimeout(()=>q.gone(),300);o.dev=null}
+  c.dev=m.id;lobby();return push();
+ }
+ if(!c.dev)return;
+ if(m.t==='ping')return c.send({t:'pong'});
+ if(m.t==='seat'){
+  const i=m.i,s=H.seats[i];if(!Number.isInteger(i)||i<0||i>=S.g.length||i===H.mine||(s&&s.id!==c.dev&&linked(s.id)))return push(true);
+  const o=seatOf(c.dev);if(o>=0)H.seats[o]=null;H.seats[i]={id:c.dev,undo:[]};keepRoom();say(`${S.who[i].name} is on a phone`);lobby();return push();
+ }
+ if(m.t==='bye'){const o=seatOf(c.dev);if(o>=0)H.seats[o]=null;keepRoom();return c.gone()}
+ // Each action carries a rising number, so one that is sent again after a lost connection counts once
+ if(m.t==='op'&&Number.isSafeInteger(m.n)&&m.o&&typeof m.o==='object'){
+  if(m.n>(H.n[c.dev]||0)){H.n[c.dev]=m.n;const i=seatOf(c.dev);if(i>=0&&m.e===H.e)run(i,m.o,H.seats[i].undo);keepRoom()}
+  push();
+ }
+}
+// What a player may do from their own phone: their own life and commander damage, ending their own turn, and taking back their own last change
+function run(i,o,past){
+ if(i>=S.g.length)return;
+ const int=d=>Number.isInteger(d)&&d&&Math.abs(d)<=100,f=finger;finger=null;if(rolls){clearTimeout(rollT);rolls=null}
+ const mark=(k,d)=>{const l=past.at(-1),t=Date.now();if(!d)return;if(l&&l.k===k&&t-l.t<1500){l.d+=d;l.t=t;if(!l.d)past.pop()}else past.push({k,d,t});if(past.length>50)past.shift()};
+ const hit=(j,d)=>{const v=S.g[i].cmd[j]||0;cmdr(i,j,d);return(S.g[i].cmd[j]||0)-v};
+ try{
+  if(o.k==='life'&&int(o.d)){life(i,o.d);mark('life',o.d)}
+  if(o.k==='cmd'&&int(o.d)&&/^[0-5]b?$/.test(o.j)&&seat(o.j)<S.g.length&&seat(o.j)!==i&&(!isB(o.j)||S.who[seat(o.j)].partner||S.g[i].cmd[o.j]))mark('cmd'+o.j,hit(o.j,o.d));
+  if(o.k==='undo'){const l=past.pop();if(l)l.k==='life'?life(i,-l.d):hit(l.k.slice(3),-l.d)}
+  const t=S.x.turn;
+  if(o.k==='end'&&t&&side(t.p)===side(i)&&o.at===t.at&&!!o.as===!!asked)endTurn();
+  if(o.k==='first'&&!t)turnTo(i,1,i);
+ }finally{finger=f}
+ paint();
+}
+// Runs after every save on this phone, before anything else can change
+window.roomSaved=()=>{
+ if(!H)return;const top=S.log.at(-1),was=H.top;
+ if(top!==was){
+  const flip=sw=>{const[a,b]=sw;[H.seats[a],H.seats[b]]=[H.seats[b],H.seats[a]];if(H.mine===a)H.mine=b;else if(H.mine===b)H.mine=a};
+  const seen=top&&H.done.has(top),undone=was&&!S.log.includes(was)&&S.log.length<300&&S.g!==H.g;
+  if(undone&&was.sw)flip(was.sw);else if(!undone&&!seen&&top?.sw)flip(top.sw);
+  if(top)H.done.add(top);
+  if(undone?was.key==='new':!seen&&top?.key==='new')H.e=rnd(6);
+  if(H.mine>=S.g.length)H.mine=-1;H.top=top;keepRoom();
+ }
+ if(S.g!==H.g){H.g=S.g;H.own=[];H.seats.forEach(s=>{if(s)s.undo=[]})}
+ push();
+};
+const undoText=p=>{const l=p?.at(-1);return l?`${l.k==='life'?'Life':'Damage from '+cname(l.k.slice(3))} ${sgn(l.d)}`:''};
+function look(i,past){
+ const t=S.x.turn;
+ return{t:'v',e:H.e,you:i<S.g.length?i:-1,undo:undoText(past),as:!!asked,mon:S.x.mon??-1,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
+  P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),m:p.cmd}))};
+}
+let pushT=0;
+function push(all){
+ if(all&&H)for(const c of H.conns)c.last='';
+ if(H&&!pushT)pushT=setTimeout(()=>{pushT=0;if(!H)return;
+  for(const c of H.conns)if(c.dev&&c.open){const i=seatOf(c.dev),v={...look(i,H.seats[i]?.undo),ack:H.n[c.dev]||0},s=JSON.stringify(v);if(s!==c.last)try{c.send(v);c.last=s}catch{}}
+  if(H.mine>=0){V=look(H.mine,H.own);draw()}},40);
+}
+window.roomPainted=()=>{if(H)push()};
+
+// ---- Guest
+function join(code){
+ if(H)closeRoom();if(J)quit();why='';V=null;window.joining=true;
+ J={code,out:[],n:0,tries:0,last:0,live:false};put(JK,{code,t:Date.now()});open('wait');dial();
+}
+async function dial(){
+ const j=J;if(!j)return;clearTimeout(j.t);j.live=false;const a=j.a={};hang(j);
+ const fail=w=>{if(J!==j||j.a!==a)return;j.a=null;clearTimeout(j.t);hang(j);j.live=false;j.why=w;j.lost??=Date.now();j.t=setTimeout(dial,Math.min(8000,700*2**j.tries++));status();setTimeout(status,1300)};
+ j.fail=fail;status();
+ try{await lib('peerjs.min.js')}catch{return fail('net')}
+ if(J!==j||j.a!==a)return;
+ j.t=setTimeout(()=>fail(p.open?'path':'net'),15000);
+ const p=j.peer=new Peer(ID+'g-'+rnd(20),{debug:0});
+ p.on('error',e=>{if(!j.live)fail(e.type==='peer-unavailable'?'host':e.type==='browser-incompatible'?'browser':e.type==='webrtc'?'path':'net')});
+ p.on('open',()=>{if(j.a!==a||j.conn)return;
+  const c=j.conn=p.connect(ID+j.code,{reliable:true,serialization:'json'});
+  c.on('open',()=>{j.last=Date.now();c.send({t:'hi',p:PROTO,id:device})});
+  c.on('close',()=>fail('lost'));c.on('error',()=>fail('path'));
+  c.on('data',m=>{if(J!==j||j.a!==a||!m)return;j.last=Date.now();
+   if(m.t==='closed')return over('The host closed this game.');
+   if(m.t==='moved')return over('This game is open in another window on this phone.');
+   if(m.t==='old')return over(m.p>PROTO?'This phone has an older version of the app. Close it and open it again, then use Update now under Others.':'The host’s phone has an older version of the app. On that phone, use Update now under Others.');
+   if(m.t!=='v')return;let v;try{v=clean(m)}catch{return}
+   const first=!j.live;if(first){j.live=true;j.tries=0;j.why='';j.lost=null;clearTimeout(j.t);put(JK,{code:j.code,t:Date.now()})}
+   j.n=Math.max(j.n,v.ack);j.out=j.out.filter(o=>o.m.n>v.ack);if(first)j.out.forEach(post);
+   V=v;status();
+   if(v.you>=0){if($('room').open&&(mode==='wait'||(mode==='seats'&&j.want!=null)))$('room').close();j.want=null;single();draw()}
+   else{if($('hits').open)$('hits').close();if($('solo').open)$('solo').close();open('seats')}
+  });
+ });
+}
+const hang=j=>{const p=j.peer;j.peer=j.conn=null;try{p?.destroy()}catch{}};
+// Only plain values the page knows how to draw get through
+function clean(m){
+ const num=x=>Number.isFinite(x)?Math.trunc(x):0,str=(x,n=60)=>String(x??'').slice(0,n);
+ const P=m.P.slice(0,6).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-5]b?$/.test(k)).map(([k,v])=>[k,num(v)]))}));
+ if(P.length<2)throw 0;const you=Number.isInteger(m.you)&&m.you>=0&&m.you<P.length?m.you:-1;
+ return{e:str(m.e),you,undo:str(m.undo,120),as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
+}
+function quit(){
+ const j=J;if(!j)return;try{j.conn?.send({t:'bye'})}catch{}
+ J=null;V=null;window.joining=false;clearTimeout(j.t);put(JK,null);const p=j.peer;setTimeout(()=>{try{p?.destroy()}catch{}},300);
+ for(const k of['hits','solo'])if($(k).open)$(k).close();
+}
+function over(t){const j=J;J=null;V=null;window.joining=false;clearTimeout(j.t);put(JK,null);hang(j);for(const k of['hits','solo'])if($(k).open)$(k).close();why=t;open('join')}
+setInterval(()=>{const now=Date.now();
+ if(J?.live){if(now-J.last>10000)J.fail('lost');else try{J.conn.send({t:'ping'})}catch{}}
+ if(H)for(const c of[...H.conns])if(now-c.seen>25000)c.gone();
+ if(J)status()},3000);
+const wake=()=>{if(document.hidden)return;if($('solo').open||H)awake();if(J&&(!J.live||Date.now()-J.last>5000)){J.tries=0;dial()}if(H&&!H.on){H.tries=0;listen()}};
+document.addEventListener('visibilitychange',wake);addEventListener('online',wake);
+
+// ---- The single player view, the same on the host's phone and on the others
+const post=q=>{q.sent=true;try{J.conn.send(q.m)}catch{}};
+const send=o=>{
+ if(!V||V.you<0)return;
+ if(H){run(H.mine,o,H.own);V=look(H.mine,H.own);return draw()}
+ const l=J.out.at(-1);
+ // Taps made while disconnected add up into one message
+ if(!J.live&&l&&!l.sent&&l.m.e===V.e&&o.d&&l.m.o.k===o.k&&l.m.o.j===o.j&&Math.abs(l.m.o.d+o.d)<=100&&l.m.o.d+o.d)l.m.o.d+=o.d;
+ else{const m={t:'op',n:++J.n,e:V.e,o};J.out.push({m});if(J.live)post(J.out.at(-1))}
+ draw();
+};
+// What the host said, plus the taps it has not answered yet
+function now(){
+ const p={...V.P[V.you],m:{...V.P[V.you].m}};
+ if(J)for(const{m:{e,o}}of J.out)if(e===V.e){if(o.k==='life')p.l+=o.d;if(o.k==='cmd'){p.m[o.j]=(p.m[o.j]||0)+o.d;p.l-=o.d}}
+ return p;
+}
+function single(){if(!$('solo').open){$('solo').shape='';$('solo').showModal();awake()}}
+let was=null,sumT,sum=0,mineNow=false;
+const keys=j=>[String(j),...(V.P[j].x||now().m[j+'b']?[j+'b']:[])];
+function draw(){
+ if(!V||V.you<0||!$('solo').open)return;
+ const D=$('solo'),me=now(),ops=V.P.map((_,j)=>j).filter(j=>j!==V.you),shape=JSON.stringify([V.e,V.you,V.P.map(p=>[p.n,p.c])]),q=s=>D.querySelector(s),set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+ // Go round the table from the next seat
+ if(D.shape!==shape){D.shape=shape;was=null;sum=0;const col=c=>`--c:${C[c][0]};--t:${C[c][1]}`;
+  q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small></button>`).join('');
+  const m=q('.so-m');m.style=col(me.c);m.innerHTML=`${art(me.c)}<button class="so-t" data-l="-1" aria-label="Lose 1 life">−</button><button class="so-t up" data-l="1" aria-label="Gain 1 life">+</button><div class="so-l"></div><div class="so-w" role="status"></div><button class="so-n" data-me aria-label="Your menu, ${esc(me.n)}"><span>${burger}<u>${esc(me.n)}</u></span></button><div class="so-c"></div>`}
+ for(const j of ops){const b=q(`[data-op="${j}"]`),p=V.P[j],hit=keys(j).map(k=>me.m[k]||0),t=[hit.some(Boolean)&&`Cmd ${hit.join(' + ')}`,p.p&&`Poison ${p.p}`].filter(Boolean);
+  set(b.children[1],String(p.l));set(b.children[2],t[0]||'');b.classList.toggle('turn',!!V.turn?.p.includes(j));b.classList.toggle('out',!!p.o);b.setAttribute('aria-label',`${p.n}, ${p.l} life. Tap for commander damage from them`)}
+ const l=q('.so-l'),m=q('.so-m');set(l,String(me.l));
+ if(was!==null&&was!==me.l){const d=me.l-was;sum+=d;bump(l,d);clearTimeout(sumT);sumT=setTimeout(()=>{sum=0;draw()},2000)}was=me.l;
+ const my=!!V.turn?.p.includes(V.you);m.classList.toggle('turn',my);m.classList.toggle('out',!!me.o);set(q('.so-w'),me.o||(sum?sgn(sum):''));
+ const chips=me.p?`<span>Poison ${me.p}</span>`:'';if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
+ if(my&&!mineNow){try{navigator.vibrate?.(120)}catch{}move(m,[{transform:'scale(.94)'},{transform:'none'}],{duration:380})}mineNow=my;
+ const e=$('soend'),waiting=!!J?.out.some(({m:x})=>x.e===V.e&&(x.o.k==='end'||x.o.k==='first'));
+ e.hidden=!!V.turn&&!my;e.disabled=waiting;set(e,!V.turn?'I go first':V.as?'Drew? End turn':`End turn ${V.turn.n}`);
+ set(q('.so-b p'),!V.turn?'Nobody has started yet':my?(V.as?'You are the monarch. Draw a card.':'Your turn'):`${list(V.turn.p.map(j=>V.P[j].n))}: turn ${V.turn.n}`);
+ if($('hits').open)hitBox();
+}
+let foe=-1;
+function hitBox(){
+ const p=V.P[foe];if(!p||foe===V.you)return $('hits').close();const me=now(),k=keys(foe),key=foe+k.join()+p.n,b=$('hits').firstElementChild;
+ if(b.key!==key){b.key=key;b.innerHTML=head('Damage from '+esc(p.n))+`<p style="margin:0 0 10px">Commander damage. It also comes off your life.</p>`+k.map((x,n)=>`<div class="row" style="margin-bottom:8px"><span>${esc(p.x?p.x[n]:p.n)}</span><button data-h="${x}" data-d="-1" aria-label="1 less">−</button><b data-v="${x}"></b><button data-h="${x}" data-d="1" aria-label="1 more">+</button></div>`).join('')}
+ for(const x of k){const v=me.m[x]||0;b.querySelector(`[data-v="${x}"]`).textContent=v;b.querySelector(`[data-h="${x}"]`).disabled=v<1}
+}
+const hold={};
+$('solo').addEventListener('pointerdown',e=>{const b=e.target.closest('.so-t');if(!b||e.button)return;const d=+b.dataset.l,h=hold[e.pointerId]={d};
+ const tick=()=>{h.held=true;send({k:'life',d:d*10});h.t=setTimeout(tick,700)};h.t=setTimeout(tick,550);try{b.setPointerCapture(e.pointerId)}catch{}});
+const lift=(e,ok)=>{const h=hold[e.pointerId];if(!h)return;clearTimeout(h.t);delete hold[e.pointerId];if(ok&&!h.held)send({k:'life',d:h.d})};
+addEventListener('pointerup',e=>lift(e,true));addEventListener('pointercancel',e=>lift(e,false));
+$('solo').addEventListener('contextmenu',e=>e.preventDefault());
+$('solo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l&&e.detail===0&&!e.pointerType)send({k:'life',d:+b.dataset.l});
+ if(b.dataset.op){foe=+b.dataset.op;$('hits').firstElementChild.key='';hitBox();$('hits').showModal()}
+ if('me'in b.dataset)open('me');
+ if(b.id==='soend')send(V.turn?{k:'end',at:V.turn.at,as:V.as}:{k:'first'})});
+$('hits').addEventListener('click',e=>{if(e.target===$('hits')||e.target.closest('[data-close]'))return $('hits').close();const b=e.target.closest('[data-h]');if(b)send({k:'cmd',j:b.dataset.h,d:+b.dataset.d})});
+$('solo').addEventListener('cancel',e=>e.preventDefault());
+
+// ---- Dialogs
+const WHY={net:'Could not reach the connection service. Check this phone’s internet.',host:'The host’s phone is not answering. Check the code, and that the host’s screen is on with the app open.',path:'The phones found each other but could not connect. Put both on the same Wi-Fi, or on one phone’s hotspot.',lost:'The connection dropped.',browser:'This browser cannot connect to other phones.'};
+function status(){
+ const x=$('solo').querySelector('.so-x'),bad=!!J&&!J.live&&J.lost&&Date.now()-J.lost>1200,t=bad?`Reconnecting. Your taps are kept.${Date.now()-J.lost>15000?' '+WHY[J.why||'lost']:''}`:'';
+ x.hidden=!t;if(x.textContent!==t)x.textContent=t;
+ if($('room').open&&mode==='wait'&&J)$('rwt').textContent=J.why?WHY[J.why]+' Trying again…':'Connecting to the host’s phone…';
+}
+function label(){$('rhost').innerHTML=H?`Room ${H.code}<small>${phones()}</small>`:'Host this game<small>Others join it</small>';$('rjoin').hidden=!!H;$('rhost').classList.toggle('wide',!!H)}
+const phones=()=>{const n=[...H.conns].filter(c=>c.dev&&seatOf(c.dev)>=0).length;return n===1?'1 phone joined':n+' phones joined'};
+function lobby(){label();if($('room').open&&mode==='host')open('host')}
+const person=(p,x)=>`<div class="rs">${dotOf(p.c)}<span>${esc(p.n)}</span>${x}</div>`;
+function open(m){
+ mode=m;const b=$('room').firstElementChild,y=b.scrollTop;let h='';
+ if(m==='host'){
+  const url=location.origin+location.pathname+'#join='+H.code;
+  h=head('Room')+`<div class="rc">${H.code.slice(0,3)} ${H.code.slice(3)}</div><div class="rq" id="rqr"></div><p role="status">${H.on?'Scan this with the phone’s camera, or open the app there and use Others, then Join a game.':H.tries>2?'Could not reach the connection service. Check this phone’s internet. Trying again…':'Opening the room…'}</p>
+  <h3>Players</h3>${S.g.map((_,i)=>person({n:S.who[i].name,c:S.who[i].c},H.mine===i?'<em>This phone</em>':H.seats[i]?`<em>${linked(H.seats[i].id)?'Joined':'Away'}</em><button class="b" data-rm="free:${i}" aria-label="Free the seat of ${esc(S.who[i].name)}">Free</button>`:'<em>Open</em>')).join('')}
+  <h3>This phone shows</h3><div class="set">${btn('data-rm="mine:-1"',H.mine<0,'Whole table')}${S.g.map((_,i)=>H.seats[i]&&linked(H.seats[i].id)?'':btn(`data-rm="mine:${i}"`,H.mine===i,dotOf(S.who[i].c)+esc(S.who[i].name))).join('')}</div>
+  <p>Keep this phone on with the app open. If it locks, the others wait and then reconnect.</p><button class="b" data-rm="shut" style="width:100%">Close the room</button>`;
+  lib('qrcode.js').then(()=>{const e=$('rqr');if(!e||e.firstChild)return;const q=qrcode(0,'M');q.addData(url);q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}).catch(()=>{});
+ }
+ if(m==='join')h=head('Join a game')+`${why?`<p role="alert"><b>${esc(why)}</b></p>`:''}<form id="rform"><p>Type the code shown on the host’s phone.</p><input id="rin" aria-label="Room code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7"><p id="rbad" role="alert"></p><button class="b go" style="width:100%">Join</button></form><p>The game on this phone is kept for later.</p>`;
+ if(m==='wait')h=`<h2>Joining ${J.code.slice(0,3)} ${J.code.slice(3)}</h2><p id="rwt" role="status">Connecting to the host’s phone…</p><button class="b" data-rm="quit" style="width:100%">Cancel</button>`;
+ if(m==='seats')h=`<h2>Who are you?</h2><div class="list" style="margin:12px 0">${V.P.map((p,i)=>V.free[i]||i===V.you?`<button class="b" data-rm="sit:${i}">${dotOf(p.c)}${esc(p.n)}${i===V.you?' (you)':''}</button>`:`<button class="b" disabled>${dotOf(p.c)}${esc(p.n)}, taken</button>`).join('')}</div><button class="b" data-rm="${V.you>=0?'back':'quit'}" style="width:100%">${V.you>=0?'Back':'Leave'}</button>`;
+ if(m==='me')h=head(esc(V.P[V.you].n))+`<div class="hb"><button class="b go wide" data-rm="undo" ${V.undo?'':'disabled'}>Undo my last change${V.undo?`<small>${esc(V.undo)}</small>`:''}</button>${H?'<button class="b" data-rm="table">Whole table</button><button class="b" data-rm="host">Room and code</button>':'<button class="b" data-rm="seats">Change seat</button><button class="b" data-rm="quit">Leave game</button>'}</div>${J?`<p>Room ${J.code.slice(0,3)} ${J.code.slice(3)}</p>`:''}`;
+ if(b.h!==h){b.innerHTML=b.h=h;b.scrollTop=y}
+ if(!$('room').open)$('room').showModal();
+}
+$('room').addEventListener('close',()=>{$('room').firstElementChild.h=''});
+$('room').addEventListener('cancel',e=>{if(J&&(mode==='wait'||mode==='seats')){e.preventDefault();if(V?.you>=0)$('room').close()}});
+$('room').addEventListener('submit',e=>{e.preventDefault();const c=tidy($('rin').value);if(!okCode(c))return $('rbad').textContent='The code has 6 letters and numbers. It never uses I, L, O, 0 or 1.';$('rin').blur();join(c)});
+$('room').addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')||(e.target===$('room')&&['host','join','me'].includes(mode)))return $('room').close();
+ const r=e.target.closest('[data-rm]')?.dataset.rm;if(!r)return;const[k,v]=r.split(':');
+ if(k==='shut'){closeRoom();$('room').close();say('The room is closed')}
+ if(k==='free'&&H){H.seats[+v]=null;keepRoom();push(true);open('host')}
+ if((k==='mine'||k==='table')&&H){H.mine=k==='table'?-1:+v;H.own=[];if(H.mine>=0){H.seats[H.mine]=null;V=look(H.mine,H.own)}keepRoom();push();$('room').close();if(H.mine>=0){single();draw()}else if($('solo').open)$('solo').close()}
+ if(k==='host')open('host');if(k==='seats')open('seats');if(k==='back')$('room').close();
+ if(k==='sit'&&J){J.want=+v;if(J.live)J.conn.send({t:'seat',i:+v})}
+ if(k==='undo'){send({k:'undo'});$('room').close()}
+ if(k==='quit'){quit();$('room').close()}
+});
+$('rhost').onclick=()=>{$('more').close();if(!H)host();open('host')};
+$('rjoin').onclick=()=>{$('more').close();why='';open('join')};
+
+// ---- Opening a link, or coming back after the page was closed
+function link(){
+ const c=/^#join=(\w{6})$/.exec(location.hash)?.[1]?.toUpperCase();if(!c)return false;window.history.replaceState(null,'',location.pathname);
+ if(!okCode(c)||c===H?.code)return false;join(c);return true;
+}
+const r=get(RK),j=get(JK),recent=o=>o&&okCode(String(o.code))&&Date.now()-o.t<KEEP;
+if(recent(r)&&location.hash!=='#join='+r.code&&/^#join=/.test(location.hash))put(RK,null);else if(recent(r))host(r);
+if(!link()&&!H&&recent(j))join(j.code);
+addEventListener('hashchange',link);label();
+})();
+
 }
 </script><script src="web.js"></script></body></html>

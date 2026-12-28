@@ -20,7 +20,7 @@ $('addhome').onclick = () => { $('more').close(); help(); };
 $('fresh').onclick = () => { $('fresh').disabled = true; waiting?.postMessage('update'); };
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; });
 addEventListener('appinstalled', () => { offer = null; boxes(); });
-try { if (!installed() && (iOS || android) && !localStorage.getItem('mtg-home')) { localStorage.setItem('mtg-home', '1'); setTimeout(() => { if (!document.querySelector('dialog[open]')) help(); }, 900); } } catch {}
+try { if (!window.joining && !installed() && (iOS || android) && !localStorage.getItem('mtg-home')) { localStorage.setItem('mtg-home', '1'); setTimeout(() => { if (!document.querySelector('dialog[open]')) help(); }, 900); } } catch {}
 boxes();
 // Send the backup through the phone's share sheet, or download it where there is none
 window.shareFile ||= async (name, text) => {

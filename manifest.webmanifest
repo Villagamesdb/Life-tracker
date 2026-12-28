@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Magic life tracker",
  "short_name": "Life tracker",
- "description": "Life counter for 2 to 6 players",
+ "description": "Life counter for 2 to 10 players",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

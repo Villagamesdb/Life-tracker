@@ -1,0 +1,31 @@
+{
+ "id": "./",
+ "name": "Magic life tracker",
+ "short_name": "Life tracker",
+ "description": "Life counter for 2 to 6 players",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#15121a",
+ "theme_color": "#15121a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

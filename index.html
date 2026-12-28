@@ -225,6 +225,15 @@ dialog.box,#sheet{translate:none;scale:.94}dialog[open]{opacity:1;translate:none
 .stick{position:sticky;bottom:-16px;margin-top:14px;padding:12px 0 16px;background:linear-gradient(transparent,var(--bg) 12px)}.stick #start{width:100%;min-height:54px;font-size:18px}.stick.set{z-index:1}
 #dbox{position:relative;width:170px;height:170px;margin:26px auto;max-width:none;display:grid;place-items:center}#dshape{position:absolute;inset:0;background:var(--ink)}#dbox #res{position:relative;min-height:0;color:var(--bg);font-size:74px;line-height:1}
 #dshape.d20{clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%)}#dshape.d20::after{content:"";position:absolute;inset:0;background:var(--line);opacity:.28;clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%,50% 0,50% 17%,18% 72%,82% 72%,50% 17%)}#dshape.d6{inset:12px;border-radius:26px}#dshape.d2{border-radius:50%;background:#ffd23f;box-shadow:inset 0 0 0 9px #e0a91f}#dshape.d2+#res{font-size:44px;color:#2a1f00}
+/* Menus float over the board, as tall as they need to be. Only the Planechase and Archenemy cards take the whole screen */
+.pop,#plane:not(:has(.pv)){width:min(600px,100% - 24px);height:fit-content;max-height:86%;margin:auto;border-radius:16px;border:1px solid var(--line);container-type:inline-size;translate:none;scale:.94;box-shadow:0 14px 50px #000a}
+.pop[open],#plane[open]:not(:has(.pv)){display:flex;flex-direction:column;translate:none;scale:1}
+.pop>.sh,#plane>.sh:not(.pv){position:relative;left:0;top:0;transform:none;width:100%;height:auto;min-height:0;flex:0 1 auto}
+#find{height:86%}#find>.sh{flex:1}
+#sheet:not(.box){width:min(680px,100% - 24px);height:min(760px,100% - 72px);margin:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 50px #000a}
+dialog::backdrop{background:rgba(10,8,14,.5)}
+@starting-style{.pop[open],#plane[open]:not(:has(.pv)){translate:none;scale:.94}}
+@media(orientation:landscape) and (max-height:560px){.pop,#plane:not(:has(.pv)){width:min(720px,100% - 24px);max-height:calc(100% - 12px)}#find{height:calc(100% - 12px)}#sheet:not(.box){height:calc(100% - 12px)}}
 dialog:focus-visible,.sh:focus-visible{outline:none}
 #items li{align-items:center;gap:8px}#items time{order:9;font-size:14px;min-width:62px;text-align:end}#items b{font:700 20px/1 Grenze,Georgia,serif;padding:4px 9px;border-radius:99px;font-variant-numeric:lining-nums}#items .pl{background:#1f6440;color:#fff}#items .mn{background:#8f2a1c;color:#fff}.dot.no{visibility:hidden}.dot{flex:none}
 #items .tn{border:0;margin-top:12px;padding:6px 12px;border-radius:10px;background:var(--soft);font-weight:700}
@@ -263,7 +272,7 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 .slim .chips.many,.slim.hasl .chips.many,.slim.hasr .chips.many{width:98cqw;max-width:none;flex-wrap:nowrap}.chips em{font-style:normal}
 .p.zoom{grid-area:1/1/-1/-1!important;z-index:3;--n:0px!important;--v:0px!important}
 .crowd .bad{gap:1px;padding:0 2px}.crowd .bad span{width:18px;height:18px;font-size:12px}.crowd .bad svg{width:12px;height:12px}.crowd .bad u{display:none}.nar.crowd .bad:not(.rt) span:nth-child(n+3),.nar.crowd .bad.rt span:nth-child(n+2){display:none}.crowd .mb svg{display:none}.crowd .mb span{padding:4px 5px!important}
-.sas{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px;max-width:420px}.sas .b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;font-size:14px;line-height:1.1}
+.sas{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;max-width:420px}.sas .b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;font-size:14px;line-height:1.1}
 .mini{display:grid;gap:2px;width:34px;height:52px}.mini.w{width:58px;height:34px}.mini i{position:relative;border-radius:2px;background:currentColor;opacity:.32}.mini i::after,.map2 button::after{content:"";position:absolute;background:currentColor;border-radius:3px;left:25%;right:25%;height:3px;bottom:1px}.mini i{opacity:1;background:color-mix(in srgb,currentColor 30%,transparent)}
 .map2 button{position:relative}.map2 button::after{height:5px;bottom:3px;left:32%;right:32%}
 .e180::after{bottom:auto!important;top:1px}.map2 .e180::after{top:3px}.e90::after,.e-90::after{height:auto!important;width:3px;top:22%;bottom:22%!important;left:1px!important;right:auto!important}.map2 .e90::after,.map2 .e-90::after{width:5px;left:3px!important}.e-90::after{left:auto!important;right:1px!important}.map2 .e-90::after{left:auto!important;right:3px!important}
@@ -271,7 +280,7 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 #many10{margin-top:10px}#many10:empty{display:none}#many10 .b{margin-top:10px}#trn1{margin-top:8px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:auto;height:auto}
-dialog::backdrop{background:var(--bg)}
+#plane:has(.pv)::backdrop,#solo::backdrop{background:var(--bg)}
 #solo{overflow:hidden}#solo .so{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .so-o{display:grid;grid-template-columns:repeat(var(--w,3),minmax(0,1fr));gap:4px}
 .so-o button{position:relative;background:var(--c);color:var(--t);min-height:92px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;overflow:hidden;line-height:1.1}
@@ -301,7 +310,7 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
 <div id="fan" hidden><i>×</i><button data-f="new"></button><button data-f="dice"></button><button data-f="day"></button><button data-f="plane"></button><button data-f="turn"></button><button data-f="more"></button><button data-f="undo"></button></div>
 <div id="say" role="status"></div>
 <dialog id="sheet" aria-label="Player details"></dialog>
-<dialog id="menu" aria-label="New game"><div class="sh">
+<dialog id="menu" class="pop" aria-label="New game"><div class="sh">
  <div class="top"><h2>New game</h2><button class="b" data-close>Close</button></div>
  <h3>Players</h3><div class="set" id="ns"></div>
  <h3>Format</h3><div class="set" id="fm"></div><p id="fmh"></p>
@@ -323,22 +332,22 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
  <section><h3>Look up</h3><div class="hb"><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button></div></section>
  <section><h3>Records</h3><div class="hb"><button class="b" data-show="stats">Results</button><button class="b" data-show="log">History</button></div></section></div>
 </div></dialog>
-<dialog id="find" aria-label="Look up"><div class="sh"><div class="top"><h2>Look up</h2><button class="b" data-close>Close</button></div><div class="fbar"><div class="set two2"><button class="b" data-look="cards">Cards</button><button class="b" data-look="rules">Rules</button></div><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div><div id="fb"></div></div></dialog>
+<dialog id="find" class="pop" aria-label="Look up"><div class="sh"><div class="top"><h2>Look up</h2><button class="b" data-close>Close</button></div><div class="fbar"><div class="set two2"><button class="b" data-look="cards">Cards</button><button class="b" data-look="rules">Rules</button></div><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div><div id="fb"></div></div></dialog>
 <dialog id="plane" aria-label="Planechase"><div class="sh"></div></dialog>
-<dialog id="grp" aria-label="Change everyone's life"><div class="sh"></div></dialog>
-<dialog id="trn" aria-label="Turns"><div class="sh"></div></dialog>
-<dialog id="sts" aria-label="Seat arrangement"><div class="sh"></div></dialog>
-<dialog id="fin" aria-label="Finish game"><div class="sh"></div></dialog>
-<dialog id="stats" aria-label="Results"><div class="sh"></div></dialog>
-<dialog id="rec" aria-label="Game recap"><div class="sh"></div></dialog>
-<dialog id="dice" aria-label="Dice"><div class="sh">
+<dialog id="grp" class="pop" aria-label="Change everyone's life"><div class="sh"></div></dialog>
+<dialog id="trn" class="pop" aria-label="Turns"><div class="sh"></div></dialog>
+<dialog id="sts" class="pop" aria-label="Seat arrangement"><div class="sh"></div></dialog>
+<dialog id="fin" class="pop" aria-label="Finish game"><div class="sh"></div></dialog>
+<dialog id="stats" class="pop" aria-label="Results"><div class="sh"></div></dialog>
+<dialog id="rec" class="pop" aria-label="Game recap"><div class="sh"></div></dialog>
+<dialog id="dice" class="pop" aria-label="Dice"><div class="sh">
  <div class="top"><h2>Dice</h2><button class="b" data-close>Close</button></div>
  <div id="dbox"><div id="dshape" class="d20"></div><div id="res" aria-live="polite">?</div></div>
  <div class="set" style="justify-content:center"><button class="b" data-die="20">Roll d20</button><button class="b" data-die="6">Roll d6</button><button class="b" data-die="2">Flip a coin</button></div>
  <button class="b go" id="first" style="margin-top:16px">Roll for first player</button>
  <h3>Random opponent for</h3><div class="set" id="ro"></div>
 </div></dialog>
-<dialog id="log" aria-label="History"><div class="sh">
+<dialog id="log" class="pop" aria-label="History"><div class="sh">
  <div class="top"><h2>History</h2><button class="b" data-close>Close</button></div><ol id="items"></ol>
 </div></dialog>
 <script>
@@ -812,7 +821,7 @@ function spotlight(i){
 function show(id){
  if(id==='dice')$('first').innerHTML=`Roll for first player<small>${fresher()?'The high roll starts turn 1':'Turns are already under way and will not change'}</small>`;
  if(id==='dice')$('ro').innerHTML=S.g.map((p,i)=>dead(p)?'':btn(`data-ro="${i}"`,S.x.turn&&side(S.x.turn.p)===side(i),dotOf(S.who[i].c)+esc(S.who[i].name))).join('');
- if(id==='menu'){pick={};menu()}if(id==='log')history();if(id==='trn')turns();if(id==='sts')arrange();if(id==='plane'){peek=false;roll='';card=0;drawer='';plane()}if(id==='fin'){F=null;finish()}
+ if(id==='menu'){if(pick.hold)delete pick.hold;else pick={};menu()}if(id==='log')history();if(id==='trn')turns();if(id==='sts')arrange();if(id==='plane'){peek=false;roll='';card=0;drawer='';plane()}if(id==='fin'){F=null;finish()}
  if(!$(id).open)$(id).showModal();if(id==='plane')fitCard();$(id).firstElementChild.scrollTop=0;if(id==='stats')stats();if(id==='rec')recap();
 }
 // Planechase. The planar deck is kept as a short string, one character per card, because every undo step stores it
@@ -1422,6 +1431,9 @@ $('table').addEventListener('click',e=>{
  else if(d.note){const go=d.go;if(go==='fin')show('fin');else if(go==='end')endTurn();else{note=null;paint();if(go==='menu')big(+d.note)}}
 });
 document.querySelectorAll('dialog').forEach(D=>D.addEventListener('click',e=>{if(e.target.closest('[data-close]'))D.close()}));
+// Tapping the board beside a menu closes it. New game keeps what was picked, in case that was an accident
+let down=null;addEventListener('pointerdown',e=>down=e.target,true);
+addEventListener('click',e=>{const D=e.target;if(D!==down||!D.matches?.('dialog[open]')||D.matches('#more,#room,#hits,#solo'))return;const b=D.getBoundingClientRect();if(e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom)return;if(D.id==='menu')pick.hold=true;D.close()});
 $('sheet').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const{k,s,m,add,del}=b.dataset;
  if(add){addToken(open,add);return $('sheet').close()}

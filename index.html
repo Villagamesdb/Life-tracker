@@ -28,7 +28,7 @@ button{border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-c
 #table{height:100%;display:grid;gap:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .p{container-type:size;position:relative;overflow:hidden;border-radius:20px;background:var(--c);color:var(--t)}
 .in{position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;transform:translate(-50%,-50%) rotate(var(--r));container-type:size;overflow:hidden}
-.side .in{width:100cqh;height:100cqw}
+.side .in{width:100cqh;height:100cqw}.p,.in{overflow:clip} /* unlike hidden, nothing can scroll it */
 .art{overflow:visible;position:absolute;height:135cqh;width:135cqh;left:50%;top:50%;transform:translate(-50%,-47%);pointer-events:none}
 .tap{position:absolute;inset:0 50% 0 0;background:none;font:600 min(18cqh,44px)/1 Grenze,Georgia,serif;text-align:left;padding:0 5cqw}
 .tap.up{inset:0 0 0 50%;text-align:right}
@@ -222,7 +222,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 .looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lk{position:relative;overflow:hidden;height:74px;border-radius:12px;background:var(--c);color:var(--t);font-weight:700;font-size:15px;padding:0}
 .lk .art{height:125%;width:auto;aspect-ratio:1}.lk span{position:relative}.lk[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .dk{display:flex;gap:8px;margin-bottom:8px}.dk .b{flex:1;min-width:0;display:flex;align-items:center;gap:2px;text-align:left;min-height:52px}.dk span{flex:1;min-width:0;overflow-wrap:anywhere}.dk small{flex:none;font-weight:400;margin-left:10px;opacity:.85}.dk .dot{flex:none}
-.foot [data-a]{margin-left:-12px}.foot [hidden]{display:none}
+.foot [hidden]{display:none}
 dialog.box{width:min(420px,100% - 24px);height:fit-content;margin:12px auto auto;border-radius:16px;container-type:normal;border:1px solid var(--line)}
 .box .sh{position:static;width:auto;height:auto;transform:none}.box label{display:block;font-weight:700;margin-top:10px}.box label input{margin-top:4px}
 #tip{position:fixed;z-index:6;left:50%;top:50%;translate:-50% 0;width:max-content;max-width:calc(100vw - 24px);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-align:center;pointer-events:none;animation:tip 7s both}
@@ -682,7 +682,7 @@ function build(deal){
   <button class="ub" data-take="${i}" hidden></button><button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button><button class="qh" data-i="${i}" hidden></button><button class="qh" data-i="${i}" hidden></button>
   <button class="note" data-note="${i}" hidden></button>
   ${[['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
-   <div class="foot">${k==='me'?`<button data-a="pg:main" data-p="${i}" hidden>Back</button>`:''}<span>${l}</span><b></b><button data-done="${i}">Done<i></i></button></div></div>`).join('')}
+   <div class="foot"><b></b><button data-done="${i}">Done<i></i></button></div></div>`).join('')}
   <button class="swp" data-swap="${i}"></button></div></section>`}).join('')+
   `<div id="seam" class="${flat?'up ':''}${laid}" style="--w:${wd};grid-area:${flat?1:L.bar}/${L.seam?L.seam[0]:1}/auto/${L.seam?L.seam[1]:-1}"><div id="lf"><button id="who"></button><button id="pln"></button></div><button id="mid"></button><div id="rt"><div class="rw"><button id="endt"></button></div><button id="pd"></button></div></div>`;
  notch();
@@ -697,30 +697,20 @@ function tiles(i,k){
  return tokens(p).map(t=>[t.n,t.n,...(TOK[t.n]||['#4a4155','#f7f2e8']),t.c,false]);
 }
 // The menu inside a panel: [action, icon, label, pressed (null when it opens something), full name]
-function items(i,page){
- const p=S.g[i],w=S.who[i],ring=p.ct.ring||0,sp=p.ct.speed||0,day=S.x.day;
- const st=[['m:mon','mon','Monarch',S.x.mon===i],['m:ini','ini','Initiative',S.x.ini===i],['m:city','city','Blessing',!!p.city,'City’s blessing'],
-  ['day',day==='night'?'night':'day',day==='night'?'Night':day?'Day':'Day/night',!!day,`Day and night: ${day||'off'}`],
-  ['up:ring','ring',ring?`Ring ${ring}`:'The Ring',ring>0,`The Ring tempts you, ${ring} so far`],['up:speed','speed',sp>3?'Max speed':sp?`Speed ${sp}`:'Speed',sp>0],['big','dun','Dungeon',!!p.dun,ring?'Dungeon and Ring abilities':'Dungeon']];
- const go=[['win:cmd','cmd','Damage',null,'Commander damage'],['win:tok','tok','Tokens',null],['win:ct','ct','Counters',null],['rnd','dice','Pick foe',null,'Pick a random opponent'],['pg:cust','cust','Customize',null]];
- if(page==='cust')return[['look','cust','Colours',null],['decks','deck','Decks',null],['names','pen','Names',null,'Player and commander names'],['art','pic','Card art',null,'Commander card art as the background'],['partner','two','Partners',!!w.partner,'Two commanders']];
- return page==='more'?go:page==='some'?[...st,['pg:more','more','More',null]]:[...st,...go];
-}
+// Only what has no other place. Statuses is the way in when End turn or a quick button covers the damage tab
+const items=i=>[['names','pen','Names',null,'Player and commander names'],['look','cust','Colours',null],['decks','deck','Decks',null],['art','pic','Card art',null,'Commander card art as the background'],['partner','two','Partners',!!S.who[i].partner,'Two commanders'],['win:cmd','mon','Statuses',null,'Monarch, Initiative, City’s blessing, day and night, the Ring'],['big','dun','Dungeon',!!S.g[i].dun,'Dungeon and Ring abilities'],['rnd','dice','Pick foe',null,'Pick a random opponent']];
 // Most even grid whose buttons are big enough to tap, or nothing if they would be too small
 function fitGrid(n,W,H){
  let b=null;for(let c=1;c<=n;c++){const q=Math.ceil(n/c),w=(W-3)/c-3,h=(H-3)/q-3;if(w<52||h<44)continue;const s=Math.abs(Math.log(w/h/1.4))+(c*q-n)*.12;if(!b||s<b.s)b={s,c,w,h,gap:c*q-n}}
  return b;
 }
 function menuFill(el,i){
- const box=el.firstElementChild,W=box.clientWidth,H=box.clientHeight;let page=win.get(i)?.page||'main';
- let L=items(i,page),g=fitGrid(L.length,W,H);if(page==='main'&&!g){page='some';L=items(i,page);g=fitGrid(L.length,W,H)}
- g??={c:Math.min(4,L.length),w:0,h:0,gap:0};
- const sig=[page,g.c,L.length].join();
+ const box=el.firstElementChild,W=box.clientWidth,H=box.clientHeight;const L=items(i),g=fitGrid(L.length,W,H)||{c:Math.min(4,L.length),w:0,h:0,gap:0};
+ const sig=[g.c,g.gap].join();
  if(el.dataset.sig!==sig){
   el.dataset.sig=sig;box.style.gridTemplateColumns=`repeat(${g.c},minmax(0,1fr))`;box.style.gridAutoRows='minmax(0,1fr)';
   box.classList.toggle('small',g.w<76);box.classList.toggle('low',g.h<52&&g.w>=100);
   box.innerHTML=L.map(([a],x)=>`<button class="mi" data-a="${a}" data-p="${i}"${g.gap&&x===L.length-1?` style="grid-column:span ${g.gap+1}"`:''}></button>`).join('');
-  el.querySelector('.foot [data-a]').hidden=page==='main'||page==='some';el.querySelector('.foot span').textContent=page==='cust'?'Customize':'Menu';el.querySelector('.foot span').hidden=page!=='main'&&page!=='some'&&W<300;
  }
  L.forEach(([a,ic,l,on,full],x)=>{const e=box.children[x],h=(I[ic]||PIC[ic])+`<span>${l}</span>`;
   if(e.h!==h){const old=e.h;e.innerHTML=e.h=h;if(old)move(e,[{transform:'scale(.85)'},{transform:'none'}],{duration:260})}
@@ -756,14 +746,12 @@ function openList(h){
 }
 function act(i,a){
  const[k,v]=a.split(':');
- if(k==='pg'){win.get(i).page=v;paint();return pane(i,'me').querySelector('.mi').focus({preventScroll:true})}
  if(k==='win'){win.delete(i);paint();return harm(i,v)}
  if(k==='big')return big(i);if(k==='rnd'){win.delete(i);paint();return spotlight(i)}if(k==='art')return artBox(i);
  if(k==='names')return typing(i);if(k==='look')return look(i);if(k==='decks')return deckBox(i);
  if(k==='partner'){mech(i,'partner');remember(S.who[i])}
  if(k==='m')mech(i,v);
  if(k==='day')mech(i,'day:'+({'':'day',day:'night',night:''}[S.x.day||'']));
- if(k==='up')counter(i,v,1);
  paint();
 }
 function fill(el,i){
@@ -795,7 +783,7 @@ function fitLife(el,i){
  set('--lt',(low?65:38)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
 }
 // With many players on a phone, an open window takes the whole screen so its buttons stay big enough
-const tight=()=>S.g.length>6&&Math.min(innerWidth,innerHeight)<600;
+const tight=()=>{const m=Math.min(innerWidth,innerHeight);return S.g.length>6&&m<600||S.g.length>4&&m<360};
 const p_wide=el=>el.firstElementChild.offsetWidth;
 const p_life=i=>S.g[i].life+' life';
 function paint(){
@@ -1551,14 +1539,14 @@ function big(i){
 }
 // Help. Each topic is a title and a list of lines, so it is easy to keep up to date
 const HOWTO=()=>[
- ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Customize</b>, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
- ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the menu behind your name.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
+ ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
+ ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the <b>Cmd damage</b> window.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
  ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
  ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
- ['Monarch, dungeons, day and night',['Tap your name for Monarch, Initiative, City’s blessing, The Ring, Speed and Dungeon.','Day and night is there too, and behind the round button in the middle.']],
+ ['Monarch, dungeons, day and night',['Tap your name, then <b>Statuses</b>, or tap <b>Cmd damage</b>. Monarch, Initiative, City’s blessing, Day/night and the Ring are in a row under the seats.','Day and night is behind the round button in the middle too.','For a dungeon, or to read what the Ring does, tap your name, then <b>Dungeon</b>.']],
  ['Fixing a mistake',['Right after a change, <b>Undo</b> appears at the top of your panel for a few seconds. It only takes back your own last change.','To go back step by step, tap the round button, then <b>Undo</b>. This works for everything, even a new game.','<b>History</b>, under Others, lists every change.']],
  ['New game, players and seats',['Tap the round button, then <b>New game</b>. Choose 2 to 10 players, the format, the seats and the starting life.','<b>Same players again</b> starts over with the same people, decks and seats.','In a game, use <b>Seat arrangement</b> or <b>Swap seats</b> under Others.']],
- ['Names, colours and decks',['Tap your name, then <b>Customize</b>. You can change your name, colours and deck, and use card art as your background.','Card art needs the internet the first time.']],
+ ['Names, colours and decks',['Tap your name. You can change your name, colours and deck, and use card art as your background.','Card art needs the internet the first time.']],
  ['Dice, Planechase and Archenemy',['<b>Dice</b> and <b>Planechase</b> are behind the round button.','On the Planechase screen you can switch to Archenemy. Tap <b>?</b> there to see how each one works.']],
  ['Playing on several phones',window.roomStart?['One phone hosts: <b>Others</b>, then <b>Host this game</b>. The others scan the code, or use <b>Join a game</b> and type it.','Everyone gets their own life total, commander damage, counters, tokens and dice. This works on iPhone and Android together.','Keep the host’s phone on with the app open. All phones need the internet to connect.']:['This works in the web version of the app, on iPhone and Android together. One phone hosts and the others scan a code to join.']],
  ['Finishing a game and results',['When one player is left, tap the message on their panel to save the result. You can also use <b>Finish game</b> under Others.','<b>Results</b> shows past games and how each deck is doing.','Results are kept only on this device. Use <b>Back up or restore</b> in Results before you change phones or uninstall.']],
@@ -1567,7 +1555,7 @@ const HOWTO=()=>[
 function howTo(){
  const y=[...$('how').querySelectorAll('details[open]')].map(d=>d.dataset.h);
  view('how',head('How to use')+`<div class="hp" role="img" aria-label="A player’s panel: the name at the top opens the menu, minus on the left loses life, plus on the right gains life, tokens are on the left, counters on the right and commander damage at the bottom"><span class="c" style="top:10px"><u>${burger}Your name: menu</u></span><span class="s">‹ Tokens</span><span class="s r">Counters ›</span><span class="n">40</span><span class="m"><b>−</b>Lose 1</span><span class="m r"><b>+</b>Gain 1</span><span class="c" style="bottom:10px"><u>Cmd damage</u></span></div>
- <ul><li><b>Tap</b> the left side of your panel to lose 1 life, or the right side to gain 1. <b>Hold</b> for 10 at a time.</li><li><b>Swipe</b> up for commander damage, left for tokens and right for counters. Swipe as you see it from your seat.</li><li><b>Tap your name</b> for the menu.</li><li><b>Tap the round button</b> in the middle of the table for a new game, dice, turns, Undo and Others.</li></ul>
+ <ul><li><b>Tap</b> the left side of your panel to lose 1 life, or the right side to gain 1. <b>Hold</b> for 10 at a time.</li><li><b>Swipe</b> up for commander damage, left for tokens and right for counters. Swipe as you see it from your seat.</li><li><b>Tap your name</b> for your name, colours, decks and card art.</li><li><b>Tap the round button</b> in the middle of the table for a new game, dice, turns, Undo and Others.</li></ul>
  <h3>More help</h3>${HOWTO().map(([h,l])=>`<details name="how" data-h="${h}"${y.includes(h)?' open':''}><summary>${h}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}`);
 }
 // Upright and near the top, because the phone keyboard always faces one way
@@ -1611,7 +1599,7 @@ function first(){
 // Tap for 1, hold for steps of 10
 const holds={};
 $('table').addEventListener('pointerdown',e=>{
- const b=e.target.closest('.tap,.tb,.chips,.me,.qh')||e.target.closest('.hit');if(!b||e.button||e.target.closest('[data-done],[data-pick],[data-note],.foot [data-a]'))return;
+ const b=e.target.closest('.tap,.tb,.chips,.me,.qh')||e.target.closest('.hit');if(!b||e.button||e.target.closest('[data-done],[data-pick],[data-note]'))return;
  const id=e.pointerId,i=+(b.dataset.i??b.dataset.w);
  if(Object.values(holds).some(h=>h.drag&&!h.lost&&h.i===i))return;
  const h=holds[id]={i,kind:b.dataset.kind,key:b.dataset.key,bare:!b.dataset.i,was:win.get(i)?.k,k:b.dataset.tab,d:+b.dataset.d,held:false,late:!!b.dataset.hit&&!b.matches('.qh')&&Date.now()-(panel(i).peek||0)<500,dud:b.matches('.in>.tap,.qh')&&(Date.now()-panel(i).off<600||b.matches('.qh')&&Date.now()-S.x.turn?.at<500),foot:!!e.target.closest('.foot'),x:e.clientX,y:e.clientY,hit:+b.dataset.hit||0};

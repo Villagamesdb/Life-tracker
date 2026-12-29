@@ -272,6 +272,8 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 #first small{display:block;font-size:14px;font-weight:500;margin-top:2px}
 #fan button:disabled{opacity:1}#fan button:disabled>*{opacity:.4}
 .fbar{position:sticky;top:-16px;z-index:2;background:var(--bg);padding:8px 0 10px;display:grid;gap:8px}.fbar[hidden]{display:none}.two2{display:grid;grid-template-columns:1fr 1fr}
+#how details{border-bottom:1px solid var(--line)}#how summary{justify-content:space-between;gap:10px;min-height:52px;font-size:17px;list-style:none}#how summary::-webkit-details-marker{display:none}#how summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-5px 4px 0 0}#how details[open] summary::after{rotate:225deg;margin-top:5px}#how p,#how li{line-height:1.45}#how ul{margin:0 0 14px;padding-left:20px}#how ul{list-style:disc}#how li{display:list-item;border:0;padding:0;margin:7px 0}#how h3{margin:20px 0 4px}
+.hp{position:relative;height:196px;max-width:440px;margin:4px auto 14px;border-radius:20px;background:#1f6fb2;color:#fff;font-weight:700;font-size:14px;line-height:1.2;overflow:hidden}.hp>*{position:absolute}.hp .n{left:50%;top:50%;translate:-50% -54%;font:700 76px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums}.hp .c{left:50%;translate:-50% 0;text-align:center;white-space:nowrap}.hp .c u{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:4px 12px;border-radius:99px;background:#ffffff33}.hp svg{width:13px;height:13px;fill:currentColor}.hp .s{top:50px;padding:3px 9px;background:#ffffff33;border-radius:0 9px 9px 0}.hp .s.r{right:0;border-radius:9px 0 0 9px}.hp .m{bottom:12px;left:14px}.hp .m.r{left:auto;right:14px;text-align:right}.hp .m b{display:block;font:700 34px/.8 Grenze,Georgia,serif;margin-bottom:5px}
 #fb h3{margin:20px 0 8px}#fb details{border-bottom:1px solid var(--line)}#fb summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}#fb summary::-webkit-details-marker{display:none}#fb summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-4px 5px 0;opacity:.7}#fb details[open] summary::after{rotate:225deg;margin-top:4px}#fb details p{margin:0 0 10px;line-height:1.45}#fb details .b{margin:0 0 14px}
 #fb a.b{color:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px}.fine{font-size:14px;line-height:1.4;margin-top:22px;opacity:.85}.fine a.b{display:flex!important;margin-top:10px;font-size:15px}.hint{margin:10px 0}
 .flt{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.flt .b{flex:none}.pb{padding:0;width:46px;display:grid;place-items:center}.pb .pip{font-size:17px}.pb .pip.B,.cr2 .pip.B{box-shadow:0 0 0 1px #9a8fa6}.pb[aria-pressed=true]{background:var(--ink)}
@@ -334,6 +336,7 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .kd{min-height:120px;display:grid;place-items:center;text-align:center;font:700 92px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}.kd.wd{font-size:40px}.kr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kr .b{min-height:54px;padding:6px}
 #kform{margin-bottom:10px}
 @media(max-width:360px){#kit .sh{padding-left:12px;padding-right:12px}.kl .row{gap:5px;padding-left:6px}.kl .row span{font-size:14px;letter-spacing:-.01em}.kl em{width:26px;height:26px}.kl svg{width:17px;height:17px}.kl .row b{min-width:28px;font-size:25px}.kl .row button{width:44px}}
+.hu{margin:4px 0 10px;padding-left:20px}#room .hu{list-style:disc}#room .hu li{display:list-item;border:0;padding:0;margin:9px 0;line-height:1.4}
 body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #home ol{list-style:decimal;padding-inline-start:24px;margin:12px 0;line-height:1.5}#home li{display:list-item;border:0;padding:0;margin:10px 0}#home svg{width:20px;height:20px;fill:currentColor;vertical-align:-4px}#appbox[hidden],#appbox [hidden]{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="half"><path d="M320-220V320H-220Z"/></clipPath></svg>
@@ -361,10 +364,11 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
  <div class="top"><h2>Others</h2><button class="b" data-close>Close</button></div>
  <div class="secs"><section><h3>Play</h3><div class="hb play"><button class="b go wide" id="undo"></button><button class="b" id="all">Everyone’s life</button><button class="b" data-show="trn">Turn settings</button></div></section>
  <section><h3>Game</h3><div class="hb"><button class="b" data-show="fin">Finish game</button><button class="b" id="swap">Swap seats</button><button class="b wide" data-show="sts">Seat arrangement<small>Where everyone sits around the phone</small></button><button class="b" id="tabs"></button><button class="b" id="calm"></button></div></section>
- <section><h3>Look up</h3><div class="hb"><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button></div></section>
+ <section><h3>Help and look up</h3><div class="hb"><button class="b wide" data-show="how">How to use this app</button><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button></div></section>
  <section><h3>Records</h3><div class="hb"><button class="b" data-show="stats">Results</button><button class="b" data-show="log">History</button></div></section></div>
 </div></dialog>
 <dialog id="find" class="pop" aria-label="Look up"><div class="sh"><div class="top"><h2>Look up</h2><button class="b" data-close>Close</button></div><div class="fbar"><div class="set two2"><button class="b" data-look="cards">Cards</button><button class="b" data-look="rules">Rules</button></div><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div><div id="fb"></div></div></dialog>
+<dialog id="how" class="pop" aria-label="How to use this app"><div class="sh"></div></dialog>
 <dialog id="plane" aria-label="Planechase"><div class="sh"></div></dialog>
 <dialog id="grp" class="pop" aria-label="Change everyone's life"><div class="sh"></div></dialog>
 <dialog id="trn" class="pop" aria-label="Turns"><div class="sh"></div></dialog>
@@ -947,7 +951,7 @@ function spotlight(i){
 function show(id){
  if(id==='dice')$('first').innerHTML=`Roll for first player<small>${fresher()?'The high roll starts turn 1':'Turns are already under way and will not change'}</small>`;
  if(id==='dice')$('ro').innerHTML=S.g.map((p,i)=>dead(p)?'':btn(`data-ro="${i}"`,S.x.turn&&side(S.x.turn.p)===side(i),dotOf(S.who[i].c)+esc(S.who[i].name))).join('');
- if(id==='menu'){if(pick.hold)delete pick.hold;else pick={};menu()}if(id==='log')history();if(id==='trn')turns();if(id==='sts')arrange();if(id==='plane'){peek=false;roll='';card=0;drawer='';plane()}if(id==='fin'){F=null;finish()}
+ if(id==='menu'){if(pick.hold)delete pick.hold;else pick={};menu()}if(id==='log')history();if(id==='trn')turns();if(id==='sts')arrange();if(id==='plane'){peek=false;roll='';card=0;drawer='';plane()}if(id==='fin'){F=null;finish()}if(id==='how')howTo();
  if(!$(id).open)$(id).showModal();if(id==='plane')fitCard();$(id).firstElementChild.scrollTop=0;if(id==='stats')stats();if(id==='rec')recap();
 }
 // Planechase. The planar deck is kept as a short string, one character per card, because every undo step stores it
@@ -1480,6 +1484,27 @@ function big(i){
  ${n?`<ol class="sub">${RING.slice(0,n).map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</div>`;
  showBox(false);$('sheet').querySelector('.sh').scrollTop=old;
 }
+// Help. Each topic is a title and a list of lines, so it is easy to keep up to date
+const HOWTO=()=>[
+ ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. Then tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a small sword button in their colour adds 1 damage from their commander with one tap. It shows once turns are started, in games of 40 life or more.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Customize</b>, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
+ ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the menu behind your name.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom.']],
+ ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
+ ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
+ ['Monarch, dungeons, day and night',['Tap your name for Monarch, Initiative, City’s blessing, The Ring, Speed and Dungeon.','Day and night is there too, and behind the round button in the middle.']],
+ ['Fixing a mistake',['Right after a change, <b>Undo</b> appears at the top of your panel for a few seconds. It only takes back your own last change.','To go back step by step, tap the round button, then <b>Undo</b>. This works for everything, even a new game.','<b>History</b>, under Others, lists every change.']],
+ ['New game, players and seats',['Tap the round button, then <b>New game</b>. Choose 2 to 10 players, the format, the seats and the starting life.','<b>Same players again</b> starts over with the same people, decks and seats.','In a game, use <b>Seat arrangement</b> or <b>Swap seats</b> under Others.']],
+ ['Names, colours and decks',['Tap your name, then <b>Customize</b>. You can change your name, colours and deck, and use card art as your background.','Card art needs the internet the first time.']],
+ ['Dice, Planechase and Archenemy',['<b>Dice</b> and <b>Planechase</b> are behind the round button.','On the Planechase screen you can switch to Archenemy. Tap <b>?</b> there to see how each one works.']],
+ ['Playing on several phones',window.roomStart?['One phone hosts: <b>Others</b>, then <b>Host this game</b>. The others scan the code, or use <b>Join a game</b> and type it.','Everyone gets their own life total, commander damage, counters, tokens and dice. This works on iPhone and Android together.','Keep the host’s phone on with the app open. All phones need the internet to connect.']:['This works in the web version of the app, on iPhone and Android together. One phone hosts and the others scan a code to join.']],
+ ['Finishing a game and results',['When one player is left, tap the message on their panel to save the result. You can also use <b>Finish game</b> under Others.','<b>Results</b> shows past games and how each deck is doing.','Results are kept only on this device. Use <b>Back up or restore</b> in Results before you change phones or uninstall.']],
+ ['Card search and rules',['<b>Card search</b> and <b>Rule book</b> are under Others. Card search needs the internet.']]
+];
+function howTo(){
+ const y=[...$('how').querySelectorAll('details[open]')].map(d=>d.dataset.h);
+ view('how',head('How to use')+`<div class="hp" role="img" aria-label="A player’s panel: the name at the top opens the menu, minus on the left loses life, plus on the right gains life, tokens are on the left, counters on the right and commander damage at the bottom"><span class="c" style="top:10px"><u>${burger}Your name: menu</u></span><span class="s">‹ Tokens</span><span class="s r">Counters ›</span><span class="n">40</span><span class="m"><b>−</b>Lose 1</span><span class="m r"><b>+</b>Gain 1</span><span class="c" style="bottom:10px"><u>Cmd damage</u></span></div>
+ <ul><li><b>Tap</b> the left side of your panel to lose 1 life, or the right side to gain 1. <b>Hold</b> for 10 at a time.</li><li><b>Swipe</b> up for commander damage, left for tokens and right for counters. Swipe as you see it from your seat.</li><li><b>Tap your name</b> for the menu.</li><li><b>Tap the round button</b> in the middle of the table for a new game, dice, turns, Undo and Others.</li></ul>
+ <h3>More help</h3>${HOWTO().map(([h,l])=>`<details name="how" data-h="${h}"${y.includes(h)?' open':''}><summary>${h}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}`);
+}
 // Upright and near the top, because the phone keyboard always faces one way
 function typing(i){
  open=i;const w=S.who[i],f=(id,l,v,m)=>`<label>${l}<input id="${id}" maxlength="${m}" autocomplete="off" value="${esc(v)}"></label>`;
@@ -1619,6 +1644,7 @@ function quick(k){
 }
 $('fan').addEventListener('click',e=>{const b=e.target.closest('button');fan(false);if(b)quick(b.dataset.f)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fan(false)});
+$('how').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView({block:'nearest'})},true);
 $('more').addEventListener('click',e=>{if(e.target===$('more'))return $('more').close();const b=e.target.closest('button');if(!b)return;
  if(b.id==='undo')undo();
  if(b.id==='calm'){S.calm=!S.calm;if(S.calm)$('sky').textContent='';save();paint()}
@@ -1681,7 +1707,7 @@ const valid=d=>d&&Array.isArray(d.g)&&d.g.length>=2&&Array.isArray(d.who)&&d.who
 function boot(d){
  if(!valid(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch{}}
  if(valid(d))S=d;S.x??={};S.who=full(S.who);shape=innerWidth>innerHeight;build(true);
- try{if(!localStorage.getItem('mtg-tip-ways')){localStorage.setItem('mtg-tip-ways','1');document.body.insertAdjacentHTML('beforeend','<div id="tip">Swipe your panel: up for commander damage, left for tokens, right for counters</div>');$('tip').style.top=$('mid').getBoundingClientRect().bottom+12+'px';setTimeout(()=>$('tip')?.remove(),7000)}}catch{}
+ try{if(!localStorage.getItem('mtg-tip-ways')){localStorage.setItem('mtg-tip-ways','1');document.body.insertAdjacentHTML('beforeend','<div id="tip">Swipe your panel: up for commander damage, left for tokens, right for counters.<br>More under Others, How to use this app</div>');$('tip').style.top=$('mid').getBoundingClientRect().bottom+12+'px';setTimeout(()=>$('tip')?.remove(),7000)}}catch{}
 }
 (()=>{
 // Look up: every paper card and its official rulings (files in cards/, made by scripts/cards.mjs) and a short rule book. Both work without calling anyone
@@ -2103,7 +2129,8 @@ function open(m){
  if(m==='join')h=head('Join a game')+`${why?`<p role="alert"><b>${esc(why)}</b></p>`:''}<form id="rform"><p>Type the code shown on the host’s phone.</p><input id="rin" aria-label="Room code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7"><p id="rbad" role="alert"></p><button class="b go" style="width:100%">Join</button></form><p>The game on this phone is kept for later.</p>`;
  if(m==='wait')h=`<h2>Joining ${J.code.slice(0,3)} ${J.code.slice(3)}</h2><p id="rwt" role="status">Connecting to the host’s phone…</p><button class="b" data-rm="quit" style="width:100%">Cancel</button>`;
  if(m==='seats')h=`<h2>Who are you?</h2><div class="list" style="margin:12px 0">${V.P.map((p,i)=>V.free[i]||i===V.you?`<button class="b" data-rm="sit:${i}">${dotOf(p.c)}${esc(p.n)}${i===V.you?' (you)':''}</button>`:`<button class="b" disabled>${dotOf(p.c)}${esc(p.n)}, taken</button>`).join('')}</div><button class="b" data-rm="${V.you>=0?'back':'quit'}" style="width:100%">${V.you>=0?'Back':'Leave'}</button>`;
- if(m==='me')h=head(esc(V.P[V.you].n))+`<div class="hb"><button class="b go wide" data-rm="undo" ${V.undo?'':'disabled'}>Undo my last change${V.undo?`<small>${esc(V.undo)}</small>`:''}</button>${H?'<button class="b" data-rm="table">Whole table</button><button class="b" data-rm="host">Room and code</button>':'<button class="b" data-rm="seats">Change seat</button><button class="b" data-rm="quit">Leave game</button>'}</div>${J?`<p>Room ${J.code.slice(0,3)} ${J.code.slice(3)}</p>`:''}`;
+ if(m==='how')h=head('How to use')+`<ul class="hu"><li><b>Tap</b> the left side of your life total to lose 1, or the right side to gain 1. <b>Hold</b> for 10 at a time.</li><li><b>Tap an opponent</b> at the top to record commander damage from them and see what they have.</li><li>In an opponent’s turn, the <b>sword button</b> adds 1 damage from their commander.</li><li><b>Counters</b>, <b>Tokens</b> and <b>Dice</b> are at the bottom. Hold + or − there for 5 at a time.</li><li><b>Undo</b> appears at the top for a few seconds after a change. Later on, tap your name to undo.</li><li><b>End turn</b> appears when it is your turn.</li><li>If the connection drops, keep counting. Your changes are sent when it comes back.</li></ul>`;
+ if(m==='me')h=head(esc(V.P[V.you].n))+`<div class="hb"><button class="b go wide" data-rm="undo" ${V.undo?'':'disabled'}>Undo my last change${V.undo?`<small>${esc(V.undo)}</small>`:''}</button>${H?'<button class="b" data-rm="table">Whole table</button><button class="b" data-rm="host">Room and code</button>':'<button class="b" data-rm="seats">Change seat</button><button class="b" data-rm="quit">Leave game</button>'}<button class="b wide" data-rm="how">How to use</button></div>${J?`<p>Room ${J.code.slice(0,3)} ${J.code.slice(3)}</p>`:''}`;
  if(b.h!==h){b.innerHTML=b.h=h;b.scrollTop=y}
  if(!$('room').open)$('room').showModal();
 }
@@ -2111,13 +2138,14 @@ $('room').addEventListener('close',()=>{$('room').firstElementChild.h=''});
 $('room').addEventListener('cancel',e=>{if(J&&(mode==='wait'||mode==='seats')){e.preventDefault();if(V?.you>=0)$('room').close()}});
 $('room').addEventListener('submit',e=>{e.preventDefault();const c=tidy($('rin').value);if(!okCode(c))return $('rbad').textContent='The code has 6 letters and numbers. It never uses I, L, O, 0 or 1.';$('rin').blur();join(c)});
 $('room').addEventListener('click',e=>{
- if(e.target.closest('[data-close]')||(e.target===$('room')&&['host','join','me'].includes(mode)))return $('room').close();
+ if(e.target.closest('[data-close]')||(e.target===$('room')&&['host','join','me','how'].includes(mode)))return $('room').close();
  const r=e.target.closest('[data-rm]')?.dataset.rm;if(!r)return;const[k,v]=r.split(':');
  if(k==='shut'){closeRoom();$('room').close();say('The room is closed')}
  if(k==='free'&&H){H.seats[+v]=null;keepRoom();push(true);open('host')}
  if((k==='mine'||k==='table')&&H){H.mine=k==='table'?-1:+v;H.own=[];if(H.mine>=0){H.seats[H.mine]=null;V=look(H.mine,H.own)}keepRoom();push();$('room').close();if(H.mine>=0){single();draw()}else if($('solo').open)$('solo').close()}
  if(k==='host')open('host');if(k==='seats')open('seats');if(k==='back')$('room').close();
  if(k==='sit'&&J){J.want=+v;if(J.live)J.conn.send({t:'seat',i:+v})}
+ if(k==='how')open('how');
  if(k==='undo'){send({k:'undo'});$('room').close()}
  if(k==='quit'){quit();$('room').close()}
 });

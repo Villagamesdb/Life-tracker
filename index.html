@@ -323,6 +323,16 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .so-q{display:flex;gap:6px;min-width:0;max-width:62%}.so-q:empty{display:none}.so-q button{display:flex;align-items:center;gap:6px;min-width:0;min-height:50px;padding:0 14px;border-radius:12px;background:var(--c);color:var(--t);font-weight:700;font-size:17px;white-space:nowrap}.so-q svg{width:20px;height:20px;fill:currentColor;flex:none}.so-q u{text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .so-r{position:absolute;top:26px;right:4px;display:flex;flex-direction:column;gap:2px}.so-r svg{width:19px;height:19px;padding:3px;border-radius:50%;background:#c4152b;fill:#fff;box-shadow:0 0 0 1.5px #fff;box-sizing:border-box}
 .so-c .risk{display:flex;align-items:center;gap:6px;background:#c4152b;color:#fff;box-shadow:0 0 0 2px #fff}.so-c .risk svg{width:17px;height:17px;fill:currentColor}
+.so-b{flex-wrap:wrap;gap:8px 12px}.so-k{flex:1 0 100%;display:flex;gap:6px}.so-k:empty{display:none}.so-k button{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:var(--soft);font-weight:700;font-size:16px;min-width:0}.so-k svg{width:20px;height:20px;fill:currentColor;flex:none}
+@media(max-width:350px){.so-k button{font-size:15px;gap:5px}.so-k svg{width:17px;height:17px}}
+@media(orientation:landscape) and (max-height:560px){.so-b{flex-wrap:nowrap}.so-k{flex:none}.so-k button{width:52px}.so-k span{display:none}.so-b .b{min-width:30%}}
+.so-c .kt{display:flex;align-items:center;gap:5px;background:var(--g,var(--t));color:var(--h,var(--c));box-shadow:0 0 0 1.5px var(--t);font-size:16px;min-height:27px;padding:2px 10px}.so-c .kt svg{width:17px;height:17px;fill:currentColor}.so-c .kt i{font-style:normal;font-size:13px}
+#kit.box{margin:auto;max-height:calc(100% - 24px);overflow-y:auto}#kit h3{margin:16px 0 8px}#kit p{margin:10px 0;line-height:1.35}
+.kl{display:grid;gap:8px}.kl .row{padding-left:8px;gap:7px}.kl em{flex:none;font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--g);color:var(--h);font-weight:700;font-size:13px}.kl svg{width:20px;height:20px;fill:currentColor}.kl .row span{white-space:normal;line-height:1.1}.kl .row b{min-width:34px;font-variant-numeric:lining-nums tabular-nums}.kl button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:none}
+.ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.ks .b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px;line-height:1.1;font-size:15px}.ks svg{width:22px;height:22px;fill:currentColor}
+.kd{min-height:120px;display:grid;place-items:center;text-align:center;font:700 92px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}.kd.wd{font-size:40px}.kr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kr .b{min-height:54px;padding:6px}
+#kform{margin-bottom:10px}
+@media(max-width:360px){#kit .sh{padding-left:12px;padding-right:12px}.kl .row{gap:5px;padding-left:6px}.kl .row span{font-size:14px;letter-spacing:-.01em}.kl em{width:26px;height:26px}.kl svg{width:17px;height:17px}.kl .row b{min-width:28px;font-size:25px}.kl .row button{width:44px}}
 body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #home ol{list-style:decimal;padding-inline-start:24px;margin:12px 0;line-height:1.5}#home li{display:list-item;border:0;padding:0;margin:10px 0}#home svg{width:20px;height:20px;fill:currentColor;vertical-align:-4px}#appbox[hidden],#appbox [hidden]{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="half"><path d="M320-220V320H-220Z"/></clipPath></svg>
@@ -1746,8 +1756,8 @@ const libs={},lib=f=>libs[f]??=new Promise((ok,no)=>{const s=document.createElem
 let H=null,J=null,mode='',V=null,why='';
 
 $('more').querySelector('.secs section:nth-child(2)').insertAdjacentHTML('afterend','<section><h3>Several phones</h3><div class="hb"><button class="b" id="rhost"></button><button class="b" id="rjoin">Join a game</button></div></section>');
-document.body.insertAdjacentHTML('beforeend',`<dialog id="solo" aria-label="Your life"><div class="so"><div class="so-o"></div><section class="so-m"></section><div class="so-b"><p role="status"></p><div class="so-q"></div><button class="b go" id="soend"></button></div><div class="so-x" role="status" hidden></div></div></dialog>
-<dialog id="hits" class="box" aria-label="Commander damage"><div class="sh"></div></dialog><dialog id="room" class="box" aria-label="Several phones"><div class="sh"></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="solo" aria-label="Your life"><div class="so"><div class="so-o"></div><section class="so-m"></section><div class="so-b"><div class="so-k"></div><p role="status"></p><div class="so-q"></div><button class="b go" id="soend"></button></div><div class="so-x" role="status" hidden></div></div></dialog>
+<dialog id="hits" class="box" aria-label="Commander damage"><div class="sh"></div></dialog><dialog id="kit" class="box" aria-label="Counters, tokens and dice"><div class="sh"></div></dialog><dialog id="room" class="box" aria-label="Several phones"><div class="sh"></div></dialog>`);
 
 // ---- Host
 const seatOf=dev=>H.seats.findIndex(s=>s?.id===dev),linked=dev=>[...H.conns].some(c=>c.dev===dev);
@@ -1776,7 +1786,7 @@ async function listen(){
 function again(h){if(H!==h)return;clearTimeout(h.t);h.t=setTimeout(listen,Math.min(8000,800*2**h.tries++));lobby()}
 function closeRoom(){
  if(!H)return;const h=H;for(const c of h.conns)try{c.send({t:'closed'})}catch{}
- H=null;clearTimeout(h.t);put(RK,null);setTimeout(()=>{h.peer?.destroy()},400);if($('solo').open)$('solo').close();if($('hits').open)$('hits').close();V=null;label();
+ H=null;clearTimeout(h.t);put(RK,null);setTimeout(()=>{h.peer?.destroy()},400);if($('solo').open)$('solo').close();for(const k of['hits','kit'])if($(k).open)$(k).close();V=null;label();
 }
 function hear(c,m){
  if(!H||!m||typeof m!=='object')return;
@@ -1800,7 +1810,7 @@ function hear(c,m){
   push();
  }
 }
-// What a player may do from their own phone: their own life and commander damage, ending their own turn, and taking back their own last change
+// What a player may do from their own phone: their own life, commander damage, counters and tokens, rolling dice, ending their own turn, and taking back their own last change
 function run(i,o,past){
  if(i>=S.g.length)return;
  const int=d=>Number.isInteger(d)&&d&&Math.abs(d)<=100,f=finger;finger=null;if(rolls){clearTimeout(rollT);rolls=null}
@@ -1809,13 +1819,21 @@ function run(i,o,past){
  try{
   if(o.k==='life'&&int(o.d)){life(i,o.d);mark('life',o.d)}
   if(o.k==='cmd'&&int(o.d)&&/^[0-9]b?$/.test(o.j)&&seat(o.j)<S.g.length&&seat(o.j)!==i&&(!isB(o.j)||S.who[seat(o.j)].partner||S.g[i].cmd[o.j]))mark('cmd'+o.j,hit(o.j,o.d));
-  if(o.k==='undo'){const l=past.pop();if(l)l.k==='life'?life(i,-l.d):hit(l.k.slice(3),-l.d)}
+  const p=S.g[i],has=n=>tokens(p).find(t=>t.n===n),ct=(k,d)=>{const v=p.ct[k]||0;counter(i,k,d);return(S.g[i].ct[k]||0)-v},tk=(n,d)=>{const v=has(n)?.c;if(v==null)return 0;token(i,n,d);return tokens(S.g[i]).find(t=>t.n===n).c-v};
+  if(o.k==='ct'&&int(o.d)){const c=CT.find(c=>c[0]===o.j);if(c&&o.d%c[2]===0&&(o.j!=='tax2'||S.who[i].partner||p.ct.tax2))mark('ct:'+o.j,ct(o.j,o.d))}
+  if(o.k==='tok'&&int(o.d)&&typeof o.j==='string')mark('tk:'+o.j,tk(o.j,o.d));
+  if(o.k==='add'&&typeof o.j==='string'){const n=o.j.replace(/\s+/g,' ').trim().slice(0,24).trim(),old=tokens(p).find(t=>t.n.toLowerCase()===n.toLowerCase()),l=S.log.length;if(n){addToken(i,n);if(old||S.log.length>l)mark('tk:'+(old?.n??n),1)}}
+  if(o.k==='drop'&&has(o.j)){dropToken(i,o.j);for(let x=past.length;x--;)if(past[x].k==='tk:'+o.j)past.splice(x,1)}
+  if(o.k==='st'&&['mon','ini','city'].includes(o.j)&&(o.j==='city'?!!p.city:S.x[o.j]===i)!==!!o.on)mech(i,o.j);
+  if(o.k==='roll'&&Number.isInteger(o.r)&&(o.j===0?S.g[o.r]&&o.r!==i:[2,6,20].includes(o.j)&&o.r>0&&o.r<=o.j)){H.roll={i,j:o.j,r:o.r,n:(H.roll?.n||0)+1};if(!$('solo').open)say(rolled(H.roll,j=>S.who[j].name))}
+  if(o.k==='undo'){const l=past.pop();if(l){const k=l.k.slice(3);l.k==='life'?life(i,-l.d):l.k.startsWith('ct:')?ct(k,-l.d):l.k.startsWith('tk:')?tk(k,-l.d):hit(k,-l.d)}}
   const t=S.x.turn;
   if(o.k==='end'&&t&&side(t.p)===side(i)&&o.at===t.at&&!!o.as===!!asked)endTurn();
   if(o.k==='first'&&!t)turnTo(i,1,i);
  }finally{finger=f}
  paint();
 }
+const rolled=(r,name)=>r.j===0?`${name(r.i)} picked ${name(r.r)} at random`:r.j===2?`${name(r.i)} flipped ${r.r===1?'heads':'tails'}`:`${name(r.i)} rolled ${r.r} on a d${r.j}`;
 // Runs after every save on this phone, before anything else can change
 window.roomSaved=()=>{
  if(!H)return;const top=S.log.at(-1),was=H.top;
@@ -1830,11 +1848,12 @@ window.roomSaved=()=>{
  if(S.g!==H.g){H.g=S.g;H.own=[];H.seats.forEach(s=>{if(s)s.undo=[]})}
  push();
 };
-const undoText=p=>{const l=p?.at(-1);return l?`${l.k==='life'?'Life':'Damage from '+cname(l.k.slice(3))} ${sgn(l.d)}`:''};
+const ctName=k=>k==='ring'?'The Ring':CT.find(c=>c[0]===k)[1];
+const undoText=p=>{const l=p?.at(-1);return l?`${l.k==='life'?'Life':l.k.startsWith('ct:')?ctName(l.k.slice(3)):l.k.startsWith('tk:')?l.k.slice(3)+' tokens':'Damage from '+cname(l.k.slice(3))} ${sgn(l.d)}`:''};
 function look(i,past){
  const t=S.x.turn;
- return{t:'v',e:H.e,you:i<S.g.length?i:-1,r:i>=0&&i<S.g.length?after(i):[],q:i>=0&&i<S.g.length?hitters(i):[],undo:undoText(past),as:!!asked,mon:S.x.mon??-1,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
-  P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),w:risks(j),m:p.cmd}))};
+ return{t:'v',e:H.e,you:i<S.g.length?i:-1,r:i>=0&&i<S.g.length?after(i):[],q:i>=0&&i<S.g.length?hitters(i):[],undo:undoText(past),as:!!asked,mon:S.x.mon??-1,ini:S.x.ini??-1,tl:S.g[i]?tokens(S.g[i]).map(t=>[t.n,t.c]):[],f:S.g[i]?foes(i):[],two:!!S.who[i]?.partner,roll:H.roll||null,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
+  P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),w:risks(j),m:p.cmd,k:Object.fromEntries(Object.entries(p.ct).filter(e=>e[1])),tk:tokens(p).filter(t=>t.c).map(t=>[t.n,t.c]),city:!!p.city}))};
 }
 let pushT=0;
 function push(all){
@@ -1873,7 +1892,7 @@ async function dial(){
    j.n=Math.max(j.n,v.ack);j.out=j.out.filter(o=>o.m.n>v.ack);if(first)j.out.forEach(post);
    V=v;status();
    if(v.you>=0){if($('room').open&&(mode==='wait'||(mode==='seats'&&j.want!=null)))$('room').close();j.want=null;single();draw()}
-   else{if($('hits').open)$('hits').close();if($('solo').open)$('solo').close();open('seats')}
+   else{for(const k of['hits','kit','solo'])if($(k).open)$(k).close();open('seats')}
   });
  });
 }
@@ -1881,16 +1900,17 @@ const hang=j=>{const p=j.peer;j.peer=j.conn=null;try{p?.destroy()}catch{}};
 // Only plain values the page knows how to draw get through
 function clean(m){
  const num=x=>Number.isFinite(x)?Math.trunc(x):0,str=(x,n=60)=>String(x??'').slice(0,n);
- const P=m.P.slice(0,10).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),w:Array.isArray(p.w)?p.w.filter(x=>Array.isArray(x)&&['life','cmd','poison'].includes(x[0])).slice(0,3).map(x=>[x[0],num(x[1]),/^[0-9]b?$/.test(x[2])?x[2]:'']):[],m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-9]b?$/.test(k)).map(([k,v])=>[k,num(v)]))}));
+ const pairs2=l=>Array.isArray(l)?l.slice(0,30).map(t=>[str(t?.[0],24),num(t?.[1])]).filter(t=>t[0]):[];
+ const P=m.P.slice(0,10).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),w:Array.isArray(p.w)?p.w.filter(x=>Array.isArray(x)&&['life','cmd','poison'].includes(x[0])).slice(0,3).map(x=>[x[0],num(x[1]),/^[0-9]b?$/.test(x[2])?x[2]:'']):[],m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-9]b?$/.test(k)).map(([k,v])=>[k,num(v)])),k:Object.fromEntries(CT.map(c=>[c[0],num(p.k?.[c[0]])]).filter(e=>e[1])),tk:pairs2(p.tk),city:!!p.city}));
  if(P.length<2)throw 0;const you=Number.isInteger(m.you)&&m.you>=0&&m.you<P.length?m.you:-1;
- return{e:str(m.e),you,q:Array.isArray(m.q)?m.q.filter(k=>/^[0-9]b?$/.test(k)&&P[seat(k)]&&seat(k)!==you).map(String).slice(0,10):[],r:Array.isArray(m.r)?m.r.filter((i,x,l)=>P[i]&&i!==you&&l.indexOf(i)===x):[],undo:str(m.undo,120),as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
+ return{e:str(m.e),you,q:Array.isArray(m.q)?m.q.filter(k=>/^[0-9]b?$/.test(k)&&P[seat(k)]&&seat(k)!==you).map(String).slice(0,10):[],r:Array.isArray(m.r)?m.r.filter((i,x,l)=>P[i]&&i!==you&&l.indexOf(i)===x):[],undo:str(m.undo,120),tl:Array.isArray(m.tl)?pairs2(m.tl):null,two:!!m.two,ini:Number.isInteger(m.ini)?m.ini:-1,f:Array.isArray(m.f)?m.f.filter(i=>P[i]&&i!==you):[],roll:m.roll&&P[m.roll.i]&&(m.roll.j!==0||P[m.roll.r])?{i:num(m.roll.i),j:num(m.roll.j),r:num(m.roll.r),n:num(m.roll.n)}:null,as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
 }
 function quit(){
  const j=J;if(!j)return;try{j.conn?.send({t:'bye'})}catch{}
  J=null;V=null;window.joining=false;clearTimeout(j.t);put(JK,null);const p=j.peer;setTimeout(()=>{try{p?.destroy()}catch{}},300);
- for(const k of['hits','solo'])if($(k).open)$(k).close();
+ for(const k of['hits','kit','solo'])if($(k).open)$(k).close();
 }
-function over(t){const j=J;J=null;V=null;window.joining=false;clearTimeout(j.t);put(JK,null);hang(j);for(const k of['hits','solo'])if($(k).open)$(k).close();why=t;open('join')}
+function over(t){const j=J;J=null;V=null;window.joining=false;clearTimeout(j.t);put(JK,null);hang(j);for(const k of['hits','kit','solo'])if($(k).open)$(k).close();why=t;open('join')}
 setInterval(()=>{const now=Date.now();
  if(J?.live){if(now-J.last>10000)J.fail('lost');else try{J.conn.send({t:'ping'})}catch{}}
  if(H)for(const c of[...H.conns])if(now-c.seen>25000)c.gone();
@@ -1903,7 +1923,7 @@ const post=q=>{q.sent=true;try{J.conn.send(q.m)}catch{}};
 let sent=0,sentT;
 const send=o=>{
  if(!V||V.you<0)return;
- if(o.k==='life'||o.k==='cmd'){sent=Date.now();clearTimeout(sentT);sentT=setTimeout(draw,6050)}else if(o.k==='undo')sent=0;
+ if(['life','cmd','ct','tok','add'].includes(o.k)){sent=Date.now();clearTimeout(sentT);sentT=setTimeout(draw,6050)}else if(o.k==='undo')sent=0;
  if(H){run(H.mine,o,H.own);V=look(H.mine,H.own);return draw()}
  const l=J.out.at(-1);
  // Taps made while disconnected add up into one message
@@ -1913,11 +1933,15 @@ const send=o=>{
 };
 // What the host said, plus the taps it has not answered yet
 function now(){
- const p={...V.P[V.you],m:{...V.P[V.you].m}};
- if(J)for(const{m:{e,o}}of J.out)if(e===V.e){if(o.k==='life')p.l+=o.d;if(o.k==='cmd'){p.m[o.j]=(p.m[o.j]||0)+o.d;p.l-=o.d}}
+ const p={...V.P[V.you],m:{...V.P[V.you].m},k:{...V.P[V.you].k},tl:(V.tl||[]).map(t=>[...t]),st:{mon:V.mon===V.you,ini:V.ini===V.you,city:V.P[V.you].city}},tok=n=>p.tl.find(t=>t[0].toLowerCase()===n.toLowerCase());
+ if(J)for(const{m:{e,o}}of J.out)if(e===V.e){if(o.k==='life')p.l+=o.d;if(o.k==='cmd'){p.m[o.j]=(p.m[o.j]||0)+o.d;p.l-=o.d}
+  if(o.k==='ct')p.k[o.j]=Math.max(0,Math.min(CT.find(c=>c[0]===o.j)[3]??1e9,(p.k[o.j]||0)+o.d));if(o.k==='tok'){const t=tok(o.j);if(t)t[1]=Math.max(0,t[1]+o.d)}
+  if(o.k==='add'){const t=tok(o.j);t?t[1]++:p.tl.length<MAX&&p.tl.push([o.j,1])}if(o.k==='drop')p.tl=p.tl.filter(t=>t[0]!==o.j);if(o.k==='st')p.st[o.j]=o.on}
+ p.p=p.k.poison??0;
  return p;
 }
 function single(){if(!$('solo').open){$('solo').shape='';$('solo').showModal();awake()}}
+let rollSeen=null,rollAt=0,rollT2;
 let was=null,sumT,sum=0,mineNow=false,turnedAt=0,turnSeen;
 const nameOf=k=>{const p=V.P[seat(k)];return p?(p.x?p.x[isB(k)?1:0]:p.n):''};
 const keys=j=>[String(j),...(V.P[j].x||now().m[j+'b']?[j+'b']:[])];
@@ -1935,19 +1959,67 @@ function draw(){
  if(was!==null&&was!==me.l){const d=me.l-was;sum+=d;bump(l,d);clearTimeout(sumT);sumT=setTimeout(()=>{sum=0;draw()},2000)}was=me.l;
  if(turnSeen!==V.turn?.at){turnSeen=V.turn?.at;turnedAt=Date.now()}
  const my=!!V.turn?.p.includes(V.you);m.classList.toggle('turn',my);m.classList.toggle('out',!!me.o);set(q('.so-w'),me.o||(sum?sgn(sum):''));
- const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+(me.p&&!V.P[V.you].w.some(x=>x[0]==='poison')?`<span>Poison ${me.p}</span>`:'');if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
+ const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+owned(me,m,V.P[V.you].w);if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
  if(my&&!mineNow){try{navigator.vibrate?.(120)}catch{}move(m,[{transform:'scale(.94)'},{transform:'none'}],{duration:380})}mineNow=my;
  const e=$('soend'),waiting=!!J?.out.some(({m:x})=>x.e===V.e&&(x.o.k==='end'||x.o.k==='first'));
  e.hidden=!!V.turn&&!my;e.disabled=waiting;set(e,!V.turn?'I go first':V.as?'Drew? End turn':`End turn ${V.turn.n}`);
  set(q('.so-b p'),!V.turn?'Nobody has started yet':my?(V.as?'You are the monarch. Draw a card.':'Your turn'):`${list(V.turn.p.map(j=>V.P[j].n))}: turn ${V.turn.n}`);
+ if(V.roll&&rollSeen!==null&&V.roll.n!==rollSeen&&V.roll.i!==V.you){rollAt=Date.now();clearTimeout(rollT2);rollT2=setTimeout(draw,6050)}rollSeen=V.roll?.n||0;
+ if(V.roll&&Date.now()-rollAt<6000)set(q('.so-b p'),rolled(V.roll,j=>V.P[j].n));
+ const kb=q('.so-k'),kh=V.tl?[['ct','Counters'],['tok','Tokens'],['dice','Dice']].map(([k,n])=>`<button data-kit="${k}" aria-label="${n}">${k==='dice'?DIE:I[k]}<span>${n}</span></button>`).join(''):'';if(kb.h!==kh)kb.innerHTML=kb.h=kh;
  const u=q('.so-u');u.hidden=!V.undo||Date.now()-sent>6000;set(u,`Undo: ${V.undo}`);
  const z=q('.so-q'),h=V.q.length>2?'':V.q.map(k=>{const p=V.P[seat(k)];return`<button data-q="${k}" style="--c:${C[p.c][0]};--t:${C[p.c][1]}" aria-label="1 commander damage from ${esc(p.x?p.x[isB(k)?1:0]:p.n)}">${I.cmd}<u>${esc(p.x?p.x[isB(k)?1:0]:p.n)}</u>+1</button>`}).join('');if(z.h!==h)z.innerHTML=z.h=h;
- if($('hits').open)hitBox();
+ if($('hits').open)hitBox();if($('kit').open)kitBox();
 }
+// What the player has, as small chips under their life: as many as fit
+const DIE=ico('M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm2.500 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z');
+const STATE={mon:'Monarch',ini:'Initiative',city:'City’s blessing'},tint=k=>CC[k]||TOK[k]||['#4a4155','#f7f2e8'];
+function owned(me,box,w){
+ const l=[...Object.keys(STATE).filter(k=>me.st[k]).map(k=>`<span class="kt" role="img" aria-label="${STATE[k]}">${I[k]}</span>`),
+  ...CT.filter(c=>me.k[c[0]]&&!(c[0]==='poison'&&w.some(x=>x[0]==='poison'))).map(c=>[c[0],ctName(c[0]),me.k[c[0]]]).concat(me.tl.filter(t=>t[1]).map(t=>[t[0],t[0],t[1]])).map(([k,n,v])=>`<span class="kt" role="img" aria-label="${esc(n)}: ${v}" style="--g:${tint(k)[0]};--h:${tint(k)[1]}">${k==='ring'?I.ring:PIC[k]||`<i>${mark(k)}</i>`}${v}</span>`)];
+ const cap=Math.max(1,Math.floor((box.clientWidth-20)/70)*(box.clientHeight>330?2:1)-w.length*2);
+ return l.length>cap?l.slice(0,cap-1).join('')+`<span class="kt">+${l.length-cap+1}</span>`:l.join('');
+}
+// Counters, tokens and dice in a window of their own
+let kit='';
+const openKit=k=>{kit=k;$('kit').firstElementChild.key='';kitBox();$('kit').showModal()};
+function kitBox(){
+ if(!V.tl)return $('kit').close();
+ const b=$('kit').firstElementChild,me=now(),step=(k,j,n,d)=>`<div class="row"><em style="--g:${tint(j)[0]};--h:${tint(j)[1]}">${j==='ring'?I.ring:PIC[j]||mark(j)}</em><span>${esc(n)}</span><button data-kk="${k}" data-j="${esc(j)}" data-d="${-d}" aria-label="${esc(n)}, down">−</button><b data-kv="${esc(j)}"></b><button data-kk="${k}" data-j="${esc(j)}" data-d="${d}" aria-label="${esc(n)}, up">+</button></div>`;
+ const cts=CT.filter(c=>c[0]!=='tax2'||V.two||me.k.tax2),names2=me.tl.map(t=>t[0]),key=JSON.stringify([kit,V.you,kit==='ct'?cts.map(c=>c[0]):kit==='tok'?names2:V.f]);
+ if(b.key!==key){
+  const y=b.key&&$('kit').scrollTop||0;b.key=key;
+  if(kit==='ct')b.innerHTML=head('Counters')+`<div class="ks">${Object.entries(STATE).map(([k,n])=>`<button class="b" data-st="${k}">${I[k]}${n}</button>`).join('')}</div><div class="kl">${cts.map(c=>step('ct',c[0],c[0]==='tax'&&V.two?'First commander tax':ctName(c[0]),c[2])).join('')}</div>`;
+  if(kit==='tok'){const add=n=>names2.some(x=>x.toLowerCase()===n.toLowerCase())?'':`<button class="b" data-add2="${esc(n)}">${esc(n)}</button>`;
+   b.innerHTML=head('Tokens')+`<div class="kl">${names2.map(n=>step('tok',n,n,1)).join('')||'<p>Nothing tracked yet.</p>'}</div>`+(names2.length>=MAX?`<p>You can track ${MAX} kinds at once. Take one down to 0, then tap − again to remove it.</p>`:`<h3>Add a token</h3><form class="x" id="kform"><input aria-label="Your own token" placeholder="Your own, such as 3/3 Elephant" maxlength="24" autocomplete="off"><button class="b go">Add</button></form><div class="set">${Object.keys(TOK).map(add).join('')}${MADE.map(add).join('')}</div>`)}
+  if(kit==='dice')b.innerHTML=head('Dice')+`<div class="kd" role="status">?</div><div class="kr"><button class="b" data-die2="20">Roll d20</button><button class="b" data-die2="6">Roll d6</button><button class="b" data-die2="2">Flip a coin</button>${V.f.length>1?'<button class="b" data-die2="0">Random opponent</button>':''}</div><p>Everyone sees the result.</p>`;
+  $('kit').scrollTop=y;
+ }
+ b.querySelectorAll('[data-kv]').forEach(e=>{const j=e.dataset.kv,v=kit==='ct'?me.k[j]||0:me.tl.find(t=>t[0]===j)?.[1]??0;if(e.textContent!==''+v)e.textContent=v;const m=e.previousElementSibling;if(kit==='ct')m.disabled=!v;else{m.textContent=v?'−':'×';m.setAttribute('aria-label',v?j+', down':'Stop tracking '+j)}});
+ b.querySelectorAll('[data-st]').forEach(e=>e.setAttribute('aria-pressed',!!me.st[e.dataset.st]));
+}
+function toss(j){
+ const r=j?die(j):V.f[die(V.f.length)-1],e=$('kit').querySelector('.kd');
+ e.classList.toggle('wd',j===0);e.textContent=j===2?(r===1?'Heads':'Tails'):j?r:V.P[r].n;move(e,[{transform:'scale(.4) rotate(-25deg)',opacity:0},{transform:'none',opacity:1}],{duration:420});
+ if(H||J?.live)send({k:'roll',j,r});
+}
+// Buttons that repeat in fives while held
+function holds(box,sel,go){
+ let t,held=false;
+ box.addEventListener('pointerdown',e=>{const b=e.target.closest(sel);clearTimeout(t);held=false;if(!b||b.disabled||e.button)return;const tick=()=>{if(!b.isConnected||b.disabled||b.textContent==='×')return;held=true;go(b,5);t=setTimeout(tick,700)};t=setTimeout(tick,550)});
+ for(const k of['pointerup','pointercancel'])addEventListener(k,()=>clearTimeout(t));
+ box.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
+ box.addEventListener('click',e=>{const b=e.target.closest(sel);if(!b)return;if(held){held=false;return}go(b,1)});
+}
+holds($('kit'),'[data-kk]',(b,n)=>{const{kk,j,d}=b.dataset;if(kk==='tok'&&b.textContent==='×')return send({k:'drop',j});send({k:kk,j,d:d*n})});
+$('kit').addEventListener('click',e=>{if(e.target===$('kit')||e.target.closest('[data-close]'))return $('kit').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.st)send({k:'st',j:d.st,on:b.getAttribute('aria-pressed')!=='true'});if(d.add2)send({k:'add',j:d.add2});if(d.die2)toss(+d.die2)});
+$('kit').addEventListener('submit',e=>{e.preventDefault();const f=e.target.querySelector('input'),n=f.value.replace(/\s+/g,' ').trim();if(!n)return;f.value='';f.blur();send({k:'add',j:n})});
 let foe=-1;
 function hitBox(){
  const p=V.P[foe];if(!p||foe===V.you)return $('hits').close();const me=now(),k=keys(foe),key=foe+k.join()+p.n,b=$('hits').firstElementChild;
- if(b.key!==key){b.key=key;b.innerHTML=head('Damage from '+esc(p.n))+`<p style="margin:0 0 10px">Commander damage. It also comes off your life.</p>`+k.map((x,n)=>`<div class="row" style="margin-bottom:8px"><span>${esc(p.x?p.x[n]:p.n)}</span><button data-h="${x}" data-d="-1" aria-label="1 less">−</button><b data-v="${x}"></b><button data-h="${x}" data-d="1" aria-label="1 more">+</button></div>`).join('')}
+ if(b.key!==key){b.key=key;b.innerHTML=head('Damage from '+esc(p.n))+`<p class="kh"></p><p style="margin:0 0 10px">Commander damage. It also comes off your life.</p>`+k.map((x,n)=>`<div class="row" style="margin-bottom:8px"><span>${esc(p.x?p.x[n]:p.n)}</span><button data-h="${x}" data-d="-1" aria-label="1 less">−</button><b data-v="${x}"></b><button data-h="${x}" data-d="1" aria-label="1 more">+</button></div>`).join('')}
+ {const l=[V.mon===foe&&'Monarch',V.ini===foe&&'Initiative',p.city&&'City’s blessing',...CT.filter(c=>p.k[c[0]]).map(c=>`${ctName(c[0])} ${p.k[c[0]]}`),...p.tk.map(t=>`${t[0]} ${t[1]}`)].filter(Boolean),t=l.length?`They have: ${l.join(', ')}`:'',e=b.querySelector('.kh');e.hidden=!t;if(e.textContent!==t)e.textContent=t}
  for(const x of k){const v=me.m[x]||0;b.querySelector(`[data-v="${x}"]`).textContent=v;b.querySelector(`[data-h="${x}"]`).disabled=v<1}
 }
 const hold={};
@@ -1961,9 +2033,11 @@ $('solo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.op){foe=+b.dataset.op;$('hits').firstElementChild.key='';hitBox();$('hits').showModal()}
  if('me'in b.dataset)open('me');
  if(b.dataset.q&&Date.now()-turnedAt>500)send({k:'cmd',j:b.dataset.q,d:1});
+ if(b.dataset.kit)openKit(b.dataset.kit);
  if(b.classList.contains('so-u'))send({k:'undo'});
  if(b.id==='soend')send(V.turn?{k:'end',at:V.turn.at,as:V.as}:{k:'first'})});
-$('hits').addEventListener('click',e=>{if(e.target===$('hits')||e.target.closest('[data-close]'))return $('hits').close();const b=e.target.closest('[data-h]');if(b)send({k:'cmd',j:b.dataset.h,d:+b.dataset.d})});
+$('hits').addEventListener('click',e=>{if(e.target===$('hits')||e.target.closest('[data-close]'))return $('hits').close()});
+holds($('hits'),'[data-h]',(b,n)=>send({k:'cmd',j:b.dataset.h,d:b.dataset.d*n}));
 $('solo').addEventListener('cancel',e=>e.preventDefault());
 
 // ---- Dialogs

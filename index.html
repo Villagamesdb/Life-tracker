@@ -138,6 +138,7 @@ li span{flex:1}li time{opacity:.7}
 .bad svg,.st svg{width:17px;height:17px;fill:currentColor;display:block}
 .bad u{position:absolute;right:-4px;bottom:-4px;min-width:15px;height:15px;border-radius:9px;background:var(--c);color:var(--t);font-size:12px;line-height:15px;text-align:center;text-decoration:none}
 .st{display:flex;align-items:center;gap:8px}
+.told{position:absolute;z-index:3;left:8px;right:8px;top:calc(44px + var(--n,0px));width:fit-content;max-width:min(400px,100% - 16px);margin:0 auto;padding:8px 12px;border-radius:12px;background:var(--t);color:var(--c);font-size:15px;line-height:1.25;font-weight:500;text-align:center;pointer-events:none;box-shadow:0 2px 12px #0006}@container (max-width:300px) or (max-height:165px){.told{font-size:13px;line-height:1.2;padding:5px 8px}}.told[hidden]{display:none}.told b{display:block}
 .bad .risk,.chips .risk{background:#c4152b;color:#fff;box-shadow:0 0 0 2px #fff}.bad .risk u{background:#fff;color:#a30f21;min-width:17px}.lst .risk em{background:#c4152b!important;color:#fff;box-shadow:0 0 0 2px #fff}.bad .risk{z-index:1;animation:risk 1s ease-in-out 3}@keyframes risk{50%{scale:1.25}}.bad:has(.risk){gap:6px}
 .sub{margin:6px 0 0;padding:0 0 0 20px;list-style:decimal;font-size:16px}
 .sub li{display:list-item;border:0;padding:2px 0}
@@ -280,9 +281,9 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 #cpic{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#cpic img{width:min(100%,320px);border-radius:16px;margin-top:14px;display:block}
 .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px}.lg div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.lg .l b{color:#8fd6a9}.lg .b b{color:#ff9d8c}#fb .lg .b{background:none;border-radius:0;min-height:0;font-weight:inherit;scale:none;color:inherit}
 #rul p{line-height:1.45;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}#rul small{display:block;font-size:14px;margin-top:4px;opacity:.85}
-.slim .tb{top:calc(44px + var(--n,0px) + var(--k,0px))}.slim .tb,.nar .tb{width:44px;font-size:0}.slim .tb.rt,.nar .tb.rt{justify-content:flex-end}.slim .tb span,.nar .tb span{padding:0 4px}.slim .tb.dn,.nar .tb.dn{top:auto;width:60px;justify-content:center}
+.slim .tb{top:calc(44px + var(--n,0px) + var(--k,0px))}.slim .tb:not(.dn){height:32px}.slim .tb,.nar .tb{width:44px;font-size:0}.slim .tb.rt,.nar .tb.rt{justify-content:flex-end}.slim .tb span,.nar .tb span{padding:0 4px}.slim .tb.dn,.nar .tb.dn{top:auto;width:60px;justify-content:center}
 @container (max-height:150px){.hasl .chips.many,.hasr .chips.many{width:calc(100cqw - 124px)}}
-.slim>.in>.tap,.slim>.in>.tap.up{display:flex;align-items:flex-start;padding:calc(66px + var(--n,0px) + var(--k,0px)) 6px 0;font-size:28px}
+.slim>.in>.tap,.slim>.in>.tap.up{display:flex;align-items:flex-start;padding:calc(76px + var(--n,0px) + var(--k,0px)) 6px 0;font-size:28px}
 .slim .bad{top:calc(37px + var(--n,0px));height:20px;padding:0 4px;gap:2px;pointer-events:none;left:0}.slim .bad.rt{left:auto;right:0}.slim .bad span{width:18px;height:18px;font-size:12px}.slim .bad svg{width:12px;height:12px}.slim .bad u{min-width:12px;height:12px;line-height:12px;font-size:12px;right:-3px;bottom:-3px}
 .slim .lst,.slim .lst.r{flex-direction:row;justify-content:center;gap:4px;left:0;right:0;top:auto;bottom:calc(var(--low,18px) + 1px)}.slim.hasr .lst:not(.r){bottom:calc(var(--low,18px) + 24px)}.slim .lst.r div{flex-direction:row}.slim .lst div{gap:2px}.slim .lst b{font-size:16px}
 .slim .chips.many,.slim.hasl .chips.many,.slim.hasr .chips.many{width:98cqw;max-width:none;flex-wrap:nowrap}.chips em{font-style:normal}
@@ -664,8 +665,8 @@ function build(deal){
   return`<section class="p${a%180?' side':''}" aria-label="${e}" style="--c:${k[0]};--t:${k[1]};--o:${k[1]};--q:${k[0]};--r:${a}deg;grid-area:${r}/${flat&&laid&&c===2?3:c}/${q?'span '+q:'auto'}/span ${s}"><div class="in">${art(w.c)}
   <button class="tap" data-i="${i}" data-d="-1" aria-label="${e} loses 1 life">−</button><button class="tap up" data-i="${i}" data-d="1" aria-label="${e} gains 1 life">+</button>
   <div class="fx"></div><div class="life"></div><div class="delta"></div><div class="why"></div>
-  <button class="bad" data-open="${i}"></button><button class="bad rt" data-big="${i}"></button>
-  <div class="lst"></div><div class="lst r"></div>
+  <button class="bad" data-about="${i}"></button><button class="bad rt" data-about="${i}"></button>
+  <div class="lst"></div><div class="lst r"></div><div class="told" role="status" hidden></div>
   <button class="ub" data-take="${i}" hidden></button><button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button><button class="qh" data-i="${i}" hidden></button><button class="qh" data-i="${i}" hidden></button>
   <button class="note" data-note="${i}" hidden></button>
   ${[['cmd','Commander damage'],['tok','Tokens'],['ct','Counters'],['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
@@ -712,6 +713,34 @@ function menuFill(el,i){
  L.forEach(([a,ic,l,on,full],x)=>{const e=box.children[x],h=(I[ic]||PIC[ic])+`<span>${l}</span>`;
   if(e.h!==h){const old=e.h;e.innerHTML=e.h=h;if(old)move(e,[{transform:'scale(.85)'},{transform:'none'}],{duration:260})}
   if(on!==null)e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',full||l)});
+}
+// What a badge means, in a line or two. Nothing here blocks a tap: the note is see-through to fingers and goes with the next one
+function about(i,k){
+ const p=S.g[i],n=p.ct.ring||0,x=risks(i).find(l=>l[0]===k);
+ if(x)return[riskText(k,x[1],x[2]&&cname(x[2])).replace(', out at 21',''),k==='life'?'At 0 life you are out.':k==='cmd'?'21 from the same commander and you are out.':`${p.team!=null?'15 poison and your team is':'10 poison and you are'} out.`];
+ if(k==='mon')return['Monarch','Draw a card at the start of your end step. A creature that deals combat damage to you makes its controller the monarch.'];
+ if(k==='ini')return['The initiative','Venture into Undercity when you take it and in each of your upkeeps. A creature that deals combat damage to you takes it for its controller.'];
+ if(k==='city')return['City’s blessing','You had ten or more permanents. You keep this for the rest of the game.'];
+ if(k==='two')return[`Team ${p.team+1}`,'Teammates share their life total and their poison.'];
+ if(k==='arch')return['Archenemy','Plays alone against everyone else, with a deck of schemes.'];
+ if(k==='ring')return[`The Ring, ${n} so far`,RING[Math.min(n,4)-1]+' Tap again for more.'];
+ if(k==='dun'){const o=p.dun&&room(p.dun.id,p.dun.path.at(-1));return o?[o[0],o[1]+' Tap again for the map.']:['Dungeons completed',`${p.done} so far. Tap again for more.`]}
+}
+function hush(el){clearTimeout(el.toldT);el.told='';const e=el.querySelector('.told');if(e)e.hidden=true}
+// Badges are small and sit close together, so the one nearest the finger counts
+function badgeTap(i,b,at){
+ const el=panel(i),l=[...b.children],far=s=>{const q=s.getBoundingClientRect();return Math.hypot(q.x+q.width/2-at[0],q.y+q.height/2-at[1])},s=at?l.sort((x,y)=>far(x)-far(y))[0]:l[0],k=s?.dataset.b,was=el.wasTold;if(!k)return;
+ hush(el);el.wasTold='';if(was===k)return k==='ring'||k==='dun'?big(i):0;
+ const a=about(i,k),e=el.querySelector('.told');if(!a)return;e.innerHTML=`<b>${esc(a[0])}</b>${esc(a[1])}`;e.hidden=false;el.told=k;el.toldT=setTimeout(()=>hush(el),7000);move(e,[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:180});
+}
+// A tap on the tokens or counters shown beside the life total opens their window. They lie over the life buttons, so it only
+// counts when nobody is busy changing life there, never next to the minus or plus, and not on narrow panels
+function openList(h){
+ const el=panel(h.i),inside=(q,m=0)=>h.x>=q.left-m&&h.x<=q.right+m&&h.y>=q.top-m&&h.y<=q.bottom+m;
+ if(rolls||el.classList.contains('slim')||Date.now()-(el.lifeAt||0)<1500)return false;
+ const row=[...el.querySelectorAll('.lst div')].find(e=>inside(e.getBoundingClientRect()));if(!row)return false;
+ if([...el.querySelectorAll('.in>.tap')].some(b=>{const g=document.createRange();g.selectNodeContents(b);return inside(g.getBoundingClientRect(),14)}))return false;
+ const k=row.parentNode.classList.contains('r')?'ct':'tok',e=pane(h.i,k),[ax,,sg]=OFF[k];el.peek=Date.now();slide(h.i,k,true,ax,sg*(ax==='X'?e.offsetWidth:e.offsetHeight),sg);return true;
 }
 function act(i,a){
  const[k,v]=a.split(':');
@@ -799,7 +828,7 @@ function paint(){
   if(sole&&el.sole===false)setTimeout(()=>allies(i).forEach(j=>{const h=panel(j);h&&confetti($('sky'),...mid(h),[...bits(j),'#ffd23f','#fff'],55)}),still.matches?0:450);el.sole=sole;
   nt.hidden=!tx;nt.textContent=tx;nt.dataset.go=sole?'fin':note?.go||'';
   q('.swp').textContent=swapSel===i?'Now tap who to swap with':'Tap to swap';q('.swp').classList.toggle('on',swapSel===i);
-    const badge=(sel,list)=>{const b=q(sel),h=list.filter(l=>l[0]).map(([,k,label,n,w])=>`<span${w?' class="risk"':''} title="${label}" aria-label="${label}">${w||I[k]}${n?`<u>${n}</u>`:''}</span>`).join('');
+    const badge=(sel,list)=>{const b=q(sel),h=list.filter(l=>l[0]).map(([,k,label,n,w])=>`<span${w?' class="risk"':''} data-b="${k}" title="${label}" aria-label="${label}">${w||I[k]}${n?`<u>${n}</u>`:''}</span>`).join('');
    if(b.dataset.h!==h){const more=b.dataset.h!==undefined&&h.length>b.dataset.h.length;b.innerHTML=h;b.dataset.h=h;if(more)[...b.children].forEach(e=>move(e,[{transform:'scale(2.2)',opacity:0},{transform:'none',opacity:1}],{duration:450}))}};
   badge('.bad:not(.rt)',[...closest(el,i).map(([k,v,x])=>[1,k,esc(riskText(k,v,x&&cname(x))),v,riskIcon(k)]),[p.team!=null,'two',`Team ${p.team+1}`,p.team+1],[S.x.ar?.a===i,'arch','Archenemy'],[S.x.mon===i,'mon','Monarch'],[S.x.ini===i,'ini','Initiative'],[p.city,'city','City’s blessing']]);
   badge('.rt',[[p.ct.ring,'ring','The Ring',p.ct.ring],[p.dun||p.done,'dun',p.dun?esc(room(p.dun.id,p.dun.path.at(-1))[0]):'Dungeons completed',p.dun?p.dun.path.length:'✓']]);
@@ -1495,8 +1524,9 @@ $('table').addEventListener('pointerdown',e=>{
  const b=e.target.closest('.tap,.tb,.chips,.me,.qh')||e.target.closest('.hit');if(!b||e.button||e.target.closest('[data-done],[data-pick],[data-note],.foot [data-a]'))return;
  const id=e.pointerId,i=+(b.dataset.i??b.dataset.w);
  if(Object.values(holds).some(h=>h.drag&&!h.lost&&h.i===i))return;
- const h=holds[id]={i,kind:b.dataset.kind,key:b.dataset.key,bare:!b.dataset.i,was:win.get(i)?.k,k:b.dataset.tab,d:+b.dataset.d,held:false,dud:b.matches('.in>.tap,.qh')&&(Date.now()-panel(i).off<600||b.matches('.qh')&&Date.now()-S.x.turn?.at<500),foot:!!e.target.closest('.foot'),x:e.clientX,y:e.clientY,hit:+b.dataset.hit||0};
- const tick=()=>{h.held=true;h.hit?strike(h,h.hit,5):tapLife(h.i,h.d*10);h.t=setTimeout(tick,700)};if(!h.bare)h.t=setTimeout(tick,550);
+ const h=holds[id]={i,kind:b.dataset.kind,key:b.dataset.key,bare:!b.dataset.i,was:win.get(i)?.k,k:b.dataset.tab,d:+b.dataset.d,held:false,late:!!b.dataset.hit&&!b.matches('.qh')&&Date.now()-(panel(i).peek||0)<500,dud:b.matches('.in>.tap,.qh')&&(Date.now()-panel(i).off<600||b.matches('.qh')&&Date.now()-S.x.turn?.at<500),foot:!!e.target.closest('.foot'),x:e.clientX,y:e.clientY,hit:+b.dataset.hit||0};
+ if(h.late){panel(i).peek=Date.now();h.dud=true}
+ const tick=()=>{h.held=true;if(!h.hit)panel(h.i).lifeAt=Date.now();h.hit?strike(h,h.hit,5):tapLife(h.i,h.d*10);h.t=setTimeout(tick,700)};if(!h.bare)h.t=setTimeout(tick,550);
  try{(e.target.closest('.mi')||b).setPointerCapture(id)}catch{}
 });
 addEventListener('pointermove',e=>{
@@ -1515,12 +1545,13 @@ const end=(e,ok)=>{
  if(!ok||h.held||h.lost||h.bare)return;
  if(h.hit)return h.dud?0:strike(h,h.hit);
  if(h.dud)return; // a second tap on End turn, which has just gone
- if(rolls){clearTimeout(rollT);rolls=null}tapLife(h.i,h.d);
+ if(rolls){clearTimeout(rollT);rolls=null}else if(openList(h))return;panel(h.i).lifeAt=Date.now();tapLife(h.i,h.d);
 };
 addEventListener('pointerup',e=>end(e,true));addEventListener('pointercancel',e=>end(e,false));
 addEventListener('contextmenu',e=>{if(e.target.closest('#table'))e.preventDefault()});
 // Browsers drop the click of a tap made right after a fast swipe, so press the button ourselves if none arrives
-let press=null,made=0;
+let press=null,made=0,tapAt=null;
+$('table').addEventListener('pointerdown',e=>{tapAt=[e.clientX,e.clientY];document.querySelectorAll('.p').forEach(el=>{el.wasTold='';if(el.told&&el.contains(e.target)){el.wasTold=e.target.closest('.bad')?el.told:'';hush(el)}})},true);
 let finger=null;addEventListener('pointerdown',e=>{made=0;finger=e.target.closest?.('.in>.tap')?[e.clientX,e.clientY]:null},true);
 $('table').addEventListener('pointerdown',e=>{const b=e.target.closest('button:not(.tap,.qh[data-hit])');press=b&&!e.button?{b,id:e.pointerId,x:e.clientX,y:e.clientY}:null});
 $('table').addEventListener('pointerup',e=>{const q=press;if(!q||q.id!==e.pointerId)return;
@@ -1537,7 +1568,7 @@ $('table').addEventListener('click',e=>{
  else if(d.tab){const[ax,,sg]=OFF[d.tab],el=pane(+d.w,d.tab);slide(+d.w,d.tab,true,ax,sg*(ax==='X'?el.offsetWidth:el.offsetHeight),sg)}
  else if(d.a)act(+d.p,d.a);
  else if(d.open){const i=+d.open;slide(i,'me',true,'Y',-pane(i,'me').offsetHeight,-1)}
- else if(d.big)big(+d.big);
+ else if(d.about)badgeTap(+d.about,b,e.detail===0&&e.isTrusted?null:tapAt);
  else if(b.id==='mid')document.body.classList.contains('swapping')?swapping(false):fan(true);
  else if(b.id==='endt'||'end'in d)pressEnd(b);
  else if(b.id==='who')show('trn');
@@ -1959,13 +1990,14 @@ function draw(){
  if(was!==null&&was!==me.l){const d=me.l-was;sum+=d;bump(l,d);clearTimeout(sumT);sumT=setTimeout(()=>{sum=0;draw()},2000)}was=me.l;
  if(turnSeen!==V.turn?.at){turnSeen=V.turn?.at;turnedAt=Date.now()}
  const my=!!V.turn?.p.includes(V.you);m.classList.toggle('turn',my);m.classList.toggle('out',!!me.o);set(q('.so-w'),me.o||(sum?sgn(sum):''));
- const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+owned(me,m,V.P[V.you].w);if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
+ const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk" data-b="${k}">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+owned(me,m,V.P[V.you].w);if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
  if(my&&!mineNow){try{navigator.vibrate?.(120)}catch{}move(m,[{transform:'scale(.94)'},{transform:'none'}],{duration:380})}mineNow=my;
  const e=$('soend'),waiting=!!J?.out.some(({m:x})=>x.e===V.e&&(x.o.k==='end'||x.o.k==='first'));
  e.hidden=!!V.turn&&!my;e.disabled=waiting;set(e,!V.turn?'I go first':V.as?'Drew? End turn':`End turn ${V.turn.n}`);
  set(q('.so-b p'),!V.turn?'Nobody has started yet':my?(V.as?'You are the monarch. Draw a card.':'Your turn'):`${list(V.turn.p.map(j=>V.P[j].n))}: turn ${V.turn.n}`);
  if(V.roll&&rollSeen!==null&&V.roll.n!==rollSeen&&V.roll.i!==V.you){rollAt=Date.now();clearTimeout(rollT2);rollT2=setTimeout(draw,6050)}rollSeen=V.roll?.n||0;
  if(V.roll&&Date.now()-rollAt<6000)set(q('.so-b p'),rolled(V.roll,j=>V.P[j].n));
+ if(Date.now()-noteAt<6000&&noteAt>=rollAt)set(q('.so-b p'),note2);
  const kb=q('.so-k'),kh=V.tl?[['ct','Counters'],['tok','Tokens'],['dice','Dice']].map(([k,n])=>`<button data-kit="${k}" aria-label="${n}">${k==='dice'?DIE:I[k]}<span>${n}</span></button>`).join(''):'';if(kb.h!==kh)kb.innerHTML=kb.h=kh;
  const u=q('.so-u');u.hidden=!V.undo||Date.now()-sent>6000;set(u,`Undo: ${V.undo}`);
  const z=q('.so-q'),h=V.q.length>2?'':V.q.map(k=>{const p=V.P[seat(k)];return`<button data-q="${k}" style="--c:${C[p.c][0]};--t:${C[p.c][1]}" aria-label="1 commander damage from ${esc(p.x?p.x[isB(k)?1:0]:p.n)}">${I.cmd}<u>${esc(p.x?p.x[isB(k)?1:0]:p.n)}</u>+1</button>`}).join('');if(z.h!==h)z.innerHTML=z.h=h;
@@ -1975,13 +2007,13 @@ function draw(){
 const DIE=ico('M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm2.500 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z');
 const STATE={mon:'Monarch',ini:'Initiative',city:'City’s blessing'},tint=k=>CC[k]||TOK[k]||['#4a4155','#f7f2e8'];
 function owned(me,box,w){
- const l=[...Object.keys(STATE).filter(k=>me.st[k]).map(k=>`<span class="kt" role="img" aria-label="${STATE[k]}">${I[k]}</span>`),
-  ...CT.filter(c=>me.k[c[0]]&&!(c[0]==='poison'&&w.some(x=>x[0]==='poison'))).map(c=>[c[0],ctName(c[0]),me.k[c[0]]]).concat(me.tl.filter(t=>t[1]).map(t=>[t[0],t[0],t[1]])).map(([k,n,v])=>`<span class="kt" role="img" aria-label="${esc(n)}: ${v}" style="--g:${tint(k)[0]};--h:${tint(k)[1]}">${k==='ring'?I.ring:PIC[k]||`<i>${mark(k)}</i>`}${v}</span>`)];
+ const l=[...Object.keys(STATE).filter(k=>me.st[k]).map(k=>`<span class="kt" data-b="${k}" role="img" aria-label="${STATE[k]}">${I[k]}</span>`),
+  ...CT.filter(c=>me.k[c[0]]&&!(c[0]==='poison'&&w.some(x=>x[0]==='poison'))).map(c=>[c[0],ctName(c[0]),me.k[c[0]]]).concat(me.tl.filter(t=>t[1]).map(t=>[t[0],t[0],t[1]])).map(([k,n,v])=>`<span class="kt" data-b="${CT.some(c=>c[0]===k)?'ct':'tok'}" role="img" aria-label="${esc(n)}: ${v}" style="--g:${tint(k)[0]};--h:${tint(k)[1]}">${k==='ring'?I.ring:PIC[k]||`<i>${mark(k)}</i>`}${v}</span>`)];
  const cap=Math.max(1,Math.floor((box.clientWidth-20)/70)*(box.clientHeight>330?2:1)-w.length*2);
  return l.length>cap?l.slice(0,cap-1).join('')+`<span class="kt">+${l.length-cap+1}</span>`:l.join('');
 }
 // Counters, tokens and dice in a window of their own
-let kit='';
+let kit='',kitAt=0;
 const openKit=k=>{kit=k;$('kit').firstElementChild.key='';kitBox();$('kit').showModal()};
 function kitBox(){
  if(!V.tl)return $('kit').close();
@@ -2005,11 +2037,11 @@ function toss(j){
 }
 // Buttons that repeat in fives while held
 function holds(box,sel,go){
- let t,held=false;
- box.addEventListener('pointerdown',e=>{const b=e.target.closest(sel);clearTimeout(t);held=false;if(!b||b.disabled||e.button)return;const tick=()=>{if(!b.isConnected||b.disabled||b.textContent==='×')return;held=true;go(b,5);t=setTimeout(tick,700)};t=setTimeout(tick,550)});
+ let t,held=false,calmAt=0,skip=false;
+ box.addEventListener('pointerdown',e=>{const b=e.target.closest(sel);clearTimeout(t);held=false;if(b){skip=Date.now()-Math.max(kitAt,calmAt)<450;if(skip)calmAt=Date.now()}if(!b||b.disabled||e.button)return;const tick=()=>{if(!b.isConnected||b.disabled||b.textContent==='×')return;held=true;go(b,5);t=setTimeout(tick,700)};t=setTimeout(tick,550)});
  for(const k of['pointerup','pointercancel'])addEventListener(k,()=>clearTimeout(t));
  box.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
- box.addEventListener('click',e=>{const b=e.target.closest(sel);if(!b)return;if(held){held=false;return}go(b,1)});
+ box.addEventListener('click',e=>{const b=e.target.closest(sel);if(!b)return;if(held){held=false;return}if(skip&&e.detail){skip=false;return}go(b,1)});
 }
 holds($('kit'),'[data-kk]',(b,n)=>{const{kk,j,d}=b.dataset;if(kk==='tok'&&b.textContent==='×')return send({k:'drop',j});send({k:kk,j,d:d*n})});
 $('kit').addEventListener('click',e=>{if(e.target===$('kit')||e.target.closest('[data-close]'))return $('kit').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -2022,10 +2054,17 @@ function hitBox(){
  {const l=[V.mon===foe&&'Monarch',V.ini===foe&&'Initiative',p.city&&'City’s blessing',...CT.filter(c=>p.k[c[0]]).map(c=>`${ctName(c[0])} ${p.k[c[0]]}`),...p.tk.map(t=>`${t[0]} ${t[1]}`)].filter(Boolean),t=l.length?`They have: ${l.join(', ')}`:'',e=b.querySelector('.kh');e.hidden=!t;if(e.textContent!==t)e.textContent=t}
  for(const x of k){const v=me.m[x]||0;b.querySelector(`[data-v="${x}"]`).textContent=v;b.querySelector(`[data-h="${x}"]`).disabled=v<1}
 }
+// A tap on a chip under the life total: counters and tokens open their window, the rest say what they mean. Quick life taps come first
+let lifeAt=0,note2='',noteAt=0,noteT;
+const MEAN={mon:'Monarch: draw a card at the start of your end step',ini:'The initiative: venture into Undercity in each of your upkeeps',city:'City’s blessing: yours for the rest of the game',life:'At 0 life you are out',cmd:'21 damage from the same commander and you are out',poison:'10 poison and you are out, or 15 for a team'};
+function chipTap(h){
+ if(Date.now()-lifeAt<1500)return false;const c=[...$('solo').querySelectorAll('.so-c [data-b]')].find(e=>{const q=e.getBoundingClientRect();return h.x>=q.left&&h.x<=q.right&&h.y>=q.top&&h.y<=q.bottom});if(!c)return false;
+ const k=c.dataset.b;if(k==='ct'||k==='tok'){openKit(k);kitAt=Date.now()}else{note2=MEAN[k];noteAt=Date.now();clearTimeout(noteT);noteT=setTimeout(draw,6050);draw()}return true;
+}
 const hold={};
-$('solo').addEventListener('pointerdown',e=>{const b=e.target.closest('.so-t');if(!b||e.button)return;const d=+b.dataset.l,h=hold[e.pointerId]={d};
- const tick=()=>{h.held=true;send({k:'life',d:d*10});h.t=setTimeout(tick,700)};h.t=setTimeout(tick,550);try{b.setPointerCapture(e.pointerId)}catch{}});
-const lift=(e,ok)=>{const h=hold[e.pointerId];if(!h)return;clearTimeout(h.t);delete hold[e.pointerId];if(ok&&!h.held)send({k:'life',d:h.d})};
+$('solo').addEventListener('pointerdown',e=>{const b=e.target.closest('.so-t');if(!b||e.button)return;const d=+b.dataset.l,h=hold[e.pointerId]={d,x:e.clientX,y:e.clientY};
+ const tick=()=>{h.held=true;lifeAt=Date.now();send({k:'life',d:d*10});h.t=setTimeout(tick,700)};h.t=setTimeout(tick,550);try{b.setPointerCapture(e.pointerId)}catch{}});
+const lift=(e,ok)=>{const h=hold[e.pointerId];if(!h)return;clearTimeout(h.t);delete hold[e.pointerId];if(ok&&!h.held&&!chipTap(h)){lifeAt=Date.now();send({k:'life',d:h.d})}};
 addEventListener('pointerup',e=>lift(e,true));addEventListener('pointercancel',e=>lift(e,false));
 $('solo').addEventListener('contextmenu',e=>e.preventDefault());
 $('solo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;

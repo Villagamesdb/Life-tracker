@@ -138,6 +138,7 @@ li span{flex:1}li time{opacity:.7}
 .bad svg,.st svg{width:17px;height:17px;fill:currentColor;display:block}
 .bad u{position:absolute;right:-4px;bottom:-4px;min-width:15px;height:15px;border-radius:9px;background:var(--c);color:var(--t);font-size:12px;line-height:15px;text-align:center;text-decoration:none}
 .st{display:flex;align-items:center;gap:8px}
+.bad .risk,.chips .risk{background:#c4152b;color:#fff;box-shadow:0 0 0 2px #fff}.bad .risk u{background:#fff;color:#a30f21;min-width:17px}.lst .risk em{background:#c4152b!important;color:#fff;box-shadow:0 0 0 2px #fff}.bad .risk{z-index:1;animation:risk 1s ease-in-out 3}@keyframes risk{50%{scale:1.25}}.bad:has(.risk){gap:6px}
 .sub{margin:6px 0 0;padding:0 0 0 20px;list-style:decimal;font-size:16px}
 .sub li{display:list-item;border:0;padding:2px 0}
 .map{display:grid;gap:8px;margin-bottom:8px}
@@ -292,6 +293,7 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 .map2 button{position:relative}.map2 button::after{height:5px;bottom:3px;left:32%;right:32%}
 .e180::after{bottom:auto!important;top:1px}.map2 .e180::after{top:3px}.e90::after,.e-90::after{height:auto!important;width:3px;top:22%;bottom:22%!important;left:1px!important;right:auto!important}.map2 .e90::after,.map2 .e-90::after{width:5px;left:3px!important}.e-90::after{left:auto!important;right:1px!important}.map2 .e-90::after{left:auto!important;right:3px!important}
 .map2{display:grid;gap:4px;border-radius:14px;overflow:hidden;padding:4px;background:#000}.map2 button{border-radius:8px;color:var(--t);padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.map2 b,.map2 small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#again:not(:empty){margin:4px 0 18px}#again .b,[data-rc=again]{width:100%;min-height:58px}#again small,[data-rc=again] small{display:block;font-size:14px;font-weight:500;margin-top:2px}
 #many10{margin-top:10px}#many10:empty{display:none}#many10 .b{margin-top:10px}#trn1{margin-top:8px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:auto;height:auto}
@@ -319,6 +321,8 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 @media(max-height:480px){.two2 button{min-height:52px}.two2 b{font-size:22px}}
 .so-n:has(~.so-u:not([hidden])){visibility:hidden}.so-u{position:absolute;top:3px;left:50%;transform:translateX(-50%);min-height:46px;max-width:92%;padding:0 18px;border-radius:99px;background:var(--t);color:var(--c);font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.so-u[hidden]{display:none}
 .so-q{display:flex;gap:6px;min-width:0;max-width:62%}.so-q:empty{display:none}.so-q button{display:flex;align-items:center;gap:6px;min-width:0;min-height:50px;padding:0 14px;border-radius:12px;background:var(--c);color:var(--t);font-weight:700;font-size:17px;white-space:nowrap}.so-q svg{width:20px;height:20px;fill:currentColor;flex:none}.so-q u{text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.so-r{position:absolute;top:26px;right:4px;display:flex;flex-direction:column;gap:2px}.so-r svg{width:19px;height:19px;padding:3px;border-radius:50%;background:#c4152b;fill:#fff;box-shadow:0 0 0 1.5px #fff;box-sizing:border-box}
+.so-c .risk{display:flex;align-items:center;gap:6px;background:#c4152b;color:#fff;box-shadow:0 0 0 2px #fff}.so-c .risk svg{width:17px;height:17px;fill:currentColor}
 body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #home ol{list-style:decimal;padding-inline-start:24px;margin:12px 0;line-height:1.5}#home li{display:list-item;border:0;padding:0;margin:10px 0}#home svg{width:20px;height:20px;fill:currentColor;vertical-align:-4px}#appbox[hidden],#appbox [hidden]{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="half"><path d="M320-220V320H-220Z"/></clipPath></svg>
@@ -329,7 +333,7 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
 <dialog id="sheet" aria-label="Player details"></dialog>
 <dialog id="menu" class="pop" aria-label="New game"><div class="sh">
  <div class="top"><h2>New game</h2><button class="b" data-close>Close</button></div>
- <h3>Players</h3><div class="set" id="ns"></div>
+ <div id="again"></div><h3>Players</h3><div class="set" id="ns"></div>
  <h3>Format</h3><div class="set" id="fm"></div><p id="fmh"></p>
  <div id="many10"></div>
  <h3>Seat arrangement</h3><div class="sas" id="sa"></div>
@@ -574,6 +578,18 @@ function undo(){
 const own=p=>p.life<=0?'Out of life':(p.ct.poison||0)>=(p.team!=null?15:10)?'Out by poison':Object.values(p.cmd).some(v=>v>=21)?'Out by commander damage':'';
 const dead=(p,L=S.g)=>own(p)||(p.team!=null?L.filter(q=>q.team===p.team).map(own).find(Boolean)||'':'');
 // A side wins, loses and takes its turn together: a team, the archenemy, everyone against the archenemy, or just one player
+// What could soon knock a player out: 5 life or less, 18 from one commander, or 2 poison short of losing
+function risks(i){
+ const p=S.g[i],l=[];if(dead(p))return l;
+ if(p.life<=5&&p.life<S.start)l.push(['life',p.life]);
+ const c=Object.entries(p.cmd).filter(e=>e[1]>=18&&S.who[seat(e[0])]).sort((a,b)=>b[1]-a[1])[0];if(c)l.push(['cmd',c[1],c[0]]);
+ if((p.ct.poison||0)>=(p.team!=null?13:8))l.push(['poison',p.ct.poison]);
+ return l;
+}
+// All of them where there is room, otherwise the one closest to losing. The damage and poison figures turn red as well
+const margin=(i,[k,v])=>k==='life'?v:k==='cmd'?21-v:(S.g[i].team!=null?15:10)-v;
+function closest(el,i){const l=risks(i),p=S.g[i],more=[p.team!=null,S.x.ar?.a===i,S.x.mon===i,S.x.ini===i,p.city].filter(Boolean).length;return el.classList.contains('slim')||(p_wide(el)-110)/2<(l.length+more)*31+10?l.sort((a,b)=>margin(i,a)-margin(i,b)).slice(0,1):l}
+const RI={life:ico('M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13Z')},riskIcon=k=>RI[k]||(k==='cmd'?I.cmd:PIC.poison),riskText=(k,v,n)=>k==='life'?`Only ${v} life left`:k==='cmd'?`${v} commander damage from ${n}, out at 21`:`${v} poison`;
 const side=i=>S.g[i].team!=null?'t'+S.g[i].team:S.x.ar?(i===S.x.ar.a?'arch':'rest'):'p'+i;
 const allies=i=>S.g.map((_,j)=>j).filter(j=>side(j)===side(i)),lead=i=>allies(i)[0],leads=()=>S.g.map((_,i)=>i).filter(i=>lead(i)===i);
 const list=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]||'',sname=i=>list(allies(i).map(j=>S.who[j].name)),duo=()=>S.g[0].team!=null;
@@ -723,9 +739,9 @@ function beside(el,i,k){
  const digits=String(S.g[i].life).length*.51*parseFloat(el.style.getPropertyValue('--ls')),room=Math.min(170,(W-digits)/2-14-(parseFloat(el.style.getPropertyValue(k==='tok'?'--sl':'--sr'))||0)),rows=slim?Math.max(2,Math.floor((W-6)/45)):Math.max(H<150||el.matches('.turn,.quick')?1:2,Math.min(6,Math.floor((H-(S.tabs===false?44:67)-(el.classList.contains('turn')&&!slim?Math.max(38,(parseFloat(el.style.getPropertyValue('--lb'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0)):el.classList.contains('quick')?47:38))/23)));
  const few=slim&&H<200&&k==='tok'&&tiles(i,'ct').some(t=>t[4]),show=few?[]:all.length>rows?all.slice(0,rows-1):all,named=!slim&&room>=84&&H>=150;
  el.classList.toggle(k==='tok'?'hasl':'hasr',all.length>0);
- const sig=JSON.stringify([slim,few,named,Math.round(room),show,all.length]);if(box.dataset.sig===sig)return;
+ const sig=JSON.stringify([risks(i).length,slim,few,named,Math.round(room),show,all.length]);if(box.dataset.sig===sig)return;
  const old=box.vals||{};box.dataset.sig=sig;box.vals=Object.fromEntries(all.map(t=>[t[0],t[4]]));box.style.maxWidth=slim?'':room+'px';
- box.innerHTML=show.map(([key,name,g,t,v])=>`<div aria-label="${esc(name)}: ${v}"><em style="--g:${g};--h:${t}">${PIC[key]||mark(name)}</em><b>${v}</b>${named?`<span>${esc(PIC[key]?name:name.replace(/^([^ ]+\/[^ ]+) .*/,'$1'))}</span>`:''}</div>`).join('')+(show.length<all.length&&!few?`<div>+${all.length-show.length}${slim||H<150?'':' more'}</div>`:'');
+ box.innerHTML=show.map(([key,name,g,t,v])=>`<div${key==='poison'&&risks(i).some(x=>x[0]==='poison')?' class="risk"':''} aria-label="${esc(name)}: ${v}"><em style="--g:${g};--h:${t}">${PIC[key]||mark(name)}</em><b>${v}</b>${named?`<span>${esc(PIC[key]?name:name.replace(/^([^ ]+\/[^ ]+) .*/,'$1'))}</span>`:''}</div>`).join('')+(show.length<all.length&&!few?`<div>+${all.length-show.length}${slim||H<150?'':' more'}</div>`:'');
  if(box.dataset.on)show.forEach((t,x)=>{if(old[t[0]]!==t[4])move(box.children[x],[{transform:'scale(1.5)',opacity:.4},{transform:'none',opacity:1}],{duration:320})});
  box.dataset.on=1;
 }
@@ -765,7 +781,7 @@ function paint(){
   el.querySelectorAll('.hit').forEach(h=>fill(h,i));
   q('.delta').textContent=picked?(picked.i===i&&picked.done?'Picked':''):rolls?`Rolled ${rolls.r[i]}${rolls.w===i?(rolls.late?', high roll':', goes first'):''}`:flash[i]&&flash[i].d?sgn(flash[i].d):'';
   const slim=el.classList.contains('slim'),ord=after(i);let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>ord.indexOf(seat(a[0]))-ord.indexOf(seat(b[0]))||(a[0]<b[0]?-1:1)),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&hurts.indexOf(x)<=hurts.indexOf(e)).length<=left);rest-=hurts.length}
-  q('.chips').innerHTML=hurts.map(([k,v])=>`<span aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
+  q('.chips').innerHTML=hurts.map(([k,v])=>`<span${v>=18&&!why?' class="risk"':''} aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
   q('.chips').classList.toggle('many',slim||q('.chips').children.length>4||p_wide(el)<300&&q('.chips').children.length>3);
   q('.chips').classList.toggle('tiny',slim||p_wide(el)<300&&q('.chips').children.length>4);
   el.classList.toggle('rolling',!!rolls);el.classList.toggle('turn',!!S.x.turn&&side(S.x.turn.p)===side(i));el.classList.toggle('pick',picked?.i===i);el.classList.toggle('dim',!!picked&&picked.i!==i);
@@ -773,9 +789,9 @@ function paint(){
   if(sole&&el.sole===false)setTimeout(()=>allies(i).forEach(j=>{const h=panel(j);h&&confetti($('sky'),...mid(h),[...bits(j),'#ffd23f','#fff'],55)}),still.matches?0:450);el.sole=sole;
   nt.hidden=!tx;nt.textContent=tx;nt.dataset.go=sole?'fin':note?.go||'';
   q('.swp').textContent=swapSel===i?'Now tap who to swap with':'Tap to swap';q('.swp').classList.toggle('on',swapSel===i);
-    const badge=(sel,list)=>{const b=q(sel),h=list.filter(l=>l[0]).map(([,k,label,n])=>`<span title="${label}" aria-label="${label}">${I[k]}${n?`<u>${n}</u>`:''}</span>`).join('');
+    const badge=(sel,list)=>{const b=q(sel),h=list.filter(l=>l[0]).map(([,k,label,n,w])=>`<span${w?' class="risk"':''} title="${label}" aria-label="${label}">${w||I[k]}${n?`<u>${n}</u>`:''}</span>`).join('');
    if(b.dataset.h!==h){const more=b.dataset.h!==undefined&&h.length>b.dataset.h.length;b.innerHTML=h;b.dataset.h=h;if(more)[...b.children].forEach(e=>move(e,[{transform:'scale(2.2)',opacity:0},{transform:'none',opacity:1}],{duration:450}))}};
-  badge('.bad:not(.rt)',[[p.team!=null,'two',`Team ${p.team+1}`,p.team+1],[S.x.ar?.a===i,'arch','Archenemy'],[S.x.mon===i,'mon','Monarch'],[S.x.ini===i,'ini','Initiative'],[p.city,'city','City’s blessing']]);
+  badge('.bad:not(.rt)',[...closest(el,i).map(([k,v,x])=>[1,k,esc(riskText(k,v,x&&cname(x))),v,riskIcon(k)]),[p.team!=null,'two',`Team ${p.team+1}`,p.team+1],[S.x.ar?.a===i,'arch','Archenemy'],[S.x.mon===i,'mon','Monarch'],[S.x.ini===i,'ini','Initiative'],[p.city,'city','City’s blessing']]);
   badge('.rt',[[p.ct.ring,'ring','The Ring',p.ct.ring],[p.dun||p.done,'dun',p.dun?esc(room(p.dun.id,p.dun.path.at(-1))[0]):'Dungeons completed',p.dun?p.dun.path.length:'✓']]);
   el.style.setProperty('--k',slim&&q('.bad:not(.rt)').children.length+q('.rt.bad').children.length?'20px':'0px');fitLife(el,i);beside(el,i,'tok');beside(el,i,'ct');
   // Keep the name centred when it fits between the badges, otherwise use all the space they leave
@@ -1188,7 +1204,7 @@ function recap(){
  ${ko.length?`<h3>Knockouts</h3><ol>${ko.map(([i,o])=>`<li><time>${o.s!=null?mins(o.s):''}</time><span><b>${N[i]}</b>${o.by!=null?` by <b>${N[o.by]}</b>`:''}<br>${HOW[o.how]}</span></li>`).join('')}</ol>`:''}
  ${r.time?`<h3>Time taken on turns</h3>${bars(g.players.map((p,i)=>i).filter(i=>!g.mode||g.players[i].side===i).map(i=>{const m=g.players.map((p,j)=>j).filter(j=>j===i||g.mode&&g.players[j].side===i),v=m.reduce((a,j)=>a+r.time[j],0),t=m.reduce((a,j)=>a+r.tn[j],0);return{n:g.mode?list(teamed(g,i)):g.players[i].name,v,x:t?`${mins(v)}, ${t} turn${t===1?'':'s'}`:'No turns'}}))}`:'<h3>Time taken on turns</h3><p>Use Start turn during a game to see how long everyone took.</p>'}
  ${has?`<details><summary>Life in numbers</summary><table><tr><th>Player<th>Highest<th>Lowest<th>End</tr>${ix.map(i=>`<tr><td>${N[i]}<td>${Math.max(...span(i))}<td>${Math.min(...span(i))}<td>${g.players[i].life}</tr>`).join('')}</table></details>`:''}
- <div class="set" style="margin-top:18px"><button class="b go" data-rc="stats">All results</button>${S.x.saved===g.id?'<button class="b" data-rc="fin">Change this result</button>':''}<button class="b" data-rc="menu">New game</button></div>`);
+ <div class="set" style="margin-top:18px"><button class="b${S.x.saved===g.id?'':' go'}" data-rc="stats">All results</button>${S.x.saved===g.id?`<button class="b go" data-rc="again">${rematchText()}</button><button class="b" data-rc="fin">Change this result</button>`:''}<button class="b" data-rc="menu">New game</button></div>`);
  if(has)lines(g);
 }
 function lines(g){
@@ -1435,9 +1451,13 @@ function format(f){
  if(f===pick.f)return;if(f==='duo'){if(pick.n<4||pick.n%2)pick.n=Math.max(4,Math.min(TOP,pick.n+1));pick.s=Math.min(pick.s,pick.n-1);pick.l=pick.l>=40?60:30}else if(pick.f==='duo')pick.l=pick.l>=60?40:20;
  pick.f=f;
 }
+// The same table once more: players, colours, decks, seats, format and starting life stay. Undo brings the old game back
+const rematchText=()=>`Same players again<small>${duo()?'Two-Headed Giant, ':S.x.ar?'Archenemy, ':''}${S.g.length} players at ${S.start} life</small>`;
+function rematch(){pick={};menu();const a=S.x.ar;$('start').click();if(!a)say('New game. Undo brings the old one back')}
 function menu(){
  pick.f??=duo()?'duo':S.x.ar?'arch':'';pick.n??=S.g.length;if(pick.f==='duo'&&(pick.n<4||pick.n%2))format('');pick.l??=S.start;pick.who??=copy(S.who);pick.lay??=copy(S.lay||{});pick.s=Math.min(pick.s??0,pick.n-1);table();
  $('ns').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<button class="b" data-n="${n}" aria-pressed="${n===pick.n}">${n}</button>`).join('');
+ $('again').innerHTML=S.log.length&&S.log.at(-1).key!=='new'?`<button class="b go" id="rematch">${rematchText()}</button>`:'';
  // The public web version can share one game between phones (web/room.js)
  $('many10').innerHTML=pick.n>6?`<div class="pc"><b>Better with more phones</b><p>With ${pick.n} players the panels on one phone are small. ${window.roomStart?'Let everyone use their own phone instead. They scan a code to join, and each gets a full-screen life total.</p><button class="b go" id="mstart">Start on several phones</button>':'The web version of this app lets everyone use their own phone.</p>'}</div>`:'';
  const lives=pick.f==='duo'?[30,40,60]:[20,25,30,40];$('ls').innerHTML=lives.map(n=>`<button class="b" data-l="${n}" aria-pressed="${n===pick.l}">${n}</button>`).join('')+`<input id="custom" type="number" inputmode="numeric" min="1" max="999" aria-label="Custom starting life" placeholder="Other" value="${lives.includes(pick.l)?'':pick.l}">`;
@@ -1576,7 +1596,7 @@ $('trn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('fin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fw){F.win=+b.dataset.fw;finish()}if(b.dataset.fs)saveGame(b.dataset.fs)});
 $('fin').addEventListener('input',e=>{if(e.target.id==='fmin')F.min=e.target.value;const c=e.target.dataset.fc;if(c){const[i,k]=c.split('-').map(Number),w=S.who[i];w.cn??=['',''];w.cn[k]=e.target.value.trim();save()}});
 $('fin').addEventListener('click',e=>{const k=e.target.closest('[data-ko]');if(!k)return;const[i,j]=k.dataset.ko.split(':').map(Number);F.ko[i]=F.ko[i]===j?null:j;finish()});
-$('rec').addEventListener('click',e=>{const k=e.target.closest('[data-rc]')?.dataset.rc;if(!k)return;$('rec').close();if(k!=='stats')$('stats').close();show(k)});
+$('rec').addEventListener('click',e=>{const k=e.target.closest('[data-rc]')?.dataset.rc;if(!k)return;$('rec').close();if(k!=='stats')$('stats').close();k==='again'?rematch():show(k)});
 addEventListener('resize',()=>{const g=$('rec').open&&games.find(g=>g.id===recId);if(g?.rec?.pts.length>1)lines(g)});
 $('stats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{ps,gd,bk,rg}=b.dataset;
  if(rg){recId=+rg;return show('rec')}
@@ -1592,6 +1612,7 @@ $('nf').addEventListener('submit',e=>{e.preventDefault();const n=$('nn').value.t
 $('sts').addEventListener('click',e=>{const b=e.target.closest('button'),d=b?.dataset,n=S.g.length;if(!d)return;
  if(d.lay!==undefined)relay({...S.lay,[n]:{k:d.lay}});if(d.seat)relay(turned(S.lay,n,+d.seat));if('sr'in d)relay({...S.lay,[n]:{k:layOf(n).k}});if('sw'in d){$('sts').close();swapping(true)}});
 $('menu').addEventListener('click',e=>{const T=e.target.closest('button'),{n,l,seat:q,f,fm,lay}=T?.dataset||{};
+ if(T?.id==='rematch'||T?.parentNode?.id==='rematch')return rematch();
  if(T?.id==='mstart'){$('start').click();return window.roomStart()}
  if(T?.id==='trn1'){pick.lay=turned(pick.lay,pick.n,pick.s);table()}
  if(lay!==undefined){pick.lay={...pick.lay,[pick.n]:{k:lay}};table()}
@@ -1813,7 +1834,7 @@ const undoText=p=>{const l=p?.at(-1);return l?`${l.k==='life'?'Life':'Damage fro
 function look(i,past){
  const t=S.x.turn;
  return{t:'v',e:H.e,you:i<S.g.length?i:-1,r:i>=0&&i<S.g.length?after(i):[],q:i>=0&&i<S.g.length?hitters(i):[],undo:undoText(past),as:!!asked,mon:S.x.mon??-1,turn:t?{p:S.g.map((_,j)=>j).filter(j=>side(j)===side(t.p)),n:t.n,at:t.at}:null,free:S.g.map((_,j)=>j!==H.mine&&(!H.seats[j]||!linked(H.seats[j].id))),
-  P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),m:p.cmd}))};
+  P:S.g.map((p,j)=>({n:S.who[j].name,c:S.who[j].c,x:S.who[j].partner?[cname(j),cname(j+'b')]:null,l:p.life,p:p.ct.poison||0,o:dead(p),w:risks(j),m:p.cmd}))};
 }
 let pushT=0;
 function push(all){
@@ -1860,7 +1881,7 @@ const hang=j=>{const p=j.peer;j.peer=j.conn=null;try{p?.destroy()}catch{}};
 // Only plain values the page knows how to draw get through
 function clean(m){
  const num=x=>Number.isFinite(x)?Math.trunc(x):0,str=(x,n=60)=>String(x??'').slice(0,n);
- const P=m.P.slice(0,10).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-9]b?$/.test(k)).map(([k,v])=>[k,num(v)]))}));
+ const P=m.P.slice(0,10).map(p=>({n:str(p.n),c:Object.hasOwn(C,p.c)?p.c:'Sun',x:Array.isArray(p.x)?[str(p.x[0]),str(p.x[1])]:null,l:num(p.l),p:num(p.p),o:str(p.o),w:Array.isArray(p.w)?p.w.filter(x=>Array.isArray(x)&&['life','cmd','poison'].includes(x[0])).slice(0,3).map(x=>[x[0],num(x[1]),/^[0-9]b?$/.test(x[2])?x[2]:'']):[],m:Object.fromEntries(Object.entries(p.m||{}).filter(([k])=>/^[0-9]b?$/.test(k)).map(([k,v])=>[k,num(v)]))}));
  if(P.length<2)throw 0;const you=Number.isInteger(m.you)&&m.you>=0&&m.you<P.length?m.you:-1;
  return{e:str(m.e),you,q:Array.isArray(m.q)?m.q.filter(k=>/^[0-9]b?$/.test(k)&&P[seat(k)]&&seat(k)!==you).map(String).slice(0,10):[],r:Array.isArray(m.r)?m.r.filter((i,x,l)=>P[i]&&i!==you&&l.indexOf(i)===x):[],undo:str(m.undo,120),as:!!m.as,mon:num(m.mon),ack:num(m.ack),free:P.map((_,i)=>!!m.free?.[i]),turn:m.turn?{p:(m.turn.p||[]).filter(i=>P[i]),n:num(m.turn.n),at:num(m.turn.at)}:null,P};
 }
@@ -1898,6 +1919,7 @@ function now(){
 }
 function single(){if(!$('solo').open){$('solo').shape='';$('solo').showModal();awake()}}
 let was=null,sumT,sum=0,mineNow=false,turnedAt=0,turnSeen;
+const nameOf=k=>{const p=V.P[seat(k)];return p?(p.x?p.x[isB(k)?1:0]:p.n):''};
 const keys=j=>[String(j),...(V.P[j].x||now().m[j+'b']?[j+'b']:[])];
 function draw(){
  if(!V||V.you<0||!$('solo').open)return;
@@ -1905,15 +1927,15 @@ function draw(){
  // The others in the order they play after this player
  if(D.shape!==shape){D.shape=shape;was=null;sum=0;const col=c=>`--c:${C[c][0]};--t:${C[c][1]}`;
   q('.so-o').style.setProperty('--w',ops.length>5&&innerWidth<700?Math.ceil(ops.length/2):ops.length);q('.so-o').classList.toggle('two2',ops.length>5&&innerWidth<700);
-  q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small></button>`).join('');
+  q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small><i class="so-r"></i></button>`).join('');
   const m=q('.so-m');m.style=col(me.c);m.innerHTML=`${art(me.c)}<button class="so-t" data-l="-1" aria-label="Lose 1 life">−</button><button class="so-t up" data-l="1" aria-label="Gain 1 life">+</button><div class="so-l"></div><div class="so-w" role="status"></div><button class="so-n" data-me aria-label="Your menu, ${esc(me.n)}"><span>${burger}<u>${esc(me.n)}</u></span></button><div class="so-c"></div><button class="so-u" hidden></button>`}
  for(const j of ops){const b=q(`[data-op="${j}"]`),p=V.P[j],hit=keys(j).map(k=>me.m[k]||0),t=[hit.some(Boolean)&&`Cmd ${hit.join(' + ')}`,p.p&&`Poison ${p.p}`].filter(Boolean);
-  set(b.children[1],String(p.l));set(b.children[2],t[0]||'');b.classList.toggle('turn',!!V.turn?.p.includes(j));b.classList.toggle('out',!!p.o);b.setAttribute('aria-label',`${p.n}, ${p.l} life. Tap for commander damage from them`)}
+  set(b.children[1],String(p.l));set(b.children[2],t[0]||'');b.classList.toggle('turn',!!V.turn?.p.includes(j));b.classList.toggle('out',!!p.o);{const e=b.children[3],h=p.w.map(x=>riskIcon(x[0])).join('');if(e.h!==h)e.innerHTML=e.h=h}b.setAttribute('aria-label',`${p.n}, ${p.l} life.${p.w.map(x=>' '+riskText(x[0],x[1],nameOf(x[2]))+'.').join('')} Tap for commander damage from them`)}
  const l=q('.so-l'),m=q('.so-m');set(l,String(me.l));
  if(was!==null&&was!==me.l){const d=me.l-was;sum+=d;bump(l,d);clearTimeout(sumT);sumT=setTimeout(()=>{sum=0;draw()},2000)}was=me.l;
  if(turnSeen!==V.turn?.at){turnSeen=V.turn?.at;turnedAt=Date.now()}
  const my=!!V.turn?.p.includes(V.you);m.classList.toggle('turn',my);m.classList.toggle('out',!!me.o);set(q('.so-w'),me.o||(sum?sgn(sum):''));
- const chips=me.p?`<span>Poison ${me.p}</span>`:'';if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
+ const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+(me.p&&!V.P[V.you].w.some(x=>x[0]==='poison')?`<span>Poison ${me.p}</span>`:'');if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
  if(my&&!mineNow){try{navigator.vibrate?.(120)}catch{}move(m,[{transform:'scale(.94)'},{transform:'none'}],{duration:380})}mineNow=my;
  const e=$('soend'),waiting=!!J?.out.some(({m:x})=>x.e===V.e&&(x.o.k==='end'||x.o.k==='first'));
  e.hidden=!!V.turn&&!my;e.disabled=waiting;set(e,!V.turn?'I go first':V.as?'Drew? End turn':`End turn ${V.turn.n}`);

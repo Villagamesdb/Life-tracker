@@ -101,8 +101,8 @@ li span{flex:1}li time{opacity:.7}
 .hit{position:absolute;inset:0;background:var(--bg);color:var(--ink);visibility:hidden;display:grid;grid-template-rows:minmax(0,1fr) 46px;touch-action:none;padding:var(--n,0px) 0px var(--z,0px) 0px}
 .hit.vis{visibility:visible}
 #cdm{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;right:auto;bottom:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 50px #000a;touch-action:none;box-sizing:border-box}
-.cz:focus{outline:none}.cz{position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;padding:7px 7px 3px;display:grid;grid-template-rows:minmax(0,1fr) 54px}.cm,.cs{display:grid;gap:4px;min-width:0;min-height:0}.cs{grid-auto-rows:minmax(0,1fr)}.cs .tile,.cm>.add{border-radius:12px}.cm>.add{background:var(--soft);color:var(--ink)}
-.cx{display:grid;gap:4px;padding-top:4px}.cx button{position:relative;min-width:0;padding:3px 1px 2px;border-radius:9px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;overflow:hidden}.cx i{display:block;height:20px}.cx svg{width:20px;height:20px;fill:currentColor;display:block}.cx u{text-decoration:none;font-size:12px;line-height:14px;white-space:nowrap}.cx b{position:absolute;top:1px;right:4px;font:700 19px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums}.cx .on{background:var(--ink);color:var(--bg)}.cx .sel{box-shadow:inset 0 0 0 3px #c93c26}.cx button:active{scale:.96}
+.cz:focus{outline:none}.cz{position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;padding:7px 7px 3px;display:grid;grid-template-rows:minmax(0,1fr) 54px}.cm,.cs{display:grid;gap:4px;min-width:0;min-height:0}.cs{grid-auto-rows:minmax(0,1fr)}.cs .tile,.cm>.tile{border-radius:12px}.cm>.sb{min-width:0;padding:4px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700}.sb i{height:26px}.sb svg{width:26px;height:26px;fill:currentColor;display:block}.sb u{text-decoration:none;font-size:17px;line-height:1.1}.sb small{font-size:14px;font-weight:500;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cm>.sb.lit{background:var(--ink);color:var(--bg)}.sb:active{scale:.96}.cm>.add{background:var(--soft);color:var(--ink)}
+.cx{display:grid;gap:4px;padding-top:4px}.cx button{position:relative;min-width:0;padding:3px 1px 2px;border-radius:9px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;overflow:hidden}.cx i{display:block;height:20px}.cx svg{width:20px;height:20px;fill:currentColor;display:block}.cx u{text-decoration:none;font-size:12px;line-height:14px;white-space:nowrap}.cx b{position:absolute;top:1px;right:4px;font:700 19px/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums}.cx .lit{background:var(--ink);color:var(--bg)}.cx .sel{box-shadow:inset 0 0 0 3px #c93c26}.cx button:active{scale:.96}
 .st5{display:flex;align-items:center;gap:4px;min-width:0;margin-left:-8px}.st5[hidden]{display:none}#cdm .st5 button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:var(--line);font-size:24px}.st5 u{text-decoration:none;font-size:14px;min-width:0;text-align:center}
 .self{display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;font-weight:700;font-size:16px}#cdm .foot{padding-top:4px}#cdm .foot small{display:block;font-size:14px;font-weight:500}#cdm .foot [data-close]{position:relative;overflow:hidden;flex:none;height:44px;min-width:92px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:18px}
 .tiles{display:grid;gap:3px;padding:3px 3px 0}
@@ -196,9 +196,9 @@ li span{flex:1}li time{opacity:.7}
 #more.box{margin:auto;width:min(430px,100% - 24px);max-height:calc(100% - 24px);overflow-y:auto}
 #more h3{margin:14px 0 6px;font-size:15px;opacity:.8}
 .hb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hb .b{padding:6px 10px;min-height:50px;line-height:1.1;min-width:0}.hb .wide{grid-column:1/-1}
+.hb .b{padding:6px 10px;min-height:50px;line-height:1.1;min-width:0}.hb .wide,.secs .b:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}
 .hb small{display:block;font-weight:400;font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(orientation:landscape) and (max-height:560px){#more.box{width:min(740px,100% - 24px)}.secs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#more .sh{padding:8px 14px}#more .top{margin:0}#more h3{margin:4px 0}.secs .hb:not(.play){grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:560px){#more.box{width:min(740px,100% - 24px)}.secs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:8px}#more .sh{padding:8px 14px}#more .top{margin:0}#more h3{margin:4px 0}.secs section:not(:first-child) .hb{grid-template-columns:1fr}}
 .list{display:grid;gap:8px}.list .b{text-align:left;font-size:18px;min-height:54px}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--d);box-shadow:0 0 0 1.5px #fff;margin-right:8px;vertical-align:-1px}
 .wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0}
@@ -235,7 +235,7 @@ dialog.box{width:min(420px,100% - 24px);height:fit-content;margin:12px auto auto
 @container (max-width:260px){.bad:has(span:nth-child(3)) span+span{margin-left:-11px;box-shadow:0 0 0 1.5px var(--c)}}
 .bare .tb{display:none}.bare .chips{padding-bottom:4px!important}.bare .lst{top:calc(44px + var(--n,0px))}
 #endt span{transition:background-color 4s,color 4s}#endt.late span{background:#f2b03c;color:#2a1a02}
-.dim>.in{opacity:.35}.p>.in{transition:opacity .15s}.pick::before{content:"";position:absolute;inset:0;border:9px solid var(--t);border-radius:inherit;pointer-events:none;z-index:1}
+.p{transition:background-color .35s}.art,.bg{transition:filter .35s,opacity .4s}.p.idle{background-color:color-mix(in srgb,var(--c) var(--sh),#000)}.idle .art{filter:brightness(var(--sh))}.idle .bg{filter:brightness(.55)}.dim>.in{opacity:.35}.p>.in{transition:opacity .15s}.pick::before{content:"";position:absolute;inset:0;border:9px solid var(--t);border-radius:inherit;pointer-events:none;z-index:1}
 .lk.ph{background:var(--soft);color:#fff;height:96px;display:flex;align-items:flex-end}.lk.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lk.ph span{width:100%;padding:3px 6px;font-size:13px;line-height:1.15;background:rgba(0,0,0,.7)}
 #sky{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}.sp{position:absolute;pointer-events:none;will-change:transform,opacity}.sp svg{width:100%;height:100%;padding:7px;fill:#2a1f00;display:block}
 dialog{opacity:0;translate:0 26px;transition:opacity .2s ease-out,translate .2s ease-out;transition:opacity .2s ease-out,translate .2s ease-out,scale .2s ease-out,display .2s allow-discrete,overlay .2s allow-discrete}
@@ -369,10 +369,10 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
 </div></dialog>
 <dialog id="more" class="box" aria-label="Others"><div class="sh">
  <div class="top"><h2>Others</h2><button class="b" data-close>Close</button></div>
- <div class="secs"><section><h3>Play</h3><div class="hb play"><button class="b go wide" id="undo"></button><button class="b" id="all">Everyone’s life</button><button class="b" data-show="trn">Turn settings</button></div></section>
- <section><h3>Game</h3><div class="hb"><button class="b" data-show="fin">Finish game</button><button class="b" id="swap">Swap seats</button><button class="b wide" data-show="sts">Seat arrangement<small>Where everyone sits around the phone</small></button><button class="b" id="tabs"></button><button class="b" id="calm"></button></div></section>
- <section><h3>Help and look up</h3><div class="hb"><button class="b wide" data-show="how">How to use this app</button><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button></div></section>
- <section><h3>Records</h3><div class="hb"><button class="b" data-show="stats">Results</button><button class="b" data-show="log">History</button></div></section></div>
+ <div class="hb"><button class="b go wide" id="undo"></button></div>
+ <div class="secs"><section id="sgame"><h3>This game</h3><div class="hb"><button class="b" id="all">Everyone’s life</button><button class="b" data-show="trn">Turn settings</button><button class="b" data-show="sts">Seat arrangement</button><button class="b" id="swap">Swap seats</button><button class="b" data-show="log">History</button><button class="b" data-show="fin">Finish game</button></div></section>
+ <section><h3>Look up</h3><div class="hb"><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button><button class="b" data-show="stats">Results</button><button class="b" data-show="how">How to use</button></div></section>
+ <section id="sset"><h3>Settings</h3><div class="hb"><button class="b" id="tabs"></button><button class="b" id="calm"></button><button class="b" id="shade"></button></div></section></div>
 </div></dialog>
 <dialog id="find" class="pop" aria-label="Look up"><div class="sh"><div class="top"><h2>Look up</h2><button class="b" data-close>Close</button></div><div class="fbar"><div class="set two2"><button class="b" data-look="cards">Cards</button><button class="b" data-look="rules">Rules</button></div><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div><div id="fb"></div></div></dialog>
 <dialog id="how" class="pop" aria-label="How to use this app"><div class="sh"></div></dialog>
@@ -697,8 +697,8 @@ function tiles(i,k){
  return tokens(p).map(t=>[t.n,t.n,...(TOK[t.n]||['#4a4155','#f7f2e8']),t.c,false]);
 }
 // The menu inside a panel: [action, icon, label, pressed (null when it opens something), full name]
-// Only what has no other place. Statuses is the way in when End turn or a quick button covers the damage tab
-const items=i=>[['names','pen','Names',null,'Player and commander names'],['look','cust','Colours',null],['decks','deck','Decks',null],['art','pic','Card art',null,'Commander card art as the background'],['partner','two','Partners',!!S.who[i].partner,'Two commanders'],['win:cmd','mon','Statuses',null,'Monarch, Initiative, City’s blessing, day and night, the Ring'],['big','dun','Dungeon',!!S.g[i].dun,'Dungeon and Ring abilities'],['rnd','dice','Pick foe',null,'Pick a random opponent']];
+// Only what has no other place
+const items=i=>[['names','pen','Names',null,'Player and commander names'],['look','cust','Colours',null],['decks','deck','Decks',null],['art','pic','Card art',null,'Commander card art as the background'],['partner','two','Partners',!!S.who[i].partner,'Two commanders'],['win:st','mon','Statuses',null,'Monarch, Initiative, City’s blessing, day and night, the Ring'],['big','dun','Dungeon',!!S.g[i].dun,'Dungeon and Ring abilities'],['rnd','dice','Pick foe',null,'Pick a random opponent']];
 // Most even grid whose buttons are big enough to tap, or nothing if they would be too small
 function fitGrid(n,W,H){
  let b=null;for(let c=1;c<=n;c++){const q=Math.ceil(n/c),w=(W-3)/c-3,h=(H-3)/q-3;if(w<52||h<44)continue;const s=Math.abs(Math.log(w/h/1.4))+(c*q-n)*.12;if(!b||s<b.s)b={s,c,w,h,gap:c*q-n}}
@@ -783,6 +783,8 @@ function fitLife(el,i){
  set('--lt',(low?65:38)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
 }
 // With many players on a phone, an open window takes the whole screen so its buttons stay big enough
+// How dark a panel may go, in per cent of its own colour, before its text gets hard to read
+const shadows={},shadow=k=>shadows[k]??=(()=>{const rgb=h=>(h.length<6?[...h.slice(1)].map(x=>x+x):h.slice(1).match(/../g)).map(x=>parseInt(x,16)),lum=(h,f)=>rgb(h).map(v=>(v*=f/255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,j)=>s+v*[.2126,.7152,.0722][j],.05),x=lum(C[k][1],1);let f=66;while(f<92&&Math.max(x/lum(C[k][0],f/100),lum(C[k][0],f/100)/x)<5)f+=2;return f})();
 const tight=()=>{const m=Math.min(innerWidth,innerHeight);return S.g.length>6&&m<600||S.g.length>4&&m<360};
 const p_wide=el=>el.firstElementChild.offsetWidth;
 const p_life=i=>S.g[i].life+' life';
@@ -793,7 +795,7 @@ function paint(){
   const t=S.x.turn,on=!!t&&side(t.p)===side(i),H=el.firstElementChild.offsetHeight-(el.z||0),full=H>=(el.classList.contains('slim')?230:p_wide(el)<260?210:160),b=el.querySelector('.me'),eb=on&&full?44:0;
   if(!on&&!b.hidden)el.off=Date.now();b.hidden=!on;el.classList.toggle('swap',on&&!full);el.style.setProperty('--eb',eb+'px');el.style.setProperty('--v',(el.z||0)+(eb||(on?5:0))+'px');
   if(on)b.firstElementChild.textContent=asked?'Drew? End':'End turn';quickTo(el,i)});
- $('table').classList.toggle('bare',S.tabs===false);$('tabs').innerHTML=(S.tabs===false?'Show':'Hide')+' the tabs<small>'+(S.tabs===false?'Names for the swipes':'Bigger life totals')+'</small>';$('calm').innerHTML=`Animations<small>${S.calm?'Off':'On'}</small>`;document.body.classList.toggle('calm',!!S.calm);
+ $('table').classList.toggle('bare',S.tabs===false);$('tabs').innerHTML=(S.tabs===false?'Show':'Hide')+' the tabs<small>'+(S.tabs===false?'Names for the swipes':'Bigger life totals')+'</small>';$('calm').innerHTML=`Animations<small>${S.calm?'Off':'On'}</small>`;$('shade').innerHTML=`Highlight turn<small>${S.dim===false?'Off':'Others go darker'}</small>`;document.body.classList.toggle('calm',!!S.calm);
  document.querySelectorAll('.p').forEach((el,i)=>{
   const p=S.g[i],q=s=>el.querySelector(s),why=dead(p);
   const n=q('.life'),was=n.textContent,d=p.life-was;n.textContent=p.life;
@@ -810,7 +812,7 @@ function paint(){
   q('.chips').innerHTML=hurts.map(([k,v])=>`<span${v>=18&&!why?' class="risk"':''} aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
   q('.chips').classList.toggle('many',slim||q('.chips').children.length>4||p_wide(el)<300&&q('.chips').children.length>3);
   q('.chips').classList.toggle('tiny',slim||p_wide(el)<300&&q('.chips').children.length>4);
-  el.classList.toggle('rolling',!!rolls);el.classList.toggle('turn',!!S.x.turn&&side(S.x.turn.p)===side(i));el.classList.toggle('pick',picked?.i===i);el.classList.toggle('dim',!!picked&&picked.i!==i);
+  el.classList.toggle('rolling',!!rolls);el.classList.toggle('turn',!!S.x.turn&&side(S.x.turn.p)===side(i));el.classList.toggle('idle',S.dim!==false&&!!S.x.turn&&side(S.x.turn.p)!==side(i)&&!picked&&!rolls);el.style.setProperty('--sh',shadow(S.who[i].c)+'%');el.classList.toggle('pick',picked?.i===i);el.classList.toggle('dim',!!picked&&picked.i!==i);
   const sole=leads().length>1&&!S.x.saved&&!why&&S.g.every((g,j)=>side(j)===side(i)||dead(g))&&allies(i).find(j=>!dead(S.g[j]))===i,nt=q('.note'),tx=sole?(allies(i).length>1?`${sname(i)} win. Tap to save the result`:'Last one standing. Tap to save the result'):note?.i===i?note.text:'';
   if(sole&&el.sole===false)setTimeout(()=>allies(i).forEach(j=>{const h=panel(j);h&&confetti($('sky'),...mid(h),[...bits(j),'#ffd23f','#fff'],55)}),still.matches?0:450);el.sole=sole;
   nt.hidden=!tx;nt.textContent=tx;nt.dataset.go=sole?'fin':note?.go||'';
@@ -1369,11 +1371,13 @@ const REST=10000;
 // What else matters in a Commander game, under the seats: a tap turns a status on or off, or adds one counter
 let step5='';
 const extras=i=>{const p=S.g[i],day=S.x.day,ct=(k,l,n)=>[k,PIC[k]||I[k],l,n||CT.find(c=>c[0]===k)[1],p.ct[k]||0];
- return[['m:mon',I.mon,'Monarch','Monarch',S.x.mon===i],['m:ini',I.ini,'Initiative','Initiative',S.x.ini===i],['m:city',I.city,'Blessing','City’s blessing',!!p.city],['day',I[day==='night'?'night':'day'],day==='night'?'Night':day?'Day':'Day/night',`Day and night: ${day||'off'}`,!!day],ct('ring','Ring'),
-  ct('poison','Poison'),ct('tax',S.who[i].partner?'Tax A':'Cmd tax'),...(S.who[i].partner||p.ct.tax2?[ct('tax2','Tax B')]:[]),ct('energy','Energy'),ct('xp','Exp'),ct('rad','Rad')]};
+ return[...harmK!=='st'?[]:[['m:mon',I.mon,'Monarch','Monarch',S.x.mon===i],['m:ini',I.ini,'Initiative','Initiative',S.x.ini===i],['m:city',I.city,'Blessing','City’s blessing',!!p.city],['day',I[day==='night'?'night':'day'],day==='night'?'Night':day?'Day':'Day/night',`Day and night: ${day||'off'}`,!!day]],...harmK==='st'?[]:[
+  ct('poison','Poison'),ct('tax',S.who[i].partner?'Tax A':'Cmd tax'),...(S.who[i].partner||p.ct.tax2?[ct('tax2','Tax B')]:[]),ct('energy','Energy'),ct('xp','Exp'),ct('rad','Rad')]]};
+// Who has it now, under each status
+const holder=(i,k)=>{const who=j=>j==null||!S.g[j]?'Nobody yet':j===i?'You have it':esc(S.who[j].name)+' has it';return k==='m:mon'?who(S.x.mon):k==='m:ini'?who(S.x.ini):k==='day'?S.x.day?'Tap to change':'Not tracked':S.g[i].city?'You have it':'Not yet'};
 let harmed=-1,harmK='cmd',harmAt=0,lull=0,harmT;const press5={};
 function harm(i,k='cmd'){
- if($('cdm').open)return;$('tip')?.remove();harmed=i;harmK=k;lull=0;step5='';Object.assign($('cdm').dataset,{i,k});$('cdm').setAttribute('aria-label',{cmd:'Commander damage',tok:'Tokens',ct:'Counters'}[k]);harmAt=Date.now();$('cdm').sig='';paint();$('cdm').showModal();harmStay();
+ if($('cdm').open)return;$('tip')?.remove();harmed=i;harmK=k;lull=0;step5='';Object.assign($('cdm').dataset,{i,k});$('cdm').setAttribute('aria-label',{cmd:'Commander damage',tok:'Tokens',ct:'Counters',st:'Statuses'}[k]);harmAt=Date.now();$('cdm').sig='';paint();$('cdm').showModal();harmStay();
 }
 function harmStay(){
  clearTimeout(harmT);const D=$('cdm');if(!D.open)return;const b=D.querySelector('.foot i');b.getAnimations().forEach(a=>a.cancel());
@@ -1386,27 +1390,27 @@ function harmFill(){
  // Damage: turn the seating plan the way this player looks at it
  const at=L.at.map(([r,c,s,,q])=>({r:r>=L.bar&&L.rows>=L.bar&&!q?r-1:r,c,w:s,h:q?2:1})),R=Math.max(...at.map(e=>e.r+e.h-1)),K=L.cols;
  const my=at.map(({r,c,w,h})=>a===90?{c:r,r:K-c-w+2,w:h,h:w}:a===-90?{c:R-r-h+2,r:c,w:h,h:w}:a===180?{c:K-c-w+2,r:R-r-h+2,w,h}:{c,r,w,h}),cols=lying?R:K,rows=lying?K:R;
- let mw=Math.min(...my.map(e=>e.w)),mh=Math.min(...my.map(e=>e.h)),[lw,lh]=lying?[T.height-16,T.width-16]:[T.width-16,T.height-16],list=tiles(i,harmK);
- const ex=cmd?extras(i):[],w0=Math.min(lw,Math.max(330,cols/mw*150+16)),one=ex.length*56+14,squeezed=(lh-166)/rows*mh<88&&one<=lw,lines=!cmd?0:(squeezed?Math.max(w0,one):w0)>=one?1:2,low=66+lines*50;
+ let mw=Math.min(...my.map(e=>e.w)),mh=Math.min(...my.map(e=>e.h)),[lw,lh]=lying?[T.height-16,T.width-16]:[T.width-16,T.height-16],list=harmK==='st'?[['ring','The Ring','#d8a531','#1f1503',S.g[i].ct.ring||0,false]]:tiles(i,harmK);
+ const ex=cmd||harmK==='st'?extras(i):[],w0=Math.min(lw,Math.max(330,cols/mw*150+16)),one=ex.length*56+14,squeezed=(lh-166)/rows*mh<88&&one<=lw,lines=!cmd?0:(squeezed?Math.max(w0,one):w0)>=one?1:2,low=66+lines*50;
  let W=Math.floor(squeezed?Math.max(w0,one):w0),H=Math.floor(Math.min(lh,rows/mh*124+low)),tw=(W-16)/cols*mw,th=(H-low)/rows*mh,area=`repeat(${rows},minmax(0,1fr))/repeat(${cols},minmax(0,1fr))`;
- const n=list.length+(harmK==='tok'),of=j=>list.filter(t=>seat(t[0])===j);
+ const n=list.length+(harmK==='tok')+(cmd?0:ex.length),of=j=>list.filter(t=>seat(t[0])===j);
  // Tokens and counters: the columns that give the biggest, most even tiles
  if(!cmd){
   let top=-9;for(let c=1;c<=n;c++){const q=Math.ceil(n/c),x=Math.min(150,(lw-16)/c),y=Math.min(112,(lh-66)/q),v=Math.min(x/150,y/112)-(c*q-n)*.03-Math.abs(Math.log(c*x/(q*y)/1.7))*.06;
-   if(v>top){top=v;tw=x;th=y;W=Math.floor(Math.min(lw,Math.max(320,c*x+16)));H=Math.floor(q*y+66);area=`repeat(${q},minmax(0,1fr))/repeat(${c},minmax(0,1fr))`}}
+   if(v>top){top=v;D.span=c*q-n+1;tw=x;th=y;W=Math.floor(Math.min(lw,Math.max(320,c*x+16)));H=Math.floor(q*y+66);area=`repeat(${q},minmax(0,1fr))/repeat(${c},minmax(0,1fr))`}}
  }
  const tile=([k,n,g,x])=>`<div class="tile" data-of="${esc(k)}" style="--c:${g};--t:${x}"><button class="tap" data-key="${esc(k)}" data-hit="-1" aria-label="${esc(n)}, down">−</button><button class="tap up" data-key="${esc(k)}" data-hit="1" aria-label="${esc(n)}, up">+</button><p>${esc(n)}</p><div class="n"></div></div>`,fs=n=>Math.round(Math.min(60,th/n*.5,tw*.34));
  const sig=JSON.stringify([harmK,i,a,W,H,T.x,T.y,my,ex.length,list.map(t=>t.slice(0,4)),S.who.map(w=>w.name)]);
  if(D.sig!==sig){
   D.sig=sig;const[w,h]=lying?[H,W]:[W,H];Object.assign(D.style,{width:w+'px',height:h+'px',left:T.x+(T.width-w)/2+'px',top:T.y+(T.height-h)/2+'px'});
-  D.innerHTML=`<div class="cz" tabindex="-1" autofocus style="width:${W}px;height:${H}px;rotate:${a}deg;grid-template-rows:minmax(0,1fr) ${lines*50}px 54px"><div class="cm" style="grid-template:${area}">${!cmd?list.map(l=>`<div class="cs" style="--fs:${fs(1)}px">${tile(l)}</div>`).join('')+(harmK==='tok'?`<button class="tile add" data-pick="${i}">Add token</button>`:''):my.map((e,j)=>{const l=of(j);
+  D.innerHTML=`<div class="cz" tabindex="-1" autofocus style="width:${W}px;height:${H}px;rotate:${a}deg;grid-template-rows:minmax(0,1fr) ${lines*50}px 54px"><div class="cm" style="grid-template:${area}">${!cmd?ex.map(e=>`<button class="tile sb" data-x="${e[0]}"><i></i><u></u><small></small><b hidden></b></button>`).join('')+list.map(l=>`<div class="cs" style="--fs:${fs(1)}px${harmK==='st'?`;grid-column:span ${D.span}`:''}">${tile(l)}</div>`).join('')+(harmK==='tok'?`<button class="tile add" data-pick="${i}">Add token</button>`:''):my.map((e,j)=>{const l=of(j);
    return`<div class="cs" style="grid-area:${e.r}/${e.c}/span ${e.h}/span ${e.w};--fs:${fs(l.length||1)}px">${l.length?l.map(tile).join(''):`<div class="self">${j===i?'You':'Teammate'}</div>`}</div>`}).join('')}</div>
-   <div class="cx" style="grid-template-columns:repeat(${Math.ceil(ex.length/lines)},minmax(0,1fr))">${ex.map(e=>`<button data-x="${e[0]}"><i></i><u></u><b></b></button>`).join('')}</div>
-   <div class="foot"><div class="st5" hidden><button data-st="-1">−</button><u></u><button data-st="1">+</button></div><span>${cmd?'Damage to ':harmK==='tok'?'Tokens, ':'Counters, '}${esc(S.who[i].name)}<small>Hold for 5</small></span><b role="status"></b><button data-close>Done<i></i></button></div></div>`;
+   <div class="cx" style="grid-template-columns:repeat(${cmd?Math.ceil(ex.length/lines):1},minmax(0,1fr))">${(cmd?ex:[]).map(e=>`<button data-x="${e[0]}"><i></i><u></u><b></b></button>`).join('')}</div>
+   <div class="foot"><div class="st5" hidden><button data-st="-1">−</button><u></u><button data-st="1">+</button></div><span>${cmd?'Damage to ':{tok:'Tokens, ',ct:'Counters, ',st:'Statuses, '}[harmK]}${esc(S.who[i].name)}${harmK==='st'?'':'<small>Hold for 5</small>'}</span><b role="status"></b><button data-close>Done<i></i></button></div></div>`;
   if(D.open)harmStay();
  }
- for(const[k,pic,l,name,v]of ex){const e=D.querySelector(`[data-x="${k}"]`),[g,u,b]=e.children,num=typeof v==='number',o=b.textContent;
-  if(g.h!==pic)g.innerHTML=g.h=pic;u.textContent=l;b.textContent=num&&v?v:'';e.classList.toggle('on',!!v);e.classList.toggle('sel',step5===k);if(num)e.setAttribute('aria-label',`${name}: ${v}, add 1`);else{e.setAttribute('aria-label',name);e.setAttribute('aria-pressed',v)}if(num&&v&&+o!==v)bump(b,1)}
+ for(const[k,pic,l,name,v]of ex){const e=D.querySelector(`[data-x="${k}"]`),g=e.querySelector('i'),u=e.querySelector('u'),b=e.querySelector('b'),num=typeof v==='number',o=b.textContent;
+  if(g.h!==pic)g.innerHTML=g.h=pic;u.textContent=l;b.textContent=num&&v?v:'';e.classList.toggle('lit',!!v);e.classList.toggle('sel',step5===k);if(num)e.setAttribute('aria-label',`${name}: ${v}, add 1`);else{e.setAttribute('aria-label',name);e.setAttribute('aria-pressed',v)}if(num&&v&&+o!==v)bump(b,1);if(!cmd)e.querySelector('small').innerHTML=holder(i,k)}
  const st=D.querySelector('.st5'),sx=ex.find(e=>e[0]===step5);st.hidden=!sx;D.querySelector('.foot span').hidden=!!sx;if(sx){st.children[1].textContent=sx[2];st.children[0].setAttribute('aria-label',sx[3]+', down');st.children[2].setAttribute('aria-label',sx[3]+', up')}
  D.querySelector('.foot b').textContent=dead(S.g[i])?'Out':p_life(i);
  for(const t of list){const e=[...D.querySelectorAll('[data-of]')].find(e=>e.dataset.of===t[0]),b=e.querySelector('.n'),o=b.textContent;b.textContent=t[4];e.classList.toggle('lethal',t[5]);e.classList.toggle('now',cmd&&!!S.x.turn&&side(S.x.turn.p)===side(seat(t[0])));if(o!==''&&+o!==t[4])bump(b,t[4]-o)}
@@ -1419,7 +1423,7 @@ $('cdm').addEventListener('close',()=>{const i=harmed;clearTimeout(harmT);harmed
 $('cdm').addEventListener('pointerdown',e=>{
  if(e.button)return;const b=e.target.closest('[data-hit]'),late=Date.now()-lull<500,fresh=late||Date.now()-harmAt<350;if(late)lull=Date.now(); // a burst of taps that began on the panel
  const add=!fresh&&e.target.closest('[data-pick]'),xb=e.target.closest('[data-x],[data-st]');
- const h=press5[e.pointerId]={i:harmed,kind:harmK,add,x5:!fresh&&xb,x:e.clientX,y:e.clientY,key:!fresh&&b?.dataset.key,s:b&&+b.dataset.hit,foot:!xb&&!fresh&&!!e.target.closest('.foot')||e.target===$('cdm')&&!fresh};
+ const h=press5[e.pointerId]={i:harmed,kind:harmK==='st'?'ct':harmK,add,x5:!fresh&&xb,x:e.clientX,y:e.clientY,key:!fresh&&b?.dataset.key,s:b&&+b.dataset.hit,foot:!xb&&!fresh&&!!e.target.closest('.foot')||e.target===$('cdm')&&!fresh};
  const tick=()=>{h.held=true;h.x5?extra(h.i,h.x5,5):strike(h,h.s,5);h.t=setTimeout(tick,700)};if(h.key||h.x5&&(xb.dataset.st||CC[xb.dataset.x]))h.t=setTimeout(tick,550);
  try{e.target.setPointerCapture(e.pointerId)}catch{}
 });
@@ -1432,7 +1436,7 @@ const harmShut=()=>{made=Date.now();$('cdm').close()},lift=(e,ok)=>{
 };
 addEventListener('pointerup',e=>lift(e,true));addEventListener('pointercancel',e=>lift(e,false));
 $('cdm').addEventListener('click',e=>{
- const b=e.target.closest('[data-hit],[data-x],[data-st],[data-pick]');if(b&&e.detail===0&&e.pointerType!=='touch'&&e.pointerType!=='mouse'){b.dataset.pick?picker(harmed):b.dataset.hit?strike({i:harmed,kind:harmK,key:b.dataset.key},+b.dataset.hit):extra(harmed,b);harmStay()}
+ const b=e.target.closest('[data-hit],[data-x],[data-st],[data-pick]');if(b&&e.detail===0&&e.pointerType!=='touch'&&e.pointerType!=='mouse'){b.dataset.pick?picker(harmed):b.dataset.hit?strike({i:harmed,kind:harmK==='st'?'ct':harmK,key:b.dataset.key},+b.dataset.hit):extra(harmed,b);harmStay()}
 });
 function follow(h,x,y){
  const m=local(h,x,y);
@@ -1539,11 +1543,11 @@ function big(i){
 }
 // Help. Each topic is a title and a list of lines, so it is easy to keep up to date
 const HOWTO=()=>[
- ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
- ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the <b>Cmd damage</b> window.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
- ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
+ ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has poison, commander tax, energy, experience and rad. Tap one to add 1. To take one back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
+ ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is under <b>Statuses</b>, in the menu behind your name.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
+ ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well. The other panels go a little darker. To stop that, use <b>Highlight turn</b> under Others.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
  ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
- ['Monarch, dungeons, day and night',['Tap your name, then <b>Statuses</b>, or tap <b>Cmd damage</b>. Monarch, Initiative, City’s blessing, Day/night and the Ring are in a row under the seats.','Day and night is behind the round button in the middle too.','For a dungeon, or to read what the Ring does, tap your name, then <b>Dungeon</b>.']],
+ ['Monarch, dungeons, day and night',['Tap your name, then <b>Statuses</b>, for Monarch, Initiative, City’s blessing, Day/night and the Ring. It also shows who has them now.','Day and night is behind the round button in the middle too.','For a dungeon, or to read what the Ring does, tap your name, then <b>Dungeon</b>.']],
  ['Fixing a mistake',['Right after a change, <b>Undo</b> appears at the top of your panel for a few seconds. It only takes back your own last change.','To go back step by step, tap the round button, then <b>Undo</b>. This works for everything, even a new game.','<b>History</b>, under Others, lists every change.']],
  ['New game, players and seats',['Tap the round button, then <b>New game</b>. Choose 2 to 10 players, the format, the seats and the starting life.','<b>Same players again</b> starts over with the same people, decks and seats.','In a game, use <b>Seat arrangement</b> or <b>Swap seats</b> under Others.']],
  ['Names, colours and decks',['Tap your name. You can change your name, colours and deck, and use card art as your background.','Card art needs the internet the first time.']],
@@ -1699,6 +1703,7 @@ $('how').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView(
 $('more').addEventListener('click',e=>{if(e.target===$('more'))return $('more').close();const b=e.target.closest('button');if(!b)return;
  if(b.id==='undo')undo();
  if(b.id==='calm'){S.calm=!S.calm;if(S.calm)$('sky').textContent='';save();paint()}
+ if(b.id==='shade'){S.dim=S.dim===false;save();paint()}
  if(b.id==='tabs'){S.tabs=S.tabs===false;save();paint();$('more').close();say(S.tabs?'Tabs are back':'Tabs hidden. Swipe up, left or right')}
  if(b.id==='all'){$('more').close();G.src=S.x.turn?.p??G.src;group();$('grp').showModal()}
  if(b.dataset.show){$('more').close();show(b.dataset.show)}if(b.id==='swap'){$('more').close();swapping(true)}});
@@ -1758,7 +1763,7 @@ const valid=d=>d&&Array.isArray(d.g)&&d.g.length>=2&&Array.isArray(d.who)&&d.who
 function boot(d){
  if(!valid(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch{}}
  if(valid(d))S=d;S.x??={};S.who=full(S.who);shape=innerWidth>innerHeight;build(true);
- try{if(!localStorage.getItem('mtg-tip-ways')){localStorage.setItem('mtg-tip-ways','1');document.body.insertAdjacentHTML('beforeend','<div id="tip">Swipe your panel: up for commander damage, left for tokens, right for counters.<br>More under Others, How to use this app</div>');$('tip').style.top=$('mid').getBoundingClientRect().bottom+12+'px';setTimeout(()=>$('tip')?.remove(),7000)}}catch{}
+ try{if(!localStorage.getItem('mtg-tip-ways')){localStorage.setItem('mtg-tip-ways','1');document.body.insertAdjacentHTML('beforeend','<div id="tip">Swipe your panel: up for commander damage, left for tokens, right for counters.<br>More under Others, How to use</div>');$('tip').style.top=$('mid').getBoundingClientRect().bottom+12+'px';setTimeout(()=>$('tip')?.remove(),7000)}}catch{}
 }
 (()=>{
 // Look up: every paper card and its official rulings (files in cards/, made by scripts/cards.mjs) and a short rule book. Both work without calling anyone
@@ -1863,7 +1868,7 @@ let device=get(DK);if(typeof device!=='string'||!/^[A-Z0-9]{24}$/.test(device))p
 const libs={},lib=f=>libs[f]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{delete libs[f];s.remove();no(new Error(f))};document.head.append(s)});
 let H=null,J=null,mode='',V=null,why='';
 
-$('more').querySelector('.secs section:nth-child(2)').insertAdjacentHTML('afterend','<section><h3>Several phones</h3><div class="hb"><button class="b" id="rhost"></button><button class="b" id="rjoin">Join a game</button></div></section>');
+$('sgame').querySelector('.hb').insertAdjacentHTML('beforeend','<button class="b" id="rhost"></button><button class="b" id="rjoin">Join a game</button>');
 document.body.insertAdjacentHTML('beforeend',`<dialog id="solo" aria-label="Your life"><div class="so"><div class="so-o"></div><section class="so-m"></section><div class="so-b"><div class="so-k"></div><p role="status"></p><div class="so-q"></div><button class="b go" id="soend"></button></div><div class="so-x" role="status" hidden></div></div></dialog>
 <dialog id="hits" class="box" aria-label="Commander damage"><div class="sh"></div></dialog><dialog id="kit" class="box" aria-label="Counters, tokens and dice"><div class="sh"></div></dialog><dialog id="room" class="box" aria-label="Several phones"><div class="sh"></div></dialog>`);
 

@@ -82,7 +82,7 @@ li span{flex:1}li time{opacity:.7}
 /* One tap for damage from the commander of whoever's turn it is, in that player's colour */
 .qh{position:absolute;bottom:calc(var(--u,0px) + var(--z,0px));left:calc(50% + var(--qx,0px));transform:translateX(-50%);height:44px;min-width:44px;padding:0 2px;background:none;display:flex;align-items:flex-end;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap}.qh[hidden]{display:none}
 .qh span{display:flex;align-items:center;gap:4px;height:26px;margin-bottom:3px;padding:0 9px 0 7px;border-radius:99px;background:var(--b);color:var(--f);box-shadow:0 0 0 2px var(--bg)}.qh svg{width:15px;height:15px;fill:currentColor;flex:none}.qh u{text-decoration:none;max-width:84px;overflow:hidden;text-overflow:ellipsis}.qh:active span{scale:.94}
-.quick{--h:9px}.quick.lowq{--h:4px}.lowq .qh span{height:22px;margin-bottom:1px;font-size:13px}.ql{--b:var(--t);--f:var(--c)}.quick .tb.dn{left:calc(50% + var(--qt,0px));width:44px;font-size:0;justify-content:center}.quick .tb.dn span{padding:0 4px}.tiny2 .qh{padding:0}.tiny2 .qh span{padding:0 5px 0 4px;gap:2px}.quick.solo2 .tb.dn{display:none}.solo2 .qh u{max-width:64px}.swapping .qh,.swapping .ub{display:none}
+.quick{--h:9px}.quick.lowq{--h:4px}.lowq .qh span{height:22px;margin-bottom:1px;font-size:13px}.quick .tb.dn{left:calc(50% + var(--qt,0px));width:44px;font-size:0;justify-content:center}.quick .tb.dn span{padding:0 4px}.tiny2 .qh{padding:0}.tiny2 .qh span{padding:0 5px 0 4px;gap:2px}.quick.solo2 .tb.dn{display:none}.solo2 .qh u{max-width:64px}.swapping .qh,.swapping .ub{display:none}
 /* End turn, at the edge of whoever's turn it is. On the smallest panels it takes the place of the damage tab */
 .me{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u,0px) + var(--z,0px));width:min(100% - 24px,230px);height:44px;padding:0;background:none;display:flex;align-items:center}
 .me[hidden]{display:none}.me span{flex:1;height:36px;border-radius:99px;display:grid;place-items:center;background:var(--t);color:var(--c);font-weight:700;font-size:17px;line-height:1;white-space:nowrap;box-shadow:0 1px 6px #0005}.me.late span{background:#f2b03c;color:#2a1a02}.me:active span{scale:.96}
@@ -678,7 +678,7 @@ function build(deal){
   <div class="fx"></div><div class="life"></div><div class="delta"></div><div class="why"></div>
   <button class="bad" data-about="${i}"></button><button class="bad rt" data-about="${i}"></button>
   <div class="lst"></div><div class="lst r"></div><div class="told" role="status" hidden></div>
-  <button class="ub" data-take="${i}" hidden></button><button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button><button class="qh" data-i="${i}" hidden></button><button class="qh" data-i="${i}" hidden></button><button class="qh ql" data-i="${i}" data-kind="life" data-key="life" data-hit="1" hidden></button>
+  <button class="ub" data-take="${i}" hidden></button><button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button><button class="qh" data-i="${i}" hidden></button><button class="qh" data-i="${i}" hidden></button>
   <button class="note" data-note="${i}" hidden></button>
   ${[['tok','Tokens'],['ct','Counters'],['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
    <div class="foot">${k==='me'?`<button data-a="pg:main" data-p="${i}" hidden>Back</button>`:''}<span>${l}</span><b></b><button data-done="${i}">Done<i></i></button></div></div>`).join('')}
@@ -859,7 +859,7 @@ function hitters(i){
  return after(i).filter(j=>side(j)===side(t.p)&&!dead(S.g[j])).flatMap(j=>S.who[j].partner?[j+'',j+'b']:[j+'']);
 }
 function quickTo(el,i){
- const l=hitters(i),W=p_wide(el),H=el.firstElementChild.offsetHeight,has=k=>el.classList.contains(k),slim=has('slim'),listed=['tok','ct'].some(k=>tiles(i,k).some(t=>t[4])),two=l.length===2&&W>=300,show=two?l:l.slice(0,1),b=[...el.querySelectorAll('.qh:not(.ql)')],own=el.querySelector('.ql'),tb=el.querySelector('.tb.dn');
+ const l=hitters(i),W=p_wide(el),H=el.firstElementChild.offsetHeight,has=k=>el.classList.contains(k),slim=has('slim'),listed=['tok','ct'].some(k=>tiles(i,k).some(t=>t[4])),two=l.length===2&&W>=300,show=two?l:l.slice(0,1),b=[...el.querySelectorAll('.qh')],tb=el.querySelector('.tb.dn');
  // Low panels keep minus and plus at the bottom: lift them over the buttons where there is height, otherwise stay between them
  const lift=!slim&&!listed&&H<=210&&H>=140,free=slim||lift||H>210&&!listed?W-12:W-2*(W*.05+(listed&&H>=140?20:15)),many=l.length>1&&!two;
  el.classList.toggle('quick',!!l.length);el.classList.toggle('lifted',!!l.length&&lift);el.classList.toggle('lowq',H<160||W<135);el.classList.remove('solo2','tiny2');
@@ -869,11 +869,10 @@ function quickTo(el,i){
    if(e.h!==h)e.innerHTML=e.h=h;e.style.setProperty('--b',C[w.c][0]);e.style.setProperty('--f',C[w.c][1]);
    if(many){delete e.dataset.hit;delete e.dataset.key;e.dataset.list=i;e.setAttribute('aria-label','Commander damage, choose from whom')}
    else{delete e.dataset.list;Object.assign(e.dataset,{kind:'cmd',key:k,hit:1});e.setAttribute('aria-label',`1 commander damage from ${cname(k)}, hold for 5`)}});
-  own.hidden=!l.length||v>4;const h=`<span>${RI.life}${v<4?'<u>Life</u>':''}${v===3?'':'−1'}</span>`;if(own.h!==h)own.innerHTML=own.h=h;own.setAttribute('aria-label','Lose 1 life from normal damage, hold for 5');
   el.classList.toggle('solo2',v>1);el.classList.toggle('tiny2',v===4);
  };
  if(!l.length)return put(5);
- const all=()=>[...b,own].filter(e=>!e.hidden),gap=v=>v===4?0:4,wide=v=>all().reduce((s,e)=>s+e.offsetWidth+gap(v),-gap(v));const knob=$('mid')?.getBoundingClientRect();let v=0,tw=0;
+ const all=()=>b.filter(e=>!e.hidden),gap=v=>v===4?0:4,wide=v=>all().reduce((s,e)=>s+e.offsetWidth+gap(v),-gap(v));const knob=$('mid')?.getBoundingClientRect();let v=0,tw=0;
  for(;;v++){put(v);tw=S.tabs===false||v>1?0:tb.offsetWidth+4;if(v<5&&tw+wide(v)>free+(v===4?14:0))continue;
   let x=-(tw+wide(v))/2;el.style.setProperty('--qt',x+(tw-4)/2+'px');x+=tw;
   all().forEach(e=>{const w=e.offsetWidth;e.style.setProperty('--qx',x+w/2+'px');x+=w+gap(v)});
@@ -1476,7 +1475,6 @@ function drop(h,ok){
  slide(h.i,h.k,to,h.ax,h.at,h.was?h.sg:-h.sg);
 }
 function strike({i,kind,key},s,times=1){
- if(kind==='life'){panel(i).lifeAt=Date.now();return tapLife(i,-s*times)}
  stay(i);
  if(kind==='cmd'&&s>0)fly(seat(key),i,dotBg(S.who[seat(key)].c));
  if(kind==='cmd'){const v=S.g[i].cmd[key]||0;cmdr(i,key,s*times);const d=(S.g[i].cmd[key]||0)-v;if(d&&!win.has(i))glow(i,-d);did(i,key,d)}else if(kind==='tok')token(i,key,s*times);else counter(i,key,s*times*CT.find(c=>c[0]===key)[2]);
@@ -1567,7 +1565,7 @@ function big(i){
 }
 // Help. Each topic is a title and a list of lines, so it is easy to keep up to date
 const HOWTO=()=>[
- ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, two buttons appear at the bottom of your panel. <b>Cmd damage −1</b>, in their colour, is damage from their commander. <b>Life −1</b> is any other damage. They show once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Customize</b>, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
+ ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Customize</b>, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
  ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the menu behind your name.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. For commander damage, tapping outside the window works too.']],
  ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
  ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
@@ -1684,7 +1682,7 @@ $('table').addEventListener('click',e=>{
  else if(d.swap){const i=+d.swap;if(swapSel<0||swapSel===i){swapSel=swapSel===i?-1:i;paint()}else{const a=swapSel;swapSel=-1;swap(a,i)}}
  else if(d.note){const go=d.go;if(go==='fin')show('fin');else if(go==='end')endTurn();else{note=null;paint();if(go==='menu')big(+d.note)}}
 });
-document.querySelectorAll('dialog').forEach(D=>D.addEventListener('click',e=>{if(e.target.closest('[data-close]'))D.close()}));
+document.querySelectorAll('dialog').forEach(D=>D.addEventListener('click',e=>{if(e.target.closest('[data-close]')&&!(D.id==='cdm'&&Date.now()-harmAt<350))D.close()}));
 // Tapping the board beside a menu closes it. New game keeps what was picked, in case that was an accident
 let down=null;addEventListener('pointerdown',e=>down=e.target,true);
 addEventListener('click',e=>{const D=e.target;if(D!==down||!D.matches?.('dialog[open]')||D.matches('#more,#room,#hits,#solo,#cdm'))return;const b=D.getBoundingClientRect();if(e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom)return;if(D.id==='menu')pick.hold=true;D.close()});

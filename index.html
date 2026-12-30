@@ -34,7 +34,9 @@ button{border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-c
 .tap.up{inset:0 0 0 50%;text-align:right}
 .tap:active{background:color-mix(in srgb,var(--t) 12%,transparent)}
 .life{position:absolute;inset:var(--lt,40px) 0 var(--lb,18px);display:grid;grid-template-rows:100%;place-items:center;translate:var(--lx,0px) calc(var(--ls,60px)*-.07);pointer-events:none;font:700 var(--ls,60px)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
-.delta{position:absolute;left:0;right:0;top:max(35px + var(--n,0px),calc(50% - min(39cqh,24cqw)));text-align:center;pointer-events:none;font:700 min(13cqh,30px)/1 Grenze,Georgia,serif}
+.delta{position:absolute;inset:var(--lt,40px) 0 var(--lb,18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:none;font-weight:700;white-space:nowrap}.delta:empty{display:none}
+.delta b{font:700 var(--ds)/.66 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;translate:0 -.07em}.delta span{font-size:var(--dl);line-height:1.45}.delta .rollwin{padding:0 .6em;border-radius:99px;background:var(--t);color:var(--c)}
+.delta.inrow{flex-direction:row;gap:8px}.nochip .chips{visibility:hidden}.rolldie .life,.rolldie .why{opacity:0;transition:none}
 .chips{position:absolute;left:50%;transform:translateX(-50%);background:none;min-height:44px;max-width:90cqw;white-space:nowrap}
 .chips:empty{display:none}
 .mb{position:absolute;top:var(--n,0px);left:14px;right:14px;width:fit-content;max-width:calc(100% - 28px);margin:0 auto;min-height:44px;background:none;white-space:nowrap;display:flex;align-items:center;font-weight:700;font-size:15px;padding:0 8px}
@@ -792,6 +794,18 @@ function fitLife(el,i){
  const tall=t=>(H-t-n-b-(parseFloat(el.style.getPropertyValue('--eb'))?5:0))/.65,head=arr&&!el.classList.contains('turn')?42:38,between=Math.min(most,tall(head),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'))-6)/(len*.51)),below=Math.min(H*.58,W*.38,tall(65+up)),low=below>between,set=(k,v)=>el.style.setProperty(k,v+'px');
  set('--lt',(low?65+up:head)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
 }
+// A roll or a pick takes the place of the life total while it shows, so neither covers the other
+function dieText(el,i){
+ const e=el.querySelector('.delta'),n=rolls&&!picked?rolls.r[i]:null,won=picked?picked.i===i&&!!picked.done:!!rolls&&rolls.w===i,x=picked?(won?'Picked':''):!rolls?'':!won?'Rolled':rolls.late?'High roll':'Goes first';
+ el.classList.toggle('rolldie',!!x);el.classList.remove('nochip');if(!x)return e.textContent='';
+ const v=k=>parseFloat(el.style.getPropertyValue(k))||0,W=p_wide(el),low=v(el.classList.contains('slim')?'--low':'--lb');let band=el.firstElementChild.offsetHeight-v('--lt')-low;
+ // With no height to spare, the damage badges make way until the roll is gone
+ const less=band<44&&el.querySelector('.chips').children.length?22:0;el.classList.toggle('nochip',!!less);band+=less;e.style.bottom=low-less+'px';
+ // On the shortest panels the words go beside the number
+ const row=n!==null&&band<66,word=x.length*.55+(won?1.2:0),s=row?Math.max(13,Math.min(18,(W-60)/(word+2))):Math.max(13,Math.min(n===null?34:won?26:20,band*(n===null?.6:.28),(W-24)/(x.length*.55+1.2))),d=Math.max(row?22:26,Math.min(110,W*.42,row?Math.min((band-6)/.66,(W-60-s*word)/1.02):(band-s*1.45-11)/.66));
+ e.classList.toggle('inrow',row);
+ e.style.setProperty('--dl',Math.round(s)+'px');e.style.setProperty('--ds',Math.floor(d)+'px');e.innerHTML=(n===null?'':`<b>${n}</b> `)+`<span${won?' class="rollwin"':''}>${x}</span>`;
+}
 function running(el,i,why){
  const f=flash[i],e=el.querySelector('.run'),x=f?.d&&!why&&!picked&&!rolls?sgn(f.d):'',was=e.textContent,put=(k,v)=>el.style.setProperty(k,v+'px');e.textContent=x;put('--lx',0);el.dataset.run=!x?'':f.d<0?'down':'up';if(!x)return;
  const v=k=>parseFloat(el.style.getPropertyValue(k))||0,W=p_wide(el),band=el.firstElementChild.offsetHeight-v('--lt')-v('--lb'),em=x.length*.5+.6,wide=String(S.g[i].life).length*.51,most=Math.max(20,Math.min(S.big?66:56,band/1.25));
@@ -827,13 +841,12 @@ function paint(){
   }
   q('.why').textContent=why;el.classList.toggle('out',!!why);if(why&&el.was==='')shatter(i);el.was=why;
   el.querySelectorAll('.hit').forEach(h=>fill(h,i));
-  q('.delta').textContent=picked?(picked.i===i&&picked.done?'Picked':''):rolls?`Rolled ${rolls.r[i]}${rolls.w===i?(rolls.late?', high roll':', goes first'):''}`:'';
   const slim=el.classList.contains('slim'),ord=after(i);let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>ord.indexOf(seat(a[0]))-ord.indexOf(seat(b[0]))||(a[0]<b[0]?-1:1)),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&hurts.indexOf(x)<=hurts.indexOf(e)).length<=left);rest-=hurts.length}
   q('.chips').innerHTML=hurts.map(([k,v])=>`<span${v>=18&&!why?' class="risk"':''} aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
   q('.chips').classList.toggle('many',slim||q('.chips').children.length>4||p_wide(el)<300&&q('.chips').children.length>3);
   q('.chips').classList.toggle('tiny',slim||p_wide(el)<300&&q('.chips').children.length>4);
   el.classList.toggle('rolling',!!rolls);el.classList.toggle('turn',!!S.x.turn&&side(S.x.turn.p)===side(i));el.classList.toggle('idle',S.dim!==false&&!!S.x.turn&&side(S.x.turn.p)!==side(i)&&!picked&&!rolls);el.style.setProperty('--sh',shadow(S.who[i].c)+'%');el.classList.toggle('pick',picked?.i===i);el.classList.toggle('dim',!!picked&&picked.i!==i);
-  const sole=leads().length>1&&!S.x.saved&&!why&&S.g.every((g,j)=>side(j)===side(i)||dead(g))&&allies(i).find(j=>!dead(S.g[j]))===i,nt=q('.note'),tx=sole?(allies(i).length>1?`${sname(i)} win. Tap to save the result`:'Last one standing. Tap to save the result'):note?.i===i?note.text:'';
+  const sole=leads().length>1&&!S.x.saved&&!why&&S.g.every((g,j)=>side(j)===side(i)||dead(g))&&allies(i).find(j=>!dead(S.g[j]))===i,nt=q('.note'),tx=sole?(allies(i).length>1?`${sname(i)} win. Tap to save the result`:'Last one standing. Tap to save the result'):note?.i===i&&!rolls&&!picked?note.text:'';
   if(sole&&el.sole===false)setTimeout(()=>allies(i).forEach(j=>{const h=panel(j);h&&confetti($('sky'),...mid(h),[...bits(j),'#ffd23f','#fff'],55)}),still.matches?0:450);el.sole=sole;
   nt.hidden=!tx;nt.textContent=tx;nt.dataset.go=sole?'fin':note?.go||'';
   q('.swp').textContent=swapSel===i?'Now tap who to swap with':'Tap to swap';q('.swp').classList.toggle('on',swapSel===i);
@@ -841,7 +854,7 @@ function paint(){
    if(b.dataset.h!==h){const more=b.dataset.h!==undefined&&h.length>b.dataset.h.length;b.innerHTML=h;b.dataset.h=h;if(more)[...b.children].forEach(e=>move(e,[{transform:'scale(2.2)',opacity:0},{transform:'none',opacity:1}],{duration:450}))}};
   badge('.bad:not(.rt)',[...closest(el,i).map(([k,v,x])=>[1,k,esc(riskText(k,v,x&&cname(x))),v,riskIcon(k)]),[p.team!=null,'two',`Team ${p.team+1}`,p.team+1],[S.x.ar?.a===i,'arch','Archenemy'],[S.x.mon===i,'mon','Monarch'],[S.x.ini===i,'ini','Initiative'],[p.city,'city','City’s blessing']]);
   badge('.rt',[[p.ct.ring,'ring','The Ring',p.ct.ring],[p.dun||p.done,'dun',p.dun?esc(room(p.dun.id,p.dun.path.at(-1))[0]):'Dungeons completed',p.dun?p.dun.path.length:'✓']]);
-  el.style.setProperty('--k',slim&&q('.bad:not(.rt)').children.length+q('.rt.bad').children.length?S.big?'24px':'20px':'0px');fitLife(el,i);running(el,i,why);beside(el,i,'tok');beside(el,i,'ct');
+  el.style.setProperty('--k',slim&&q('.bad:not(.rt)').children.length+q('.rt.bad').children.length?S.big?'24px':'20px':'0px');fitLife(el,i);dieText(el,i);running(el,i,why);beside(el,i,'tok');beside(el,i,'ct');
   // Keep the name centred when it fits between the badges, otherwise use all the space they leave
   el.classList.remove('crowd');const mb=q('.mb'),gap=k=>parseFloat(el.style.getPropertyValue(k))||0,taken=(b,g)=>slim?Math.max(4,g+8):b.children.length?b.offsetWidth+3+g:Math.max(14,g+10),l=taken(q('.bad:not(.rt)'),gap('--l')),t=taken(q('.rt'),gap('--e')),W=p_wide(el),m=Math.max(l,t);
   el.classList.toggle('crowd',!slim&&W-l-t<64);const fit=(a,b)=>{mb.style.left=a+'px';mb.style.right=b+'px';mb.style.maxWidth=W-a-b+'px'};
@@ -942,7 +955,7 @@ function endTurn(){
  const t=S.x.turn;
  if(!t)return S.x.first!=null&&S.x.first<S.g.length?turnTo(S.x.first,1,S.x.first):show('trn');
  const m=S.x.mon;
- if(S.tips!==false&&m!=null&&S.g[m]&&side(m)===side(t.p)&&!asked&&!dead(S.g[m])){asked=true;note={i:m,go:'end',text:'Monarch: draw a card, then tap here to end your turn'};return paint()}
+ if(S.tips!==false&&m!=null&&S.g[m]&&side(m)===side(t.p)&&!asked&&!dead(S.g[m])){asked=true;clearTimeout(rollT);rolls=null;note={i:m,go:'end',text:'Monarch: draw a card, then tap here to end your turn'};return paint()}
  const o=round.filter(i=>lead(i)===i),at=o.indexOf(lead(t.p)),f=lead(t.first);let n=t.n,to=t.p;
  for(let k=1;k<=o.length;k++){to=o[(at+k)%o.length];if(to===f)n++;if(allies(to).some(j=>!dead(S.g[j])))break}
  turnTo(to,n,f);

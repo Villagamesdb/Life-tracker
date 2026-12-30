@@ -33,7 +33,7 @@ button{border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-c
 .tap{position:absolute;inset:0 50% 0 0;background:none;font:600 min(18cqh,44px)/1 Grenze,Georgia,serif;text-align:left;padding:0 5cqw}
 .tap.up{inset:0 0 0 50%;text-align:right}
 .tap:active{background:color-mix(in srgb,var(--t) 12%,transparent)}
-.life{position:absolute;inset:var(--lt,40px) 0 var(--lb,18px);display:grid;grid-template-rows:100%;place-items:center;translate:0 calc(var(--ls,60px)*-.07);pointer-events:none;font:700 var(--ls,60px)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.life{position:absolute;inset:var(--lt,40px) 0 var(--lb,18px);display:grid;grid-template-rows:100%;place-items:center;translate:var(--lx,0px) calc(var(--ls,60px)*-.07);pointer-events:none;font:700 var(--ls,60px)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 .delta{position:absolute;left:0;right:0;top:max(35px + var(--n,0px),calc(50% - min(39cqh,24cqw)));text-align:center;pointer-events:none;font:700 min(13cqh,30px)/1 Grenze,Georgia,serif}
 .chips{position:absolute;left:50%;transform:translateX(-50%);background:none;min-height:44px;max-width:90cqw;white-space:nowrap}
 .chips:empty{display:none}
@@ -288,6 +288,15 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 #cpic{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#cpic img{width:min(100%,320px);border-radius:16px;margin-top:14px;display:block}
 .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px}.lg div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.lg .l b{color:#8fd6a9}.lg .b b{color:#ff9d8c}#fb .lg .b{background:none;border-radius:0;min-height:0;font-weight:inherit;scale:none;color:inherit}
 #rul p{line-height:1.45;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}#rul small{display:block;font-size:14px;margin-top:4px;opacity:.85}
+.large .mb{font-size:18px}.large .mb svg{width:16px;height:16px}.large .mb.tight{font-size:17px}.large .ub{font-size:19px}.large .ub span{height:36px}.large .me span{font-size:20px}
+.large .tb{font-size:16px;line-height:23px}.large .tb span{height:24px}.large .tb.dn span{height:23px}.large .tb svg{width:16px;height:16px}
+.large .chips{font-size:19px;padding-bottom:calc(25px + var(--h,0px))!important}.large .chips.many span{font-size:16px}.large .tiny.chips.many span{font-size:14px}
+.large .bad span{width:31px;height:31px}.large .bad svg{width:21px;height:21px}.large .bad span{font-size:18px}.large .bad u{min-width:18px;height:18px;line-height:18px;font-size:14px}
+.large .p:not(.dense):not(.slim) .lst{top:calc(72px + var(--n,0px))}.large .p:not(.dense) .lst{font-size:17px;line-height:25px}.large .p:not(.dense) .lst div{height:25px}.large .p:not(.dense) .lst em{min-width:25px;height:25px;font-size:15px}.large .p:not(.dense) .lst svg{width:18px;height:18px}.large .p:not(.dense) .lst b{font-size:23px;line-height:25px}
+.large .qh{font-size:17px}.large .qh span{height:30px}.large .qh svg{width:18px;height:18px}.large .qh u{max-width:104px}.large .lowq .qh span{height:24px;font-size:15px}
+.arr .tb{width:44px;font-size:0}.arr .tb.rt{justify-content:flex-end}.arr .tb span{padding:0 4px}.arr:not(.quick) .tb.dn{width:60px;justify-content:center}
+/* The running change of the last few taps, beside the life total on the side that was tapped */
+.run{position:absolute;transform:translate(-50%,-50%);padding:.1em .3em .14em;border-radius:.4em;background:var(--t);color:var(--c);font:700 var(--rs,40px)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px #0006}.run:empty,.swapping .run{display:none}.p:not(.slim)[data-run=down] .lst:not(.r),.p:not(.slim)[data-run=up] .lst.r{opacity:0}
 .slim .tb{top:calc(44px + var(--n,0px) + var(--k,0px))}.slim .tb:not(.dn){height:32px}.slim .tb,.nar .tb{width:44px;font-size:0}.slim .tb.rt,.nar .tb.rt{justify-content:flex-end}.slim .tb span,.nar .tb span{padding:0 4px}.slim .tb.dn,.nar .tb.dn{top:auto;width:60px;justify-content:center}
 @container (max-height:150px){.hasl .chips.many,.hasr .chips.many{width:calc(100cqw - 124px)}}
 .slim>.in>.tap,.slim>.in>.tap.up{display:flex;align-items:flex-start;padding:calc(76px + var(--n,0px) + var(--k,0px)) 6px 0;font-size:28px}
@@ -296,7 +305,8 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 .slim .lst,.slim .lst.r{flex-direction:row;justify-content:center;gap:4px;left:0;right:0;top:auto;bottom:calc(var(--low,18px) + 1px)}.slim.hasr .lst:not(.r){bottom:calc(var(--low,18px) + 24px)}.slim .lst.r div{flex-direction:row}.slim .lst div{gap:2px}.slim .lst b{font-size:16px}
 .slim .chips.many,.slim.hasl .chips.many,.slim.hasr .chips.many{width:98cqw;max-width:none;flex-wrap:nowrap}.chips em{font-style:normal}
 .p.zoom{grid-area:1/1/-1/-1!important;z-index:3;--n:0px!important;--v:0px!important;--z:0px!important}
-.crowd .bad{gap:1px;padding:0 2px}.crowd .bad span{width:18px;height:18px;font-size:12px}.crowd .bad svg{width:12px;height:12px}.crowd .bad u{display:none}.nar.crowd .bad:not(.rt) span:nth-child(n+3),.nar.crowd .bad.rt span:nth-child(n+2){display:none}.crowd .mb svg{display:none}.crowd .mb span{padding:4px 5px!important}
+.large .slim .bad{height:24px}.large .slim .bad span{width:22px;height:22px;font-size:14px}.large .slim .bad svg{width:15px;height:15px}.large .slim .bad u{min-width:14px;height:14px;line-height:14px;font-size:12px}.large .p.slim .lst b{font-size:20px!important}.large .slim.hasr .lst:not(.r){bottom:calc(var(--low,18px) + 29px)}
+.crowd .bad{gap:1px;padding:0 2px}.crowd .bad span{width:18px;height:18px;font-size:12px}.crowd .bad svg{width:12px;height:12px}.crowd .bad u{display:none}.nar.crowd .bad:not(.rt) span:nth-child(n+3),.nar.crowd .bad.rt span:nth-child(n+2){display:none}.large .crowd .bad span{width:21px;height:21px;font-size:14px}.large .crowd .bad svg{width:15px;height:15px}.crowd .mb svg{display:none}.crowd .mb span{padding:4px 5px!important}
 .sas{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;max-width:420px}.sas .b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;font-size:14px;line-height:1.1}
 .mini{display:grid;gap:2px;width:34px;height:52px}.mini.w{width:58px;height:34px}.mini i{position:relative;border-radius:2px;background:currentColor;opacity:.32}.mini i::after,.map2 button::after{content:"";position:absolute;background:currentColor;border-radius:3px;left:25%;right:25%;height:3px;bottom:1px}.mini i{opacity:1;background:color-mix(in srgb,currentColor 30%,transparent)}
 .map2 button{position:relative}.map2 button::after{height:5px;bottom:3px;left:32%;right:32%}
@@ -372,7 +382,7 @@ body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:non
  <div class="hb"><button class="b go wide" id="undo"></button></div>
  <div class="secs"><section id="sgame"><h3>This game</h3><div class="hb"><button class="b" id="all">Everyone’s life</button><button class="b" data-show="trn">Turn settings</button><button class="b" data-show="sts">Seat arrangement</button><button class="b" id="swap">Swap seats</button><button class="b" data-show="log">History</button><button class="b" data-show="fin">Finish game</button></div></section>
  <section><h3>Look up</h3><div class="hb"><button class="b" data-look="cards">Card search</button><button class="b" data-look="rules">Rule book</button><button class="b" data-show="stats">Results</button><button class="b" data-show="how">How to use</button></div></section>
- <section id="sset"><h3>Settings</h3><div class="hb"><button class="b" id="tabs"></button><button class="b" id="calm"></button><button class="b" id="shade"></button></div></section></div>
+ <section id="sset"><h3>Settings</h3><div class="hb"><button class="b" id="tabs"></button><button class="b" id="calm"></button><button class="b" id="shade"></button><button class="b" id="large"></button></div></section></div>
 </div></dialog>
 <dialog id="find" class="pop" aria-label="Look up"><div class="sh"><div class="top"><h2>Look up</h2><button class="b" data-close>Close</button></div><div class="fbar"><div class="set two2"><button class="b" data-look="cards">Cards</button><button class="b" data-look="rules">Rules</button></div><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></div><div id="fb"></div></div></dialog>
 <dialog id="how" class="pop" aria-label="How to use this app"><div class="sh"></div></dialog>
@@ -617,7 +627,7 @@ const side=i=>S.g[i].team!=null?'t'+S.g[i].team:S.x.ar?(i===S.x.ar.a?'arch':'res
 const allies=i=>S.g.map((_,j)=>j).filter(j=>side(j)===side(i)),lead=i=>allies(i)[0],leads=()=>S.g.map((_,i)=>i).filter(i=>lead(i)===i);
 const list=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]||'',sname=i=>list(allies(i).map(j=>S.who[j].name)),duo=()=>S.g[0].team!=null;
 const mates=i=>duo()?allies(i):[i],foes=i=>S.g.map((_,j)=>j).filter(j=>side(j)!==side(i)&&!dead(S.g[j]));
-const hurt=(i,d)=>mates(i).forEach(j=>S.g[j].life+=d),glow=(i,d)=>mates(i).forEach(j=>{const f=flash[j]??={d:0};f.d+=d;clearTimeout(f.t);f.t=setTimeout(()=>{delete flash[j];paint()},2000)});
+const hurt=(i,d)=>mates(i).forEach(j=>S.g[j].life+=d),glow=(i,d)=>mates(i).forEach(j=>{const f=flash[j]??={d:0},now=Date.now();if(now-f.at>=1500)f.d=0;f.at=now;f.d+=d;clearTimeout(f.t);f.t=setTimeout(()=>{delete flash[j];paint()},4000)});
 
 // The strip between the panels: nothing, one row, or two when turns and Planechase share a narrow space
 const wide=()=>innerWidth>innerHeight;
@@ -666,7 +676,7 @@ function notch(){
  document.querySelectorAll('.p').forEach((el,i)=>{
   const b=el.getBoundingClientRect(),a=-seats[i][3]*Math.PI/180,dx=mx-b.x-b.width/2,dy=my-b.y-b.height/2,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),W=el.firstElementChild.offsetWidth,H=el.firstElementChild.offsetHeight;
   const top=Math.abs(y+H/2)<18,corner=top&&Math.abs(Math.abs(x)-W/2)<30,mid=top&&!corner&&Math.abs(x)<W/2,set=(k,v)=>el.style.setProperty(k,v+'px');
-  el.z=Math.abs(y-H/2)<30&&Math.abs(x)<Math.min(W/2-30,60)?Math.round(30-y+H/2):0;set('--z',el.z);set('--v',el.z);set('--n',mid?20:0);set('--l',corner&&x<0?16:0);set('--e',corner&&x>0?16:0);
+  el.z=Math.abs(y-H/2)<30&&Math.abs(x)<Math.min(W/2-30,60)?Math.round(30-y+H/2):0;set('--z',el.z);set('--v',el.z);set('--n',mid?20:0);set('--l',corner&&x<0?S.big?22:16:0);set('--e',corner&&x>0?S.big?22:16:0);
  });
 }
 function build(deal){
@@ -681,7 +691,7 @@ function build(deal){
   <div class="lst"></div><div class="lst r"></div><div class="told" role="status" hidden></div>
   <button class="ub" data-take="${i}" hidden></button><button class="mb" data-open="${i}" aria-label="Menu for ${e}"><span>${burger}<u>${e}</u></span></button>${[['tok','Tokens','M15 4 7 12l8 8',''],['ct','Counters','M9 4l8 8-8 8',' rt'],['cmd','Cmd damage','M4 16l8-8 8 8',' dn']].map(([k,l,d,c])=>`<button class="tb${c}" data-w="${i}" data-tab="${k}" aria-label="${k==='cmd'?'Commander damage':l}, ${e}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</span></button>`).join('')}<button class="chips" data-w="${i}" data-tab="cmd"></button><button class="me" data-w="${i}" data-end hidden><span></span></button><button class="qh" data-i="${i}" hidden></button><button class="qh" data-i="${i}" hidden></button>
   <button class="note" data-note="${i}" hidden></button>
-  ${[['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
+  <div class="run" aria-hidden="true"></div>${[['me','Menu']].map(([k,l])=>`<div class="hit" data-w="${i}" data-pane="${k}" role="group" aria-label="${l}, ${e}"><div class="tiles"></div>
    <div class="foot"><b></b><button data-done="${i}">Done<i></i></button></div></div>`).join('')}
   <button class="swp" data-swap="${i}"></button></div></section>`}).join('')+
   `<div id="seam" class="${flat?'up ':''}${laid}" style="--w:${wd};grid-area:${flat?1:L.bar}/${L.seam?L.seam[0]:1}/auto/${L.seam?L.seam[1]:-1}"><div id="lf"><button id="who"></button><button id="pln"></button></div><button id="mid"></button><div id="rt"><div class="rw"><button id="endt"></button></div><button id="pd"></button></div></div>`;
@@ -762,10 +772,10 @@ function fill(el,i){
 // What the player has, listed beside the life total: tokens on the left, counters on the right
 function beside(el,i,k){
  const slim=el.classList.contains('slim'),box=el.querySelector(k==='tok'?'.lst':'.lst.r'),W=p_wide(el),H=el.firstElementChild.offsetHeight-(parseFloat(el.style.getPropertyValue('--n'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0),all=tiles(i,k).filter(t=>t[4]);
- const digits=String(S.g[i].life).length*.51*parseFloat(el.style.getPropertyValue('--ls')),room=Math.min(170,(W-digits)/2-14-(parseFloat(el.style.getPropertyValue(k==='tok'?'--sl':'--sr'))||0)),rows=slim?Math.max(2,Math.floor((W-6)/45)):Math.max(H<150||el.matches('.turn,.quick')?1:2,Math.min(6,Math.floor((H-(S.tabs===false?44:67)-(el.classList.contains('turn')&&!slim?Math.max(38,(parseFloat(el.style.getPropertyValue('--lb'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0)):el.classList.contains('quick')?47:38))/23)));
- const few=slim&&H<200&&k==='tok'&&tiles(i,'ct').some(t=>t[4]),show=few?[]:all.length>rows?all.slice(0,rows-1):all,named=!slim&&room>=84&&H>=150;
+ const digits=String(S.g[i].life).length*.51*parseFloat(el.style.getPropertyValue('--ls')),room=Math.min(170,(W-digits)/2-14-(parseFloat(el.style.getPropertyValue(k==='tok'?'--sl':'--sr'))||0)),free=slim?0:H-(S.tabs===false?44:67)-(el.classList.contains('turn')&&!slim?Math.max(38,(parseFloat(el.style.getPropertyValue('--lb'))||0)-(parseFloat(el.style.getPropertyValue('--eb'))||0)):el.classList.contains('quick')?47:38),big=S.big&&(slim||free-13>=56),rows=slim?Math.max(2,Math.floor((W-6)/(big?54:45))):Math.max(H<150||S.big||el.matches('.turn,.quick')?1:2,Math.min(6,Math.floor((free-(big?13:0))/(big?28:23))));el.classList.toggle('dense',!big);
+ const few=slim&&H<200&&k==='tok'&&tiles(i,'ct').some(t=>t[4]),show=few?[]:all.length>rows?all.slice(0,rows-1):all,named=!slim&&room>=(big?100:84)&&H>=150;
  el.classList.toggle(k==='tok'?'hasl':'hasr',all.length>0);
- const sig=JSON.stringify([risks(i).length,slim,few,named,Math.round(room),show,all.length]);if(box.dataset.sig===sig)return;
+ const sig=JSON.stringify([big,risks(i).length,slim,few,named,Math.round(room),show,all.length]);if(box.dataset.sig===sig)return;
  const old=box.vals||{};box.dataset.sig=sig;box.vals=Object.fromEntries(all.map(t=>[t[0],t[4]]));box.style.maxWidth=slim?'':room+'px';
  box.innerHTML=show.map(([key,name,g,t,v])=>`<div${key==='poison'&&risks(i).some(x=>x[0]==='poison')?' class="risk"':''} aria-label="${esc(name)}: ${v}"><em style="--g:${g};--h:${t}">${PIC[key]||mark(name)}</em><b>${v}</b>${named?`<span>${esc(PIC[key]?name:name.replace(/^([^ ]+\/[^ ]+) .*/,'$1'))}</span>`:''}</div>`).join('')+(show.length<all.length&&!few?`<div>+${all.length-show.length}${slim||H<150?'':' more'}</div>`:'');
  if(box.dataset.on)show.forEach((t,x)=>{if(old[t[0]]!==t[4])move(box.children[x],[{transform:'scale(1.5)',opacity:.4},{transform:'none',opacity:1}],{duration:320})});
@@ -774,13 +784,22 @@ function beside(el,i,k){
 // Digits fill 62% of the font size and sit 7% below its middle.
 // The life total takes the largest size that clears the name, the tabs and any commander damage: between the tabs, or below them
 function fitLife(el,i){
- const bare=S.tabs===false,W=p_wide(el),H=el.firstElementChild.offsetHeight,n=parseFloat(el.style.getPropertyValue('--n'))||0,c=el.querySelector('.chips'),u=el.classList.contains('turn')?5:0,b=(parseFloat(el.style.getPropertyValue('--v'))||0)+u+(el.classList.contains('quick')?c.children.length?el.classList.contains('lowq')?4:9:bare?28:el.classList.contains('lowq')?8:14:0)+(c.children.length?bare?34:Math.max(46,c.offsetHeight+2):bare?4:18),len=String(S.g[i].life).length,most=bare?Math.min(H*.66,W*.46):Math.min(H*.58,W*.38),tab=(k,g)=>u+(parseFloat(el.style.getPropertyValue(g))||0)+(bare?tiles(i,k).some(t=>t[4])?56:20:el.querySelector(`[data-tab=${k}].tb`).offsetWidth);
+ const bare=S.tabs===false,arr=!bare&&el.classList.contains('arr'),up=S.big?5:0,W=p_wide(el),H=el.firstElementChild.offsetHeight,n=parseFloat(el.style.getPropertyValue('--n'))||0,c=el.querySelector('.chips'),u=el.classList.contains('turn')?5:0,b=(parseFloat(el.style.getPropertyValue('--v'))||0)+u+(el.classList.contains('quick')?c.children.length?el.classList.contains('lowq')?4:9:bare?28:el.classList.contains('lowq')?8:14:0)+(c.children.length?bare?34:Math.max(46+up,c.offsetHeight+2):bare?4:18+up),len=String(S.g[i].life).length,most=bare||arr?Math.min(H*.66,W*.46):Math.min(H*.58,W*.38),tab=(k,g)=>u+(parseFloat(el.style.getPropertyValue(g))||0)+(bare?tiles(i,k).some(t=>t[4])?56+up*2:20:arr?!el.classList.contains('slim')&&tiles(i,k).some(t=>t[4])?56+up*2:Math.max(25+up,el.classList.contains('slim')?0:W*.05+22):el.querySelector(`[data-tab=${k}].tb`).offsetWidth);
  if(el.classList.contains('slim')){
-  const k=parseFloat(el.style.getPropertyValue('--k'))||0,low=b+23*Math.min(H<200?1:2,['tok','ct'].filter(k=>tiles(i,k).some(t=>t[4])).length),put=(p,v)=>el.style.setProperty(p,v+'px');
-  put('--lt',38+n+k);put('--lb',low);put('--low',b);return put('--ls',Math.max(26,Math.round(Math.min(H*.5,(H-38-n-k-low)/.65,(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'),22)-4)/(len*.51)))));
+  const k=parseFloat(el.style.getPropertyValue('--k'))||0,low=b+(23+up)*Math.min(H<200?1:2,['tok','ct'].filter(k=>tiles(i,k).some(t=>t[4])).length),put=(p,v)=>el.style.setProperty(p,v+'px');
+  put('--lt',38+n+k);put('--lb',low);put('--low',b);return put('--ls',Math.max(26,Math.round(Math.min(H*.5,(H-38-n-k-low)/(arr?.76:.65),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'),22)-4)/(len*.51)))));
  }
- const tall=t=>(H-t-n-b-(parseFloat(el.style.getPropertyValue('--eb'))?5:0))/.65,between=Math.min(most,tall(38),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'))-6)/(len*.51)),below=Math.min(H*.58,W*.38,tall(65)),low=below>between,set=(k,v)=>el.style.setProperty(k,v+'px');
- set('--lt',(low?65:38)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
+ const tall=t=>(H-t-n-b-(parseFloat(el.style.getPropertyValue('--eb'))?5:0))/.65,head=arr&&!el.classList.contains('turn')?42:38,between=Math.min(most,tall(head),(W-2*Math.max(tab('tok','--sl'),tab('ct','--sr'))-6)/(len*.51)),below=Math.min(H*.58,W*.38,tall(65+up)),low=below>between,set=(k,v)=>el.style.setProperty(k,v+'px');
+ set('--lt',(low?65+up:head)+n);set('--lb',b);set('--ls',Math.max(30,Math.round(low?below:between)));
+}
+function running(el,i,why){
+ const f=flash[i],e=el.querySelector('.run'),x=f?.d&&!why&&!picked&&!rolls?sgn(f.d):'',was=e.textContent,put=(k,v)=>el.style.setProperty(k,v+'px');e.textContent=x;put('--lx',0);el.dataset.run=!x?'':f.d<0?'down':'up';if(!x)return;
+ const v=k=>parseFloat(el.style.getPropertyValue(k))||0,W=p_wide(el),band=el.firstElementChild.offsetHeight-v('--lt')-v('--lb'),em=x.length*.5+.6,wide=String(S.g[i].life).length*.51,most=Math.max(20,Math.min(S.big?66:56,band/1.25));
+ let room=(W-wide*v('--ls'))/2,s=Math.min(most,(room-8)/em);
+ // No space beside the number: the two share the width for as long as the change shows
+ if(s<Math.min(most,30)){s=Math.min(most,30,(W-12)*.45/em);const w=s*em+4;put('--ls',Math.min(v('--ls'),(W-12-w)/wide));put('--lx',Math.sign(-f.d)*w/2);room=(W-wide*v('--ls')+w)/2+2}
+ e.style.setProperty('--rs',Math.round(s)+'px');const h=e.offsetWidth/2+3,c=Math.max(h,Math.min(room/2,room-h));e.style.left=(f.d<0?c:W-c)+'px';e.style.top=v('--lt')+band/2+'px';
+ if(was!==x)move(e,[{scale:1.25},{scale:1}],{duration:200});
 }
 // With many players on a phone, an open window takes the whole screen so its buttons stay big enough
 // How dark a panel may go, in per cent of its own colour, before its text gets hard to read
@@ -791,7 +810,8 @@ const p_life=i=>S.g[i].life+' life';
 function paint(){
  window.roomPainted?.();
  if(laid!==strip())return build();
- document.querySelectorAll('.p').forEach((el,i)=>{el.classList.toggle('zoom',tight()&&win.has(i));el.classList.toggle('slim',p_wide(el)<200&&el.firstElementChild.offsetHeight>=150);el.classList.toggle('nar',p_wide(el)<190);
+ $('table').classList.toggle('large',!!S.big);$('large').innerHTML=`Larger text<small>${S.big?'On':'Off'}</small>`;
+ document.querySelectorAll('.p').forEach((el,i)=>{el.classList.toggle('zoom',tight()&&win.has(i));el.classList.toggle('slim',p_wide(el)<200&&el.firstElementChild.offsetHeight>=150);el.classList.toggle('nar',p_wide(el)<190);el.classList.toggle('arr',!!S.x.turn||!!S.big&&p_wide(el)<300);
   const t=S.x.turn,on=!!t&&side(t.p)===side(i),H=el.firstElementChild.offsetHeight-(el.z||0),full=H>=(el.classList.contains('slim')?230:p_wide(el)<260?210:160),b=el.querySelector('.me'),eb=on&&full?44:0;
   if(!on&&!b.hidden)el.off=Date.now();b.hidden=!on;el.classList.toggle('swap',on&&!full);el.style.setProperty('--eb',eb+'px');el.style.setProperty('--v',(el.z||0)+(eb||(on?5:0))+'px');
   if(on)b.firstElementChild.textContent=asked?'Drew? End':'End turn';quickTo(el,i)});
@@ -807,7 +827,7 @@ function paint(){
   }
   q('.why').textContent=why;el.classList.toggle('out',!!why);if(why&&el.was==='')shatter(i);el.was=why;
   el.querySelectorAll('.hit').forEach(h=>fill(h,i));
-  q('.delta').textContent=picked?(picked.i===i&&picked.done?'Picked':''):rolls?`Rolled ${rolls.r[i]}${rolls.w===i?(rolls.late?', high roll':', goes first'):''}`:flash[i]&&flash[i].d?sgn(flash[i].d):'';
+  q('.delta').textContent=picked?(picked.i===i&&picked.done?'Picked':''):rolls?`Rolled ${rolls.r[i]}${rolls.w===i?(rolls.late?', high roll':', goes first'):''}`:'';
   const slim=el.classList.contains('slim'),ord=after(i);let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>ord.indexOf(seat(a[0]))-ord.indexOf(seat(b[0]))||(a[0]<b[0]?-1:1)),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&hurts.indexOf(x)<=hurts.indexOf(e)).length<=left);rest-=hurts.length}
   q('.chips').innerHTML=hurts.map(([k,v])=>`<span${v>=18&&!why?' class="risk"':''} aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
   q('.chips').classList.toggle('many',slim||q('.chips').children.length>4||p_wide(el)<300&&q('.chips').children.length>3);
@@ -821,7 +841,7 @@ function paint(){
    if(b.dataset.h!==h){const more=b.dataset.h!==undefined&&h.length>b.dataset.h.length;b.innerHTML=h;b.dataset.h=h;if(more)[...b.children].forEach(e=>move(e,[{transform:'scale(2.2)',opacity:0},{transform:'none',opacity:1}],{duration:450}))}};
   badge('.bad:not(.rt)',[...closest(el,i).map(([k,v,x])=>[1,k,esc(riskText(k,v,x&&cname(x))),v,riskIcon(k)]),[p.team!=null,'two',`Team ${p.team+1}`,p.team+1],[S.x.ar?.a===i,'arch','Archenemy'],[S.x.mon===i,'mon','Monarch'],[S.x.ini===i,'ini','Initiative'],[p.city,'city','City’s blessing']]);
   badge('.rt',[[p.ct.ring,'ring','The Ring',p.ct.ring],[p.dun||p.done,'dun',p.dun?esc(room(p.dun.id,p.dun.path.at(-1))[0]):'Dungeons completed',p.dun?p.dun.path.length:'✓']]);
-  el.style.setProperty('--k',slim&&q('.bad:not(.rt)').children.length+q('.rt.bad').children.length?'20px':'0px');fitLife(el,i);beside(el,i,'tok');beside(el,i,'ct');
+  el.style.setProperty('--k',slim&&q('.bad:not(.rt)').children.length+q('.rt.bad').children.length?S.big?'24px':'20px':'0px');fitLife(el,i);running(el,i,why);beside(el,i,'tok');beside(el,i,'ct');
   // Keep the name centred when it fits between the badges, otherwise use all the space they leave
   el.classList.remove('crowd');const mb=q('.mb'),gap=k=>parseFloat(el.style.getPropertyValue(k))||0,taken=(b,g)=>slim?Math.max(4,g+8):b.children.length?b.offsetWidth+3+g:Math.max(14,g+10),l=taken(q('.bad:not(.rt)'),gap('--l')),t=taken(q('.rt'),gap('--e')),W=p_wide(el),m=Math.max(l,t);
   el.classList.toggle('crowd',!slim&&W-l-t<64);const fit=(a,b)=>{mb.style.left=a+'px';mb.style.right=b+'px';mb.style.maxWidth=W-a-b+'px'};
@@ -1357,7 +1377,7 @@ function slide(i,k,to,ax,from,sg){
  else el.animate([{transform:place(el,ax,from)},{transform:place(el,ax,end)}],{duration:200,easing:'ease-out'}).onfinish=done;
  // Replay the total change on the life number once it is visible again
  const d=to||w===undefined?0:S.g[i].life-w;
- if(d){const f=flash[i]={d};f.t=setTimeout(()=>{delete flash[i];paint()},2000);panel(i).querySelector('.life').textContent=w}
+ if(d){const f=flash[i]={d};f.t=setTimeout(()=>{delete flash[i];paint()},4000);panel(i).querySelector('.life').textContent=w}
  paint();
 }
 // Finger movement in the panel's own direction, since panels are turned to face their player
@@ -1543,9 +1563,10 @@ function big(i){
 const HOWTO=()=>[
  ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap <b>Cmd damage</b>. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
  ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the <b>Cmd damage</b> window.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
- ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well. The other panels go a little darker. To stop that, use <b>Highlight turn</b> under Others.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
+ ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well. The other panels go a little darker. To stop that, use <b>Highlight turn</b> under Others.','While turns run, the tabs shrink to arrows so the life totals can be bigger. They work the same.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
  ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
  ['Monarch, dungeons, day and night',['Tap your name, then <b>Statuses</b>, or tap <b>Cmd damage</b>. Monarch, Initiative, City’s blessing, Day/night and the Ring are in a row under the seats.','Day and night is behind the round button in the middle too.','For a dungeon, or to read what the Ring does, tap your name, then <b>Dungeon</b>.']],
+ ['Hard to read?',['Use <b>Larger text</b> under Others for bigger names, tabs, badges and counters. On small panels the tabs then become arrows.','<b>Hide the tabs</b> gives the most room to the life totals. You can still swipe.']],
  ['Fixing a mistake',['Right after a change, <b>Undo</b> appears at the top of your panel for a few seconds. It only takes back your own last change.','To go back step by step, tap the round button, then <b>Undo</b>. This works for everything, even a new game.','<b>History</b>, under Others, lists every change.']],
  ['New game, players and seats',['Tap the round button, then <b>New game</b>. Choose 2 to 10 players, the format, the seats and the starting life.','<b>Same players again</b> starts over with the same people, decks and seats.','In a game, use <b>Seat arrangement</b> or <b>Swap seats</b> under Others.']],
  ['Names, colours and decks',['Tap your name. You can change your name, colours and deck, and use card art as your background.','Card art needs the internet the first time.']],
@@ -1701,6 +1722,7 @@ $('how').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView(
 $('more').addEventListener('click',e=>{if(e.target===$('more'))return $('more').close();const b=e.target.closest('button');if(!b)return;
  if(b.id==='undo')undo();
  if(b.id==='calm'){S.calm=!S.calm;if(S.calm)$('sky').textContent='';save();paint()}
+ if(b.id==='large'){S.big=!S.big;save();build()}
  if(b.id==='shade'){S.dim=S.dim===false;save();paint()}
  if(b.id==='tabs'){S.tabs=S.tabs===false;save();paint();$('more').close();say(S.tabs?'Tabs are back':'Tabs hidden. Swipe up, left or right')}
  if(b.id==='all'){$('more').close();G.src=S.x.turn?.p??G.src;group();$('grp').showModal()}

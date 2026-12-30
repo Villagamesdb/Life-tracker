@@ -298,6 +298,10 @@ dialog:focus-visible,.sh:focus-visible{outline:none}
 .run{position:absolute;transform:translate(-50%,-50%);padding:.1em .3em .14em;border-radius:.4em;background:var(--t);color:var(--c);font:700 var(--rs,40px)/1 Grenze,Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px #0006}.run:empty,.swapping .run{display:none}.p:not(.slim)[data-run=down] .lst:not(.r),.p:not(.slim)[data-run=up] .lst.r{opacity:0}
 .tb.dn span{height:var(--dh,26px);line-height:1;gap:5px;padding:0 13px 0 10px;border-radius:11px 11px 0 0;background:var(--t);color:var(--c);font-size:var(--df,15px);box-shadow:0 0 8px #0003}.tb.dn:active span{background:color-mix(in srgb,var(--t) 80%,var(--c))}.tb.dn .dmi{display:none}.tb.dn .dmi svg{width:17px;height:17px;fill:currentColor;stroke:none}
 .ico .tb.dn{width:68px;justify-content:center}.ico .tb.dn u{display:none}.ico .tb.dn span{padding:0 12px 0 10px}.ico .tb.dn .dmi{display:flex}.turn .tb.dn span,.quick .tb.dn span{border-radius:99px}.quick:not(.qs) .tb.dn u,.quick .tb.dn .dmi{display:none}.quick.qs .tb.dn{width:auto}.quick .tb.dn span{padding:0 12px;margin-bottom:3px}.quick.lowq .tb.dn span{margin-bottom:1px}.bit .tb.dn .dmi,.bit .tb.dn u{display:none}.bit .tb.dn span{padding:0 4px}
+.beat{display:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--hb) 30%,transparent) 25%,var(--hb) 100%);box-shadow:inset 0 0 0 5px var(--hb)}.low5 .beat{display:block;animation:beat 1.5s var(--hd,0s) infinite}.low5 .life,.low5 .so-l{animation:thump 1.5s var(--hd,0s) infinite}
+/* Two beats every second and a half, all cards together: well under three flashes a second */
+@keyframes beat{0%,62%,100%{opacity:.12}12%{opacity:.95}26%{opacity:.3}38%{opacity:.75}}@keyframes thump{0%,26%,62%,100%{scale:1}12%{scale:1.07}38%{scale:1.04}}
+@media(prefers-reduced-motion:reduce){.low5 .beat{animation:none;opacity:.6}.low5 .life,.low5 .so-l{animation:none}}.calm .low5 .beat{animation:none;opacity:.6}.calm .low5 .life,.calm .low5 .so-l{animation:none}
 .slim .tb{top:calc(44px + var(--n,0px) + var(--k,0px))}.slim .tb:not(.dn){height:32px}.slim .tb:not(.dn),.nar .tb:not(.dn){width:44px;font-size:0}.slim .tb.rt,.nar .tb.rt{justify-content:flex-end}.slim .tb:not(.dn) span,.nar .tb:not(.dn) span{padding:0 4px}.slim .tb.dn{top:auto}
 @container (max-height:150px){.hasl .chips.many,.hasr .chips.many{width:calc(100cqw - 124px)}}
 .slim>.in>.tap,.slim>.in>.tap.up{display:flex;align-items:flex-start;padding:calc(76px + var(--n,0px) + var(--k,0px)) 6px 0;font-size:28px}
@@ -354,6 +358,7 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #kform{margin-bottom:10px}
 @media(max-width:360px){#kit .sh{padding-left:12px;padding-right:12px}.kl .row{gap:5px;padding-left:6px}.kl .row span{font-size:14px;letter-spacing:-.01em}.kl em{width:26px;height:26px}.kl svg{width:17px;height:17px}.kl .row b{min-width:28px;font-size:25px}.kl .row button{width:44px}}
 .hu{margin:4px 0 10px;padding-left:20px}#room .hu{list-style:disc}#room .hu li{display:list-item;border:0;padding:0;margin:9px 0;line-height:1.4}
+.so-o u,.so-o b,.so-o small,.so-o .so-r{z-index:1}.so-o u,.so-o b,.so-o small{position:relative}
 body{position:fixed;inset:0;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 #home ol{list-style:decimal;padding-inline-start:24px;margin:12px 0;line-height:1.5}#home li{display:list-item;border:0;padding:0;margin:10px 0}#home svg{width:20px;height:20px;fill:currentColor;vertical-align:-4px}#appbox[hidden],#appbox [hidden]{display:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="half"><path d="M320-220V320H-220Z"/></clipPath></svg>
@@ -623,8 +628,13 @@ function risks(i){
 }
 // All of them where there is room, otherwise the one closest to losing. The damage and poison figures turn red as well
 const margin=(i,[k,v])=>k==='life'?v:k==='cmd'?21-v:(S.g[i].team!=null?15:10)-v;
-function closest(el,i){const l=risks(i),p=S.g[i],more=[p.team!=null,S.x.ar?.a===i,S.x.mon===i,S.x.ini===i,p.city,p.tale].filter(Boolean).length;return el.classList.contains('slim')||(p_wide(el)-110)/2<(l.length+more)*31+10?l.sort((a,b)=>margin(i,a)-margin(i,b)).slice(0,1):l}
-const RI={life:ico('M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13Z')},riskIcon=k=>RI[k]||(k==='cmd'?I.cmd:PIC.poison),riskText=(k,v,n)=>k==='life'?`Only ${v} life left`:k==='cmd'?`${v} commander damage from ${n}, out at 21`:`${v} poison`;
+function closest(el,i){const l=badges(risks(i)),p=S.g[i],more=[p.team!=null,S.x.ar?.a===i,S.x.mon===i,S.x.ini===i,p.city,p.tale].filter(Boolean).length;return el.classList.contains('slim')||(p_wide(el)-110)/2<(l.length+more)*31+10?l.sort((a,b)=>margin(i,a)-margin(i,b)).slice(0,1):l}
+// Low life has no badge: the whole card beats red. On a card that is red already, the beat is nearly black
+const badges=l=>l.filter(x=>x[0]!=='life'),redish=h=>{const[a,b,c]=(h.length<6?[...h.slice(1)].map(x=>x+x):h.slice(1).match(/../g)).map(x=>parseInt(x,16));return a>120&&a>b*1.8&&a>c*1.8};
+function heart(el,c,on){
+ el.style.setProperty('--hb',redish(C[c][0])?'#3a0008':'#e3001f');if(on&&!el.classList.contains('low5'))el.style.setProperty('--hd',-(Date.now()%1500)+'ms');el.classList.toggle('low5',on);
+}
+const riskIcon=k=>k==='cmd'?I.cmd:PIC.poison,riskText=(k,v,n)=>k==='life'?`Only ${v} life left`:k==='cmd'?`${v} commander damage from ${n}, out at 21`:`${v} poison`;
 const side=i=>S.g[i].team!=null?'t'+S.g[i].team:S.x.ar?(i===S.x.ar.a?'arch':'rest'):'p'+i;
 const allies=i=>S.g.map((_,j)=>j).filter(j=>side(j)===side(i)),lead=i=>allies(i)[0],leads=()=>S.g.map((_,i)=>i).filter(i=>lead(i)===i);
 const list=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]||'',sname=i=>list(allies(i).map(j=>S.who[j].name)),duo=()=>S.g[0].team!=null;
@@ -686,7 +696,7 @@ function build(deal){
  const tr=Array(L.rows).fill('minmax(0,1fr)');const flat=L.rows<L.bar;laid=strip();const wd=deep[laid]+'px';if(!flat)tr.splice(L.bar-1,0,wd);
  T.style.gridTemplateRows=tr.join(' ');T.style.gridTemplateColumns=flat&&laid?`minmax(0,1fr) ${wd} minmax(0,1fr)`:`repeat(${L.cols},minmax(0,1fr))`;
  T.innerHTML=S.g.map((_,i)=>{const[r,c,s,a,q]=L.at[i],w=S.who[i],k=C[w.c],e=esc(w.name);
-  return`<section class="p${a%180?' side':''}" aria-label="${e}" style="--c:${k[0]};--t:${k[1]};--r:${a}deg;grid-area:${r}/${flat&&laid&&c===2?3:c}/${q?'span '+q:'auto'}/span ${s}"><div class="in">${art(w.c)}
+  return`<section class="p${a%180?' side':''}" aria-label="${e}" style="--c:${k[0]};--t:${k[1]};--r:${a}deg;grid-area:${r}/${flat&&laid&&c===2?3:c}/${q?'span '+q:'auto'}/span ${s}"><div class="in">${art(w.c)}<div class="beat"></div>
   <button class="tap" data-i="${i}" data-d="-1" aria-label="${e} loses 1 life">−</button><button class="tap up" data-i="${i}" data-d="1" aria-label="${e} gains 1 life">+</button>
   <div class="fx"></div><div class="life"></div><div class="delta"></div><div class="why"></div>
   <button class="bad" data-about="${i}"></button><button class="bad rt" data-about="${i}"></button>
@@ -731,7 +741,7 @@ function menuFill(el,i){
 // What a badge means, in a line or two. Nothing here blocks a tap: the note is see-through to fingers and goes with the next one
 function about(i,k){
  const p=S.g[i],n=p.ct.ring||0,x=risks(i).find(l=>l[0]===k);
- if(x)return[riskText(k,x[1],x[2]&&cname(x[2])).replace(', out at 21',''),k==='life'?'At 0 life you are out.':k==='cmd'?'21 from the same commander and you are out.':`${p.team!=null?'15 poison and your team is':'10 poison and you are'} out.`];
+ if(x)return[riskText(k,x[1],x[2]&&cname(x[2])).replace(', out at 21',''),k==='cmd'?'21 from the same commander and you are out.':`${p.team!=null?'15 poison and your team is':'10 poison and you are'} out.`];
  if(k==='mon')return['Monarch','Draw a card at the start of your end step. A creature that deals combat damage to you makes its controller the monarch.'];
  if(k==='ini')return['The initiative','Venture into Undercity when you take it and in each of your upkeeps. A creature that deals combat damage to you takes it for its controller.'];
  if(k==='city')return['City’s blessing','You had ten or more permanents. You keep this for the rest of the game.'];
@@ -837,10 +847,9 @@ function paint(){
   if(was!==''&&d){
    bump(n,d);move(q('.fx'),[{background:d>0?'#fff':'#000',opacity:.38},{background:d>0?'#fff':'#000',opacity:0}],{duration:380,easing:'ease-out'});
    move(q('.art'),[{scale:d>0?1.09:.92},{scale:1}],{duration:420});
-   if(p.life<=5&&p.life>0&&was>5&&!still.matches)n.animate([{scale:1},{scale:1.16},{scale:1},{scale:1.1},{scale:1}],{duration:700,delay:280,iterations:3});
   if(d<=-5)move(el,[0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320,easing:'linear'});
   }
-  q('.why').textContent=why;el.classList.toggle('out',!!why);if(why&&el.was==='')shatter(i);el.was=why;
+  q('.why').textContent=why;el.classList.toggle('out',!!why);{const x=risks(i).some(l=>l[0]==='life');heart(el,S.who[i].c,x);el.setAttribute('aria-label',S.who[i].name+(x?`, only ${p.life} life left`:''))}if(why&&el.was==='')shatter(i);el.was=why;
   el.querySelectorAll('.hit').forEach(h=>fill(h,i));
   const slim=el.classList.contains('slim'),ord=after(i);let hurts=Object.entries(p.cmd).filter(e=>e[1]&&S.who[seat(e[0])]).sort((a,b)=>ord.indexOf(seat(a[0]))-ord.indexOf(seat(b[0]))||(a[0]<b[0]?-1:1)),rest=0;const low=el.firstElementChild.offsetHeight<150,cap=slim||p_wide(el)<200?3:low?Math.max(3,Math.min(9,Math.floor((p_wide(el)-124)/38))):p_wide(el)<260?5:9;if(hurts.length>cap){const top=hurts.map(e=>e[1]).sort((a,b)=>b-a)[cap-2];rest=hurts.length;const left=cap-1;hurts=hurts.filter(e=>e[1]>top||e[1]===top&&hurts.filter(x=>x[1]>top||x[1]===top&&hurts.indexOf(x)<=hurts.indexOf(e)).length<=left);rest-=hurts.length}
   q('.chips').innerHTML=hurts.map(([k,v])=>`<span${v>=18&&!why?' class="risk"':''} aria-label="Commander damage from ${esc(cname(k))}: ${v}"><i style="--d:${spot(k)}"></i>${p_wide(el)>=300&&(S.who[seat(k)].partner||isB(k))?`<small>${isB(k)?'B':'A'}</small>`:''}${v}</span>`).join('')+(rest?`<em aria-label="and ${rest} more">+${rest}</em>`:'');
@@ -1550,7 +1559,7 @@ const HOWTO=()=>[
  ['Commander damage, and damage to everyone',['Swipe up on your own panel, or tap the bright <b>Cmd damage · Status</b> tab at the bottom of it. During turns it says <b>Status</b>, or shows only an arrow where space is tight. A window opens with everyone placed where they sit. Tap <b>+</b> on the opponent who hit you. It comes off your life too.','While an opponent has their turn, a <b>Cmd damage −1</b> button in their colour appears at the bottom of your panel, for damage from their commander. For any other damage, tap the left side as usual. The button shows once turns are started, in games of 40 life or more.','The same window has Monarch, Initiative, City’s blessing, Story (Enduring story), Day/night, the Ring, poison, commander tax, energy, experience and rad. Tap one to turn it on or add 1. To take a counter back, use the <b>−</b> that appears at the bottom.','Hold for 5 at a time. At 21 from the same commander you are out.','Two commanders? Tap your name, then <b>Partners</b>.','When one effect hits several players, use <b>Everyone’s life</b> under Others.']],
  ['Tokens and counters',['Swipe left for tokens and right for counters, or tap the tabs. They open in a window over the table.','In Tokens, <b>Add token</b> has common tokens and a box to type your own.','Poison, commander tax, energy, experience, rad, tickets and speed are under Counters. The Ring is in the <b>Cmd damage</b> window.','A window closes by itself after about 10 seconds. You can also tap the bar along its bottom. Tapping outside the window works too.']],
  ['Turns',['Tap the round button in the middle, then <b>Start turn</b>. To let the dice decide, use <b>Dice</b>, then <b>Roll for first player</b>.','The player whose turn it is gets an <b>End turn</b> button on their own panel. There is one in the middle as well. The other panels go a little darker. To stop that, use <b>Highlight turn</b> under Others.','While turns run, the tabs shrink to arrows so the life totals can be bigger. They work the same.','Tap the player’s name in the middle to change whose turn it is, take an extra turn, or switch on a turn timer.']],
- ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','A red badge is a warning: 5 life or less, 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
+ ['Badges and warnings',['Tap a badge in the corner of your panel to see what it means. Tap a token or counter badge to open its window.','At 5 life or less your whole card beats red. With animations off it glows red instead.','A red badge is a warning too: 18 or more damage from one commander, or 8 or more poison.','On narrow panels, use the arrow tabs instead of tapping badges.']],
  ['Monarch, dungeons, day and night',['Tap the bright <b>Cmd damage · Status</b> tab, or tap your name, then <b>Statuses</b>. Monarch, Initiative, City’s blessing, Enduring story, Day/night and the Ring are in a row under the seats.','Day and night is behind the round button in the middle too.','For a dungeon, or to read what the Ring does, tap your name, then <b>Dungeon</b>.']],
  ['Hard to read?',['Use <b>Larger text</b> under Others for bigger names, tabs, badges and counters. On small panels the tabs then become arrows.','<b>Hide the tabs</b> gives the most room to the life totals. You can still swipe.']],
  ['Fixing a mistake',['Right after a change, <b>Undo</b> appears at the top of your panel for a few seconds. It only takes back your own last change.','To go back step by step, tap the round button, then <b>Undo</b>. This works for everything, even a new game.','<b>History</b>, under Others, lists every change.']],
@@ -2070,15 +2079,15 @@ function draw(){
  // The others in the order they play after this player
  if(D.shape!==shape){D.shape=shape;was=null;sum=0;const col=c=>`--c:${C[c][0]};--t:${C[c][1]}`;
   q('.so-o').style.setProperty('--w',ops.length>5&&innerWidth<700?Math.ceil(ops.length/2):ops.length);q('.so-o').classList.toggle('two2',ops.length>5&&innerWidth<700);
-  q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small><i class="so-r"></i></button>`).join('');
-  const m=q('.so-m');m.style=col(me.c);m.innerHTML=`${art(me.c)}<button class="so-t" data-l="-1" aria-label="Lose 1 life">−</button><button class="so-t up" data-l="1" aria-label="Gain 1 life">+</button><div class="so-l"></div><div class="so-w" role="status"></div><button class="so-n" data-me aria-label="Your menu, ${esc(me.n)}"><span>${burger}<u>${esc(me.n)}</u></span></button><div class="so-c"></div><button class="so-u" hidden></button>`}
+  q('.so-o').innerHTML=ops.map(j=>`<button data-op="${j}" style="${col(V.P[j].c)}"><u>${esc(V.P[j].n)}</u><b></b><small></small><i class="so-r"></i><i class="beat"></i></button>`).join('');
+  const m=q('.so-m');m.style=col(me.c);m.innerHTML=`${art(me.c)}<div class="beat"></div><button class="so-t" data-l="-1" aria-label="Lose 1 life">−</button><button class="so-t up" data-l="1" aria-label="Gain 1 life">+</button><div class="so-l"></div><div class="so-w" role="status"></div><button class="so-n" data-me aria-label="Your menu, ${esc(me.n)}"><span>${burger}<u>${esc(me.n)}</u></span></button><div class="so-c"></div><button class="so-u" hidden></button>`}
  for(const j of ops){const b=q(`[data-op="${j}"]`),p=V.P[j],hit=keys(j).map(k=>me.m[k]||0),t=[hit.some(Boolean)&&`Cmd ${hit.join(' + ')}`,p.p&&`Poison ${p.p}`].filter(Boolean);
-  set(b.children[1],String(p.l));set(b.children[2],t[0]||'');b.classList.toggle('turn',!!V.turn?.p.includes(j));b.classList.toggle('out',!!p.o);{const e=b.children[3],h=p.w.map(x=>riskIcon(x[0])).join('');if(e.h!==h)e.innerHTML=e.h=h}b.setAttribute('aria-label',`${p.n}, ${p.l} life.${p.w.map(x=>' '+riskText(x[0],x[1],nameOf(x[2]))+'.').join('')} Tap for commander damage from them`)}
+  set(b.children[1],String(p.l));set(b.children[2],t[0]||'');b.classList.toggle('turn',!!V.turn?.p.includes(j));b.classList.toggle('out',!!p.o);{const e=b.children[3],h=badges(p.w).map(x=>riskIcon(x[0])).join('');if(e.h!==h)e.innerHTML=e.h=h}heart(b,p.c,p.w.some(x=>x[0]==='life'));b.setAttribute('aria-label',`${p.n}, ${p.l} life.${p.w.map(x=>' '+riskText(x[0],x[1],nameOf(x[2]))+'.').join('')} Tap for commander damage from them`)}
  const l=q('.so-l'),m=q('.so-m');set(l,String(me.l));
  if(was!==null&&was!==me.l){const d=me.l-was;sum+=d;bump(l,d);clearTimeout(sumT);sumT=setTimeout(()=>{sum=0;draw()},2000)}was=me.l;
  if(turnSeen!==V.turn?.at){turnSeen=V.turn?.at;turnedAt=Date.now()}
  const my=!!V.turn?.p.includes(V.you);m.classList.toggle('turn',my);m.classList.toggle('out',!!me.o);set(q('.so-w'),me.o||(sum?sgn(sum):''));
- const chips=V.P[V.you].w.map(([k,v,x])=>`<span class="risk" data-b="${k}">${riskIcon(k)}${k==='life'?'Low life':k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+owned(me,m,V.P[V.you].w);if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
+ heart(m,me.c,me.w.some(x=>x[0]==='life'));const chips=badges(me.w).map(([k,v,x])=>`<span class="risk" data-b="${k}">${riskIcon(k)}${k==='cmd'?`${esc(nameOf(x))} ${v} of 21`:`Poison ${v}`}</span>`).join('')+owned(me,m,V.P[V.you].w);if(q('.so-c').innerHTML!==chips)q('.so-c').innerHTML=chips;
  if(my&&!mineNow){try{navigator.vibrate?.(120)}catch{}move(m,[{transform:'scale(.94)'},{transform:'none'}],{duration:380})}mineNow=my;
  const e=$('soend'),waiting=!!J?.out.some(({m:x})=>x.e===V.e&&(x.o.k==='end'||x.o.k==='first'));
  e.hidden=!!V.turn&&!my;e.disabled=waiting;set(e,!V.turn?'I go first':V.as?'Drew? End turn':`End turn ${V.turn.n}`);
